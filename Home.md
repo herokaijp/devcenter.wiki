@@ -14,6 +14,7 @@
 * [Kobito](http://kobitoapp.com/)
 * [Heroku Changelog](https://devcenter.heroku.com/changelog)
  * [@herokuchangelog](https://twitter.com/#!/herokuchangelog)
+* [チャット](http://lingr.com/room/herokaijpdevcenter)
 
 # プロジェクトメンバー
 随時、募集中です。以下に足して下さい。
