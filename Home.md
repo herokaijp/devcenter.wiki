@@ -16,6 +16,9 @@
 参加時には [#herokai_dc](https://twitter.com/#!/search/realtime/%23herokai_dc)につぶやいて下さい。
 
 * [@ppworks](http://twitter.com/ppworks)
+ * google翻訳後に、ちょこっと修正したりして進めます。
+ * [sendagaya.rb](https://github.com/sendagayarb)にてheroku devcenter読書会を開催しつつ翻訳します。
+
 
 ---
 
