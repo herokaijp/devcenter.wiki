@@ -9,12 +9,19 @@
  * [Kobito](http://kobitoapp.com/)等に貼り付けて作業すると便利です
 * [herokaijp devcenter](https://github.com/herokaijp/devcenter)の[wiki](https://github.com/herokaijp/devcenter/wiki)に貼ります
 * 間違っている訳やこなれていない訳は英語が得意な方が編集して下さると助かります
+* 編集後は、[#herokai_dc](https://twitter.com/#!/search/realtime/%23herokai_dc)につぶやくと良いかも知れません。
+
+# プロジェクトメンバー
+随時、募集中です。以下に足して下さい。
+参加時には [#herokai_dc](https://twitter.com/#!/search/realtime/%23herokai_dc)につぶやいて下さい。
+
+* [@ppworks](http://twitter.com/ppworks)
+
+---
 
 # オススメ記事
 * [Heroku Dev Centerについて](about-dev-center)
 * [Celadon Cedar Stackについて)(cedar)
-
-# プロジェクトメンバー
-随時、募集中です。以下に足して下さい。
-
-* [@ppworks](http://twitter.com/ppworks)
+* [Heroku/Cedarでrails3をはじめる)(rails3)
+* [Heroku/Cedarでclojureをはじめる)(clojure)
+* [Heroku/Cedarでjavaをはじめる)(java)
