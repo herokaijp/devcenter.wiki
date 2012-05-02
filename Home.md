@@ -21,7 +21,7 @@
 
 # オススメ記事
 * [Heroku Dev Centerについて](about-dev-center)
-* [Celadon Cedar Stackについて)(cedar)
-* [Heroku/Cedarでrails3をはじめる)(rails3)
-* [Heroku/Cedarでclojureをはじめる)(clojure)
-* [Heroku/Cedarでjavaをはじめる)(java)
+* [Celadon Cedar Stackについて](cedar)
+* [Heroku/Cedarでrails3をはじめる](rails3)
+* [Heroku/Cedarでclojureをはじめる](clojure)
+* [Heroku/Cedarでjavaをはじめる](java)
