@@ -1,5 +1,7 @@
 Celedon Cedar is Heroku's most recent [runtime stack](stack) and is a flexible, polyglot environment with robust introspection and erosion-resistance capabilities. It embodies the [Twelve-factor app](http://www.12factor.net) methodology of building, deploying and managing modern web applications.
 
+Celedon Cedar は Herokuの最新の (ランタイム スタック)[wiki/stack]です。堅牢なイントロスペクションとエロージョン抵抗機能を備えた、柔軟で多言語環境です。それは展開とモダンなWebアプリケーションにおけるビルド、デプロイ、管理の方法論である[12factor]（http://www.12factor.net）を体現しています。
+
 ## Using Cedar
 
 To create an app on the Cedar stack, use the `--stack` (or `-s`) flag from the [Heroku command line](using-the-cli):
