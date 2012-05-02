@@ -6,10 +6,14 @@
 * まずは英語版を貼り付けます
  * 貼り付ける際には、各記事に```.md```を付けたファイルをDLしMarkdown形式でローカルに保存します
 * 次に日本語訳をゴリゴリ書きます。
- * [Kobito](http://kobitoapp.com/)等に貼り付けて作業すると便利です
 * [herokaijp devcenter](https://github.com/herokaijp/devcenter)の[wiki](https://github.com/herokaijp/devcenter/wiki)に貼ります
 * 間違っている訳やこなれていない訳は英語が得意な方が編集して下さると助かります
 * 編集後は、[#herokai_dc](https://twitter.com/#!/search/realtime/%23herokai_dc)につぶやくと良いかも知れません。
+
+# 便利なもの
+* [Kobito](http://kobitoapp.com/)
+* [Heroku Changelog](https://devcenter.heroku.com/changelog)
+ * [@herokuchangelog](https://twitter.com/#!/herokuchangelog)
 
 # プロジェクトメンバー
 随時、募集中です。以下に足して下さい。
