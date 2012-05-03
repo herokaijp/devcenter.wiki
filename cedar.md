@@ -27,7 +27,7 @@ Make sure you're running version 2.1.0 or higher of the command-line tool which 
 
 Cedar is a [polyglot platform](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/) with native support for many of today's most popular and productive languages and frameworks including:
 
-Cedar スタックでは人気の生産性が高いプログラミング言語やフレームワークを含む様々な[多様性のあるプラットフォーム](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/)
+Cedar スタックでは人気の生産性が高いプログラミング言語やフレームワークを含む[多様性のあるプラットフォーム](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/)
 です。
 
 <table>
@@ -59,6 +59,8 @@ The foundation of Cedar's unified multi-language support is the new process mode
 ## Process model
 
 Cedar introduces a new way to think about scaling your app: [the process model](process-model). The process model is a generalized approach to managing processes across a distributed environment. It allows you to specify a custom list of process types in a [Procfile](procfile) and provides for very granular management of an application's components.
+
+Cedar スタックは、[プロセス モデル](wiki/process-model)という、アプリケーションをスケーリングする新たな方法を導入します。プロセスモデルは、分散化された環境を横断したプロセスを管理するための総合的なアプローチです。[Procfile](wiki/procfile)にカスタムプロセスタイプを記述して、各プロセスを特定することが出来ます。そして、細かい粒度でアプリケーションのコンポーネントを管理することが出来ます。
 
     :::ruby
     web:     node web.js
