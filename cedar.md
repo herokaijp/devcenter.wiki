@@ -6,10 +6,14 @@ Celedon Cedar は Herokuの最新の (ランタイム スタック)[wiki/stack]�
 
 To create an app on the Cedar stack, use the `--stack` (or `-s`) flag from the [Heroku command line](using-the-cli):
 
+Cedar スタックでアプリケーションを作成するためには```--stack```または```-s```オプションを付けて[Heroku コマンドライン](wiki/using-the-cli)から以下の様に実行します。
+
     :::term
     $ heroku create --stack cedar
 
 Make sure you're running version 2.1.0 or higher of the command-line tool which can be installed via the [Heroku toolbelt](https://toolbelt.heroku.com/).
+
+なおHeroku コマンドラインツールのバージョンが```2.1.0```以降であることを確認して下さい。[Heroku toolbelt](https://toolbelt.heroku.com/)を利用している場合には以下のように```heroku update```コマンドでバージョンを上げることが可能です。
 
     :::term
     $ heroku --version
@@ -22,6 +26,9 @@ Make sure you're running version 2.1.0 or higher of the command-line tool which 
 ## Polyglot platform
 
 Cedar is a [polyglot platform](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/) with native support for many of today's most popular and productive languages and frameworks including:
+
+Cedar スタックでは人気の生産性が高いプログラミング言語やフレームワークを含む様々な[多様性のあるプラットフォーム](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/)
+です。
 
 <table>
   <tr>
