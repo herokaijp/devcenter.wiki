@@ -27,7 +27,7 @@ Make sure you're running version 2.1.0 or higher of the command-line tool which 
 
 Cedar is a [polyglot platform](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/) with native support for many of today's most popular and productive languages and frameworks including:
 
-Cedar スタックでは人気の生産性が高いプログラミング言語やフレームワークを含む[多様性のあるプラットフォーム](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/)
+Cedar スタックは人気の生産性が高いプログラミング言語やフレームワークを含む[多言語プラットフォーム](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/)
 です。
 
 <table>
