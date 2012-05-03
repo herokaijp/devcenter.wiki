@@ -24,7 +24,9 @@
 * [@ppworks](http://twitter.com/ppworks)
  * google翻訳後に、ちょこっと修正したりして進めます。
  * [sendagaya.rb](https://github.com/sendagayarb)にてheroku devcenter読書会を開催しつつ翻訳します。
-
+* [@naoty_k](http://twitter.com/naoty_k)
+ * Railsメインの新卒プログラマーです。仕事以外の開発でHerokuにお世話になっております。
+ * 自己紹介ペーパーは[こちら](https://gist.github.com/2582237)
 
 ---
 
