@@ -27,6 +27,9 @@
 * [@naoty_k](http://twitter.com/naoty_k)
  * Railsメインの新卒プログラマーです。仕事以外の開発でHerokuにお世話になっております。
  * 自己紹介ペーパーは[こちら](https://gist.github.com/2582237)
+* [@iwhurtafly](http://twitter.com/iwhurtafly)
+ * プログラマーではないのですが、趣味で週末等にRubyやRailsに触れています。その流れでHerokuユーザーです。
+ * 英語力が高いとは思いませんが、得意ではあるので貢献出来るかと思います。逆に技術的なことを教わりたいです。
 
 ---
 
