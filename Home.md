@@ -5,6 +5,7 @@
 * [Heroku Dev Center](https://devcenter.heroku.com)の各記事（```/articles/(*)```）の```$1```をwikiのpage名とします。
 * まずは英語版を貼り付けます
  * 貼り付ける際には、各記事に```.md```を付けたファイルをDLしMarkdown形式でローカルに保存します
+ * たとえば、```https://devcenter.heroku.com/articles/cedar``` の Markdown形式は ```https://devcenter.heroku.com/articles/cedar.md``` へアクセスすることでダウンロード可能です。
 * 次に日本語訳をゴリゴリ書きます。
 * [herokaijp devcenter](https://github.com/herokaijp/devcenter)の[wiki](https://github.com/herokaijp/devcenter/wiki)に貼ります
 * 間違っている訳やこなれていない訳は英語が得意な方が編集して下さると助かります
