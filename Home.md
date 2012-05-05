@@ -10,8 +10,8 @@
 * [herokaijp devcenter](https://github.com/herokaijp/devcenter)の[wiki](https://github.com/herokaijp/devcenter/wiki)に貼ります
 * 間違っている訳やこなれていない訳は英語が得意な方が編集して下さると助かります
 * 編集後は、[#herokai_dc](https://twitter.com/#!/search/realtime/%23herokai_dc)につぶやくと良いかも知れません。
-* [Pages](_pages)を見て、まだ作成されていないところから始めても良いですし、すでに翻訳済みのページの添削から初めてもよいです。
-* お手本は[cedar](cedar)をご確認下さい。
+* [Pages](wiki/_pages)を見て、まだ作成されていないところから始めても良いですし、すでに翻訳済みのページの添削から初めてもよいです。
+* お手本は[cedar](wiki/cedar)をご確認下さい。
 
 # 便利なもの
 * [Kobito](http://kobitoapp.com/)
