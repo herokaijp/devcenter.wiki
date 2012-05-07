@@ -30,7 +30,7 @@
 
 Herokuコミュニティに貢献していただける場合には、[devcenter-feedback@heroku.com](mailto:devcenter-feedback@heroku.com)までご連絡ください。
 
-## Heroku 変更履歴]
+## Heroku 変更履歴
 
 [Heroku 変更履歴](https://devcenter.heroku.com/changelog) では、Herokuプラットフォームの公開されている変更点をすべて掲載しています。大きな機能変更は、[Heroku ブログ](http://blog.heroku.com/)にて告知しています。また常にちょっとした改修を続けています。
 
