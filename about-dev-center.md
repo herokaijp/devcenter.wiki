@@ -23,21 +23,22 @@
 
 ### 検索性
 
-In addition to reorganizing our articles, we've also been working on search. We're using Searchify for full-text search. We'll be watching search carefully, making sure you're always getting the best results possible.
+私たちの記事を再編成することに加えて、我々はまた、検索に取り組んできました。我々は、全文検索エンジンにSearchify使用しています。我々はあなたが常に最良の結果を得ることが出来るように努力しています。
 
+## 貢献
 
-## Contributing
+開発センターの大きな変革の一つとして、我々はパートナーやコミュニティから積極的にコンテンツを提供して頂くようになりました。例えば、[Facebook チュートリアル](wiki/facebook)は親愛なる[Envy Labs](http://envylabs.com)からの提供です。
 
-One of the biggest changes with Dev Center is that we're actively pursuing content from our partners and community. The [Facebook tutorial](facebook), for instance, was written by our friends at [Envy Labs](http://envylabs.com) - and we've got other articles by top-notch authors in the works.
+Herokuコミュニティに貢献していただける場合には、[devcenter-feedback@heroku.com](mailto:devcenter-feedback@heroku.com)までご連絡ください。
 
-If you've got expertise and a desire to help the Heroku community, [drop us a line](mailto:devcenter-feedback@heroku.com).
-
-## Heroku Changelog
+## Heroku 変更履歴]
 
 The [Heroku Changelog](https://devcenter.heroku.com/changelog) is a feed of all public-facing changes to the Heroku runtime platform. While we announce all major new features via the [Heroku blog](http://blog.heroku.com/), we're making small improvements all the time. 
 
-When any of those improvements have any user-visible impact, you'll find them in the changelog.
+[Heroku 変更履歴](https://devcenter.heroku.com/changelog) では、Herokuプラットフォームの公開されている変更点をすべて掲載しています。大きな機能変更は、[Heroku ブログ](http://blog.heroku.com/)にて告知しています。また常にちょっとした改修を続けています。
 
-## Feedback
+ユーザに影響を与えるHerokuの改善は変更履歴でご確認頂けます。
+
+## フィードバック
 
 We're far from done! Look for ongoing changes to Dev Center in the future, including more ways for you to get involved – but in the meantime, you can take an active part by letting us know what you think – what have we missed? What works particularly well? [We're listening](mailto:devcenter-feedback@heroku.com)!
