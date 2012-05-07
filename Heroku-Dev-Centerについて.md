@@ -1,4 +1,3 @@
-
 開発センターは、Herokuの開発者コミュニティを可能な限り最高の、最も関連性の高いコンテンツをもたらすために継続的に努力していきます。Herokuのプラットフォーム上でアプリケーションを開発する方だけけでなく、一般的なアプリケーションを構築する方にもお役に立てるコンテンツを提供致します。
 
 私たちはまだ開発センターとしてスタートしたばかりですが、今起きようとしていることに可能性を感じています。大事なのは、開発センターは開発者のコミュニティです。もしご意見・ご要望がありましたら、[devcenter-feedback@heroku.com](mailto:devcenter-feedback@heroku.com)までフィードバックを下さい。
@@ -33,12 +32,10 @@ Herokuコミュニティに貢献していただける場合には、[devcenter-
 
 ## Heroku 変更履歴]
 
-The [Heroku Changelog](https://devcenter.heroku.com/changelog) is a feed of all public-facing changes to the Heroku runtime platform. While we announce all major new features via the [Heroku blog](http://blog.heroku.com/), we're making small improvements all the time. 
-
 [Heroku 変更履歴](https://devcenter.heroku.com/changelog) では、Herokuプラットフォームの公開されている変更点をすべて掲載しています。大きな機能変更は、[Heroku ブログ](http://blog.heroku.com/)にて告知しています。また常にちょっとした改修を続けています。
 
 ユーザに影響を与えるHerokuの改善は変更履歴でご確認頂けます。
 
 ## フィードバック
 
-We're far from done! Look for ongoing changes to Dev Center in the future, including more ways for you to get involved – but in the meantime, you can take an active part by letting us know what you think – what have we missed? What works particularly well? [We're listening](mailto:devcenter-feedback@heroku.com)!
+私たちの作業は終わってません。開発センターの変更を楽しみにしていて下さい。そしてその間にも、積極的に関与して下さい。[ご連絡をお待ちしております。](mailto:devcenter-feedback@heroku.com)
