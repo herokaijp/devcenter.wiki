@@ -1,32 +1,30 @@
-Dev Center is part of an ongoing effort to bring the Heroku developer community the best, most relevant content possible – both for developing applications on the Heroku platform and for building applications in general.
 
-We're only getting started with Dev Center, but we're excited for what we have and for the possibilities on the horizon. Most importantly, though, Dev Center is for **the developer community**, so please [let us know](mailto:devcenter-feedback@heroku.com) if you have suggestions or feedback.
+開発センターは、Herokuの開発者コミュニティを可能な限り最高の、最も関連性の高いコンテンツをもたらすために継続的に努力していきます。Herokuのプラットフォーム上でアプリケーションを開発する方だけけでなく、一般的なアプリケーションを構築する方にもお役に立てるコンテンツを提供致します。
 
-## Finding Content
+私たちはまだ開発センターとしてスタートしたばかりですが、今起きようとしていることに可能性を感じています。大事なのは、開発センターは開発者のコミュニティです。もしご意見・ご要望がありましたら、[devcenter-feedback@heroku.com](mailto:devcenter-feedback@heroku.com)までフィードバックを下さい。
 
-One of the goals for Dev Center is the replacement of our well-loved docs site. Our library of articles has been growing rapidly, and the existing strategy of linking every article in the sidebar was becoming unwieldy. To deal with that (and our future plans for expanding the content even further), we've introduced a few changes to how you find content.
 
-### Categorization
+## コンテンツの検索
 
-* **Overview** is the new home for our [Getting Started series](/categories/getting-started), as well as information about the [basic components of the Heroku platform](/categories/platform-basics) and the [constraints the platform imposes](/categories/platform-constraints).
+開発センターの目標の一つは、愛され続けて来たドキュメントサイトを置き換えることです。蓄積されたドキュメントは急速に増えているため、サイドバー内にすべての記事のリンクを設置することが出来なくなってきました。今後さらにコンテンツを増やし、みなさんがコンテンツを見つけやすくするための変更を施しました。
 
-* **Tutorials** is where we expect to see the most growth. Currently, it houses a wealth of information on [building Facebook apps](/categories/facebook), [adding specific functionality](/categories/features) to your app, and [improving your app's performance](/categories/performance).
 
-* **Reference** is just that: a place for documenting APIs, commands, options, tools, and more. You'll find in-depth discussions of [platform features](/categories/platform-features), articles on the [heroku command line tool](/categories/command-line), [collaboration](/categories/collaboration), [deployment](/categories/deployment), and [troubleshooting your app](/categories/troubleshooting).
+### Categorization(カテゴライズ)
 
-* **Accounts & Billing** holds information about [Heroku user accounts](/categories/accounts), [billing policies and procedures](/categories/billing), and [support issues](/categories/support).
+* **Overview(概要)**には、[はじめに シリーズ](wiki/categories/getting-started)、[Herokuのプラットフォームの基本的なコンポーネント](wiki/categories/platform-basics) and the [ファーストステップシリーズ](/categories/platform-constraints)などをカテゴライズしました。
 
-* **Add-ons** are a huge part of the Heroku platform, and in this category you'll find an [overview](/categories/addon-overview) of the program, as well as [documentation on the add-ons we offer](/categories/add-on-documentation).
+* **チュートリアル** 私たちが最も成長を期待するところです。現在のところ、豊富な情報を提供している [Facebookアプリの作り方](wiki/categories/facebook), みなさんのアプリへ[特定の機能を追加する方法](wiki/categories/features) 、 そして [みなさんのアプリをチューニングする方法](wiki/categories/performance)といったコンテンツがあります。
 
-### Search
+* **リファレンス** には、APIやコマンド、オプション、ツールなどのドキュメントがあります。[Herokuプラットフォームの特徴](wiki/categories/platform-features)や、[Herokuコマンドラインツール](wiki/categories/command-line)、[コラボレーション](wiki/categories/collaboration), [開発](/categories/deployment), and [トラブルシューティング](wiki/categories/troubleshooting)などに分かれます。
+
+* **アカウントと支払い** には [Heroku ユーザーアカウント](/categories/accounts), [支払いポリシーや手順](wiki/categories/billing), and [サポート(wiki/categories/support).などが含まれます。
+
+* **アドオン**は、Herokuプラットフォームの中でも膨大な部分です。 [アドオンの概要](wiki/categories/addon-overview) や[アドオンのドキュメント](/categories/add-on-documentation)が含まれます。
+
+### 検索性
 
 In addition to reorganizing our articles, we've also been working on search. We're using Searchify for full-text search. We'll be watching search carefully, making sure you're always getting the best results possible.
 
-<!--  Commenting out, as we'll have a feed soon...
-## Staying Updated
-
-Heroku changes quickly – we're constantly rolling out new features, new releases, new add-ons, and more. To make it easier to keep up with that, we've added a [changelog](/changelog) for the Dev Center where you can see all the articles that have been updated in the past week. We'll be adding other ways to stay up-to-date soon, as well.
--->
 
 ## Contributing
 
