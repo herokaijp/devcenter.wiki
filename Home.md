@@ -33,7 +33,9 @@
 * [@iwhurtafly](http://twitter.com/iwhurtafly)
  * プログラマーではないのですが、趣味で週末等にRubyやRailsに触れています。その流れでHerokuユーザーです。
  * 英語力が高いとは思いませんが、得意ではあるので貢献出来るかと思います。逆に技術的なことを教わりたいです。
-
+* [@icb54615](http://twitter.com/icb54615)
+ * Rails/Rubyで開発しています。Herokuは個人ブログ使っている程度です。
+ * Ruby/Railsまわりの翻訳をせめたいと思います。
 ---
 
 # オススメ記事
