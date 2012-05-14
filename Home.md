@@ -36,6 +36,9 @@
 * [@icb54615](http://twitter.com/icb54615)
  * Rails/Rubyで開発しています。Herokuは個人ブログ使っている程度です。
  * Ruby/Railsまわりの翻訳をせめたいと思います。
+* [@ir3](http://twitter.com/iR3)
+ * Ruby大好き中年です。
+ * よちよち始めたいと思います。
 
 ---
 
