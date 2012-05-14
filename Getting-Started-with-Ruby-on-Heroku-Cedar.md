@@ -1,18 +1,18 @@
-This quickstart will get you going with [Ruby](http://www.ruby-lang.org/) and [Sinatra](http://www.sinatrarb.com/) on the [Cedar](cedar) stack.  For Rails apps, please see the [Rails 3 quickstart](rails3).
+このクイックスタートでは、[Cedar](cedar)スタックで[Ruby](http://www.ruby-lang.org/)と[Sinatra](http://www.sinatrarb.com/)を動かします。Railsアプリケーションは、[Rails 3クイックスタート](rails3)を参照してください。
 
-Prerequisites
+事前準備
 -------------
 
-* Basic Ruby knowledge, including an installed version of Ruby 1.9.2, Rubygems, and Bundler.
-* Basic Git knowledge
-* Your application must run on Ruby (MRI) 1.9.2.
-* Your application must use Bundler.
+* Ruby 1.9.2のバージョンがインストールされ, RubygemsとBundlerを含む基本的なRubyの知識。
+* 基本的なGitの知識
+* アプリケーションは、Ruby（MRI）1.9.2で動作する必要があります。
+* アプリケーションでは、Bundlerを使用する必要があります。
 
-## Local Workstation Setup
+# ローカルワークステーションのセットアップ
 
-Install the [Heroku Toolbelt](https://toolbelt.herokuapp.com/) on your local workstation.  This ensures that you have access to the [Heroku command-line client](http://devcenter.heroku.com/categories/command-line), Foreman, and the Git revision control system.
+ローカルワークステーションに[Heroku Toolbelt](https://tool​​belt.herokuapp.com/)をインストールします。これにより、[Herokuコマンドラインクライアント](http://devcenter.heroku.com/categories/command-line)、ForemanとGitのリビジョン管理システムへのアクセスを確保します。
 
-Once installed, you use the `heroku` command from your command shell.  Log in using the email address and password you used when creating your Heroku account:
+インストールして、コマンドシェルから `heroku` コマンドを使用します。Herokuのアカウントを作成した際に使用したメールアドレスとパスワードを使用してログインします。
 
     :::term
     $ heroku login
@@ -24,12 +24,12 @@ Once installed, you use the `heroku` command from your command shell.  Log in us
     Generating new SSH public key.
     Uploading ssh public key /Users/adam/.ssh/id_rsa.pub
 
-Press enter at the prompt to upload your existing `ssh` key or create a new one, used for pushing code later on.
+後ほどコードをプッシュするために、エンターキーを押して既存の`ssh`キーをアップロードするか、新しいのを生成します。
 
-Write Your App
+アプリケーションを書く
 --------------
 
-You may be starting from an existing app.  If not, here's a "hello, world" sourcefile you can use:
+既存のアプリがある場合はそちらを使用してください。もしなければ、ここに示した"Hello、World"というソースファイルをご使用ください:
 
 ### web.rb
 
@@ -40,14 +40,14 @@ You may be starting from an existing app.  If not, here's a "hello, world" sourc
       "Hello, world"
     end
 
-Declare Dependencies With Bundler/Gemfile
+Bundler/Gemfileとの依存関係を宣言する
 -----------------------------------------
 
-Cedar recognizes an app as Ruby by the existence of a `Gemfile`.  Even if your app has no gem dependencies, you should still create an empty `Gemfile` in order that it appear as a Ruby app.
+Cedarは`Gemfile`の存在により、Rubyなどのアプリケーションを認識しています。あなたのアプリケーションでgemの依存関係を持っていない場合でも、規則に適ってRubyのアプリケーションと認識するように空の `Gemfile` を作成する必要があります。
 
-In local testing, you should be sure to run your app in an isolated environment (via `bundle exec` or an empty RVM gemset), to make sure that all the gems your app depends on are in the `Gemfile`.
+`Gemfile`にアプリが依存するすべてのgemがあるようにして、ローカルでのテストでは分離された環境（`bundle exec` やRVMで空のgemset）でアプリを実行するようにしてください。
 
-Here's an example `Gemfile` for the Sinatra app we created above:
+上記で作成したSinatraアプリの `Gemfile` は次のようになります。
 
 ### Gemfile
 
@@ -56,7 +56,7 @@ Here's an example `Gemfile` for the Sinatra app we created above:
     gem 'sinatra', '1.1.0'
     gem 'thin'
 
-Run `bundle install` to set up your bundle locally.
+ローカルで `bundle install` を実行します。
 
 Declare Process Types With Foreman/Procfile
 -------------------------------------------
