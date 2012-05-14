@@ -1,8 +1,9 @@
+ceda
 Celedon Cedar is Heroku's most recent [runtime stack](stack) and is a flexible, polyglot environment with robust introspection and erosion-resistance capabilities. It embodies the [Twelve-factor app](http://www.12factor.net) methodology of building, deploying and managing modern web applications.
 
-Celedon Cedar は Herokuの最新の [実行環境](wiki/stack) です。堅牢なイントロスペクションとエロージョン抵抗機能を備えた、柔軟で多言語環境です。それは展開とモダンなWebアプリケーションにおけるビルド、デプロイ、管理の方法論である [Twelve-factor app](http://www.12factor.net) を体現しています。
+Celedon Cedar は Herokuの最新の (ランタイム スタック)[wiki/stack]です。堅牢なイントロスペクションとエロージョン抵抗機能を備えた、柔軟で多言語環境です。それは展開とモダンなWebアプリケーションにおけるビルド、デプロイ、管理の方法論である[12factor](http://www.12factor.net)を体現しています。
 
-## Using Cedar
+## Using Cedar(Cedarを使う)
 
 To create an app on the Cedar stack, use the `--stack` (or `-s`) flag from the [Heroku command line](using-the-cli):
 
@@ -27,12 +28,12 @@ Make sure you're running version 2.1.0 or higher of the command-line tool which 
 
 Cedar is a [polyglot platform](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/) with native support for many of today's most popular and productive languages and frameworks including:
 
-Cedar スタックは人気の生産性が高いプログラミング言語やフレームワークを含む[多言語プラットフォーム](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/)
+Cedar スタックでは人気の生産性が高いプログラミング言語やフレームワークを含む[多様性のあるプラットフォーム](http://blog.heroku.com/archives/2011/8/3/polyglot_platform/)
 です。
 
 <table>
   <tr>
-    <th colspan="2">Get started with...</th>
+    <th colspan="2">ここから始めましょう...</th>
   </tr>
   <tr>
     <td style="text-align: left; width: 50%;"><a href="http://devcenter.heroku.com/articles/clojure">Clojure</a></td>
@@ -56,7 +57,13 @@ Polyglot support at the platform level lets development teams effectively utiliz
 
 The foundation of Cedar's unified multi-language support is the new process model which provides a consistent interface for running and managing apps.
 
-## Process model
+
+プラットフォームレベルでの多言語のサポートにより、プロジェクトや仕事のための適切なツールを確実に選択することを含め、開発チームが効果的に多くの言語を利用出来るようになります。Cederでは言語とインフラが直交しています。
+
+Cedarの統一された多言語サポートの基盤は、アプリケーションを実行および管理するための一貫したインタフェースを提供し、新しいプロセスモデルです。
+
+
+## プロセスモデル
 
 Cedar introduces a new way to think about scaling your app: [the process model](process-model). The process model is a generalized approach to managing processes across a distributed environment. It allows you to specify a custom list of process types in a [Procfile](procfile) and provides for very granular management of an application's components.
 
@@ -69,9 +76,12 @@ Cedar スタックは、[プロセス モデル](wiki/process-model)という、
 
 The process model enables the thousands of unique [process formations](http://blog.heroku.com/archives/2011/6/20/the_new_heroku_1_process_model_procfile/) across the [dyno manifold](dyno-manifold) while giving application developers the flexibility to use the frameworks and libraries of their choice.
 
+プロセスモデルは、何千ものをユニークな[プロセスの形成](http://blog.heroku.com/archives/2011/6/20/the_new_heroku_1_process_model_procfile/)可能にし、アプリケーション開発者に、彼らのフレームワークやライブラリの選択を柔軟なものにしてくれます。
+
+
 ### Management granularity
 
-The process model also allows applications with logical components to manage and [scale at a very granular level](scaling). For instance, to dial-down HTTP processing while increasing background job concurrency, apply the `heroku ps:scale` command against your application's unique process model.
+The process model also allows applications with logical components to manage and [scale at a very granular level]scaling). For instance, to dial-down HTTP processing while increasing background job concurrency, apply the `heroku ps:scale` command against your application's unique process model.
 
     :::term
     $ heroku ps:scale web-1 worker+2 reports=1
