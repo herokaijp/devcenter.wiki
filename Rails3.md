@@ -11,8 +11,6 @@ Prerequisites（前提条件）
 * Basic Git knowledge
 * Your application must run on Ruby (/wiki/MRI) 1.9.2.
 
--------------
-
 * Ruby/Railsの基礎知識、Ruby 1.9.2, Rubygems, Bundler, Rails 3がインストール済みであること。
 * Gitの基礎知識
 * アプリケーションは、 Ruby (/wiki/MRI) 1.9.2上で実装する必要があります。
