@@ -4,24 +4,22 @@ This quickstart will get you going with [Rails 3.x](http://rubyonrails.org/) on 
 Rails 3.1ガイドは、こちらです。http://devcenter.heroku.com/articles/rails31_heroku_cedar
 Sinatraまたは、その他Rubyアプリは、[Ruby quickstart](/wiki/ruby)を参照して下さい。
 
-Prerequisites
+Prerequisites（前提条件）
 -------------
 
 * Basic Ruby/Rails knowledge, including an installed version of Ruby 1.9.2, Rubygems, Bundler, and Rails 3.
 * Basic Git knowledge
 * Your application must run on Ruby (/wiki/MRI) 1.9.2.
 
-前提条件
 -------------
+
 * Ruby/Railsの基礎知識、Ruby 1.9.2, Rubygems, Bundler, Rails 3がインストール済みであること。
 * Gitの基礎知識
 * アプリケーションは、 Ruby (/wiki/MRI) 1.9.2上で実装する必要があります。
 
-## Local Workstation Setup
+## Local Workstation Setup（ローカル端末のセットアップ）
 
 Install the [Heroku Toolbelt](https://toolbelt.herokuapp.com/) on your local workstation.  This ensures that you have access to the [Heroku command-line client](http://devcenter.heroku.com/categories/command-line), Foreman, and the Git revision control system.
-
-## ローカル端末のセットアップ
 
 [Heroku Toolbelt](https://toolbelt.herokuapp.com/)を
 
