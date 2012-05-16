@@ -1,4 +1,4 @@
-This quickstart will get you going with [Rails 3.x](http://rubyonrails.org/) on the [Cedar](/wiki/cedar) stack. <!--The Rails 3.1 guide is herehttp://devcenter.heroku.com/articles/rails31_heroku_cedar. -->For Sinatra or other Ruby apps, please see the [Ruby quickstart](/wiki/ruby).
+This quickstart will get you going with [Rails 3.x](http://rubyonrails.org/) on the [Cedar](/wiki/cedar) stack. <!--The Rails 3.1 guide is here http://devcenter.heroku.com/articles/rails31_heroku_cedar. -->For Sinatra or other Ruby apps, please see the [Ruby quickstart](/wiki/ruby).
 
 このクイックスタートは、[Cedar](/wiki/cedar) stack上の [Rails 3.x](http://rubyonrails.org/) より開始します。
 Rails 3.1ガイドは、こちらです。http://devcenter.heroku.com/articles/rails31_heroku_cedar
