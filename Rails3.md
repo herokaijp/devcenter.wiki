@@ -10,6 +10,7 @@ Prerequisites（前提条件）
 * Basic Ruby/Rails knowledge, including an installed version of Ruby 1.9.2, Rubygems, Bundler, and Rails 3.
 * Basic Git knowledge
 * Your application must run on Ruby (/wiki/MRI) 1.9.2.
+-------------
 
 * Ruby/Railsの基礎知識、Ruby 1.9.2, Rubygems, Bundler, Rails 3がインストール済みであること。
 * Gitの基礎知識
@@ -19,10 +20,14 @@ Prerequisites（前提条件）
 
 Install the [Heroku Toolbelt](https://toolbelt.herokuapp.com/) on your local workstation.  This ensures that you have access to the [Heroku command-line client](http://devcenter.heroku.com/categories/command-line), Foreman, and the Git revision control system.
 
-[Heroku Toolbelt](https://toolbelt.herokuapp.com/)を
-
+[Heroku Toolbelt](https://toolbelt.herokuapp.com/)をローカル端末へインストールして下さい。
+インストールすることで、[Heroku command-line client](http://devcenter.heroku.com/categories/command-line)、
+Foreman、Gitのリビジョン管理システムへのアクセスが保証されます。
 
 Once installed, you'll have access to the `heroku` command from your command shell.  Log in using the email address and password you used when creating your Heroku account:
+
+一度、インストールを行うと、シェルから`heroku`コマンドを使用することが出来るようになります。
+Herokuアカウント作成時のemailアドレスとパスワードを使用してログインして下さい。（以下、実行例）
 
     :::term
     $ heroku login
@@ -36,10 +41,15 @@ Once installed, you'll have access to the `heroku` command from your command she
 
 Press enter at the prompt to upload your existing `ssh` key or create a new one, used for pushing code later on.
 
-Write Your App
+コマンドプロンプト画面にて、既存のsshキーをアップロードする、または、新規sshキーの作成を行いますので、
+enterキーを押して下さい。sshキーは、コードをHerokuへpushする際に使用されます。
+
+Write Your App（アプリの作成）
 --------------
 
 You may be starting from an existing app.  If not, a vanilla Rails 3 app will serve as a suitable sample app:
+既存のアプリから始めることになるでしょうが、既存のアプリが存在しない場合、標準的なRails 3アプリがサンプルアプリとして
+適切でしょう。（以下、作成例）
 
     :::term
     $ rails new myapp
@@ -47,35 +57,43 @@ You may be starting from an existing app.  If not, a vanilla Rails 3 app will se
 
 <div class="callout" markdown="1">
 We highly recommend using PostgreSQL during development.  Maintaining parity between your development and deployment environments prevents difficult to diagnose bugs introduced by subtle differences between your environments.
+
+開発期間中は、PostgreSQLを使用することを強く推奨します。開発環境とディプロイ環境の同期を保つことで、
+環境依存による微少な違いから発生するバグを見つけることの煩わしさから解放されます。
 </div>
 
 
 Since Heroku provides you a PostgreSQL database for your app, edit your `Gemfile` and change this line:
+Herokuは、PostgreSQLのデータベースを提供するため、`Gemfile`の以下の箇所を編集して下さい。
+（追記：Rails3のデフォルトデータベースは、SQLiteのため）
 
     :::ruby
     gem 'sqlite3'
 
 To this:
+上記内容をこちらに変更
 
     :::ruby
     gem 'pg'
 
 And re-install your dependencies (to generate a new `Gemfile.lock`):
+依存関係を再インストールします。（新たに`Gemfile.lock`を作成するため）
 
     :::term
     $ bundle install
 
-Store Your App in Git
+Store Your App in Git（Gitへのアプリ格納）
 ---------------------
 
     $ git init
     $ git add .
     $ git commit -m "init"
 
-Deploy to Heroku/Cedar
+Deploy to Heroku/Cedar（Heroku/Cedarへのディプロイ）
 ----------------------
 
 Create the app on the Cedar stack:
+Cedar stack上へアプリの作成：
 
     :::term
     $ heroku create --stack cedar
@@ -84,6 +102,7 @@ Create the app on the Cedar stack:
     Git remote heroku added
 
 Deploy your code:
+コードをディプロイ：
 
     :::term
     $ git push heroku master
