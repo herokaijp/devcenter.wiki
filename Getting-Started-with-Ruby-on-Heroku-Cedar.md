@@ -1,18 +1,19 @@
-このクイックスタートでは、[Cedar](cedar)スタックで[Ruby](http://www.ruby-lang.org/)と[Sinatra](http://www.sinatrarb.com/)を動かします。Railsアプリケーションは、[Rails 3クイックスタート](rails3)を参照してください。
+
+このクイックスタートでは、[Cedar](cedar)スタックで[Ruby](http://www.ruby-lang.org/)と[Sinatra](http://www.sinatrarb.com/)を動かします。Railsアプリケーションは、[Rails 3クイックスタート]を(rails3)を参照してください。
 
 事前準備
 -------------
 
-* Ruby 1.9.2のバージョンがインストールされ, RubygemsとBundlerを含む基本的なRubyの知識。
+* Ruby 1.9.2のバージョンがインストールされ、RubygemsとBundlerを含む基本的なRubyの知識。
 * 基本的なGitの知識
-* アプリケーションは、Ruby（MRI）1.9.2で動作する必要があります。
-* アプリケーションでは、Bundlerを使用する必要があります。
+* アプリケーションは、Ruby(MRI)1.9.2で動作する必要があります。
+* アプリケーションは、Bundlerを使用する必要があります。
 
 # ローカルワークステーションのセットアップ
 
-ローカルワークステーションに[Heroku Toolbelt](https://tool​​belt.herokuapp.com/)をインストールします。これにより、[Herokuコマンドラインクライアント](http://devcenter.heroku.com/categories/command-line)、ForemanとGitのリビジョン管理システムへのアクセスを確保します。
+ローカルワークステーションに[Heroku Toolbelt](https://toolbelt.herokuapp.com/)をインストールします。これにより、[Herokuコマンドラインクライアント](http://devcenter.heroku.com/categories/command-line)、ForemanとGitのリビジョン管理システムへのアクセスを確保します。
 
-インストールして、コマンドシェルから `heroku` コマンドを使用します。Herokuのアカウントを作成した際に使用したメールアドレスとパスワードを使用してログインします。
+インストールした後、コマンドシェルから`heroku`コマンドを使用します。Herokuのアカウントを作成した際に使用したメールアドレスとパスワードを使用してログインします。
 
     :::term
     $ heroku login
@@ -24,12 +25,12 @@
     Generating new SSH public key.
     Uploading ssh public key /Users/adam/.ssh/id_rsa.pub
 
-後ほどコードをプッシュするために、エンターキーを押して既存の`ssh`キーをアップロードするか、新しいのを生成します。
+後ほどソースコードをプッシュするために、エンターキーを押して既存の`ssh`キーをアップロード、もしくは新しいキーを生成します。
 
 アプリケーションを書く
 --------------
 
-既存のアプリがある場合はそちらを使用してください。もしなければ、ここに示した"Hello、World"というソースファイルをご使用ください:
+既存のアプリがある場合はそちらを使用してください。もしなければ、ここに示した"Hello、World"というソースファイルをご使用ください。
 
 ### web.rb
 
@@ -40,14 +41,14 @@
       "Hello, world"
     end
 
-Bundler/Gemfileとの依存関係を宣言する
+Bundler/Gemfileに依存関係を宣言する
 -----------------------------------------
 
-Cedarは`Gemfile`の存在により、Rubyなどのアプリケーションを認識しています。あなたのアプリケーションでgemの依存関係を持っていない場合でも、規則に適ってRubyのアプリケーションと認識するように空の `Gemfile` を作成する必要があります。
+Cedarは`Gemfile`の存在により、Rubyなどのアプリケーションを認識しています。あなたのアプリケーションでgemの依存関係を持っていない場合でも、規則に適ってRubyのアプリケーションと認識するように空の`Gemfile`を作成する必要があります。
 
-`Gemfile`にアプリが依存するすべてのgemがあるようにして、ローカルでのテストでは分離された環境（`bundle exec` やRVMで空のgemset）でアプリを実行するようにしてください。
+ローカルでのテストでは、分離された環境（`bundle exec`やRVMで空のgemset）でアプリを実行するようにし、`Gemfile`にアプリが依存するすべてのgemがあるようにしてください。
 
-上記で作成したSinatraアプリの `Gemfile` は次のようになります。
+上記で作成したSinatraアプリの`Gemfile`は次のようになります。
 
 ### Gemfile
 
@@ -56,42 +57,42 @@ Cedarは`Gemfile`の存在により、Rubyなどのアプリケーションを�
     gem 'sinatra', '1.1.0'
     gem 'thin'
 
-ローカルで `bundle install` を実行します。
+ローカルで`bundle install`を実行します。
 
-Declare Process Types With Foreman/Procfile
+Foreman/Procfileにプロセスタイプを宣言する
 -------------------------------------------
 
-Cedar will recognize any app with a `config.ru` as a Rack app and generate a web process type for you.  However, you'll get more control over how your app is executed if you explicitly declare your own web process type in a [Procfile](procfile).
+Cedarは`config.ru`があるアプリをRackアプリとして認識し、Webプロセスタイプを生成します。ただし、明示的に[Procfile](procfile)に独自のWebプロセスタイプを宣言することで、アプリケーションが実行される方法をより詳細に制御することができます。
 
-Here's a `Procfile` for the sample app we've been working on:
+ここで我々が取り組んでいるサンプルアプリケーションの`Procfile`は次のとおりです。
 
     web: bundle exec ruby web.rb -p $PORT
 
-If you're instead deploying a straight Rack app, here's a `Procfile` that can execute your `config.ru`:
+直にRackアプリをデプロイする代わりに、独自の`config.ru`を実行することができる`Procfile`は次の通りです。
 
     web: bundle exec rackup config.ru -p $PORT
 
-Now that you have a `Procfile`, you can start your application with Foreman:
+これで、`Procfile`が準備できたので、Foremanを使用してアプリケーションを起動することができます。
 
     :::term
     $ foreman start
 
-Your app will come up on port 5000.  Test that it's working with `curl` or a web browser, then Ctrl-C to exit.
+アプリケーションが5000番ポートで立ち上がります。`curl`またはWebブラウザで動作をテストし、Ctrl-Cで終了します。
 
-Store Your App in Git
+Gitでアプリケーションを保存する
 ---------------------
 
-We now have the three major components of our app: dependencies in `Gemfile`, process types in `Procfile`, and our application source in `web.rb`.  Let's put it into Git:
+これで、`Gemfile`に依存関係、`Procfile`にプロセスタイプ、`web.rb`にアプリケーションソースを記述することで、アプリケーションに必要な3つの主要な要素がそろいました。それでは、Gitに格納しましょう。
 
     :::term
     $ git init
     $ git add .
     $ git commit -m "init"
 
-Deploy to Heroku/Cedar
+Heroku/Cedarにデプロイ
 ----------------------
 
-Create the app on the Cedar stack:
+Cedarスタック上にアプリを作成します。
 
     :::term
     $ heroku create --stack cedar
@@ -99,7 +100,7 @@ Create the app on the Cedar stack:
     http://blazing-galaxy-997.herokuapp.com/ | git@heroku.com:blazing-galaxy-997.git
     Git remote heroku added
 
-Deploy your code:
+コードをデプロイします。
 
     :::term
     $ git push heroku master
@@ -134,7 +135,7 @@ Deploy your code:
     To git@heroku.com:blazing-galaxy-997.git
      * [new branch]      master -> master
 
-Before looking at the app on the web, let's check the state of the app's processes:
+Web上でアプリを見る前に、アプリケーションのプロセスの状態をチェックしておきましょう。
 
     :::term
     $ heroku ps
@@ -142,7 +143,7 @@ Before looking at the app on the web, let's check the state of the app's process
     ------------  ------------------  ------------------------------
     web.1         up for 10s          bundle exec ruby web.rb -p $PORT
 
-The web process is up.  Review the logs for more information:
+Webプロセスは起動しています。詳細についてログを確認します。
 
     :::term
     $ heroku logs
@@ -153,19 +154,19 @@ The web process is up.  Review the logs for more information:
     2011-03-10T10:22:33-08:00 app[web.1]: >> Listening on 0.0.0.0:19037, CTRL+C to stop
     2011-03-10T10:22:33-08:00 heroku[web.1]: State changed from starting to up
 
-Looks good.  We can now visit the app with `heroku open`.
+大丈夫そうです。これで`heroku open`でアプリケーションに接続することができます。
 
-Console
+コンソール
 -------
 
-Cedar allows you to launch an interactive Ruby shell (`bundle exec irb`) attached to your local terminal for experimenting in your app's environment:
+Cedarは、アプリケーションの動作を試せるようにローカル端末に接続した対話的なRubyシェル(`bundle exec irb`)を立ち上げることができます。
 
     :::term
     $ heroku run console
     Running `console` attached to terminal... up, ps.1
     irb(main):001:0>
 
-By default, `irb` has nothing loaded other than the Ruby standard library.  From here you can `require` some of your application files.  Or you can do it on the command line:
+デフォルトでは、 `irb`にRuby標準ライブラリ以外はロードされません。ここからは、アプリケーションのファイルでいくつかを`require`することもできます。または、コマンドラインでそれを行うこともできます。
 
     :::term
     $ heroku run console -r ./web
@@ -173,65 +174,65 @@ By default, `irb` has nothing loaded other than the Ruby standard library.  From
 Rake
 ----
 
-Rake can be run as an attached process exactly like the console:
+Rakeは、コンソールと同じように接続されたプロセスとして実行することができます。
 
     :::term
     $ heroku run rake db:migrate
 
-Using a SQL Database
+SQLデータベースを使用する
 --------------------
 
-By default, non-Rails apps aren't given a SQL database.  This is because you might want to use a NoSQL database like Redis or CouchDB, or (as in the case of our sample app above) you don't need any database at all.  If you need a SQL database for your app, do this:
+デフォルトでは、非RailsアプリケーションはSQLデータベースが指定されていません。これはRedisやCouchDBのようなNoSQLデータベースを使用したり、あるいはデータベースを一切使用しない（上記のサンプル·アプリケーションの場合と同様）可能性があるためです。アプリケーションにSQLデータベースが必要な場合は次の操作を行います。
 
     :::term
     $ heroku addons:add shared-database
 
-You must also add the Postgres gem to your app in order to use your database.  Add a line to your `Gemfile` like this:
+また、データベースを使用するために、アプリケーションにPostgresのgemを追加する必要があります。`Gemfile`に次のような行を追加します。
 
     :::ruby
     gem 'pg', '0.10.0'
 
-Logging
+ロギング
 -------
 
-By default, Ruby buffers its output to `stdout`. To take advantage of Heroku's realtime logging, you will need to disable this buffering to have log messages sent straight to Heroku's logging infrastructure. To disable this buffering add this to your `config.ru`:
+デフォルトでは、Rubyでは`stdout`にその出力をバッファリングします。Herokuのリアルタイムロギングを活用するには、Herokuのロギング基盤に直接ログメッセージを送信するよう、このバッファリングを無効にする必要があります。このバッファリングを無効にするには、`config.ru`に下記を追加します。
 
     :::ruby
     $stdout.sync = true
 
-Webserver
+Webサーバ
 ---------
 
-In the sample app used in this document, we included Thin in our `Gemfile`.  Sinatra will use Thin to run when it's available in the environment.  If you don't specify another webserver, Rack will fall back on the generic Webrick - which is fine for testing, but you should switch to Thin when your app is ready to go to production.
+このドキュメントで使用するサンプルアプリケーションでは、`Gemfile`にThinが含まれています。それが環境で利用可能なときに、SinatraはThinを使って実行します。他のWebサーバを指定しない場合、Rackは一般的なWEBrickにフォールバックされます。これはテストのためにはいいのですが、アプリケーションが本番向けに準備ができた段階でThinに切り替えた方がよいでしょう。
 
-Troubleshooting
+トラブルシューティング
 ---------------
 
-If you push up your app and it crashes (`heroku ps` shows state `crashed`), check your logs to find out what went wrong.  Here are some common problems.
+アプリケーションをプッシュし、それがクラッシュした場合（`heroku ps`で`crashed`と表示されます）、何が悪かったのかを見つけるためにログを確認してください。ここではいくつかの一般的な問題を示します。
 
-### Failed to require a sourcefile
+### ソースファイルのrequireに失敗
 
-If your app failed to require a sourcefile, chances are good you're running Ruby 1.9.1 or 1.8 in your local environment.  The load paths have changed in Ruby 1.9.  Port your app forward to Ruby 1.9.2 making certain it works locally before trying to push to Cedar again.
+アプリケーションがソースファイルのrequireを失敗した場合、ローカル環境でRuby 1.9.1または1.8を実行している可能性が高いです。ロードのパスがRuby 1.9では変更されています。Cedarに再度プッシュする前に、ローカルで動作する様にアプリをRuby1.9.2向けに移植してください。
 
-### Encoding error
+### エンコーディングエラー
 
-Ruby 1.9 added more sophisticated encoding support to the language.  Not all gems work with Ruby 1.9 (see [isitruby19](http://isitruby19.com/) for information on a particular gem).  If you hit an encoding error, you probably haven't fully tested your app with Ruby 1.9.2 in your local environment.  Port your app forward to Ruby 1.9.2 making certain it works locally before trying to push to Cedar again.
+Ruby 1.9では、より洗練された言語のエンコードのサポートが追加されています。すべてのgemがRuby 1.9で動作するわけではありません（特定のgemに関しては[isitruby19](http://isitruby19.com/)を参照）。もし、エンコーディングエラーに遭遇したら、ローカル環境でRuby 1.9.2を使用してアプリケーションを十分にテストできていない可能性があります。Cedarに再度プッシュする前に、ローカルで動作する様にアプリをRuby1.9.2向けに移植してください。
 
-### Missing a gem
+### gemが見つからない
 
-If your app crashes due to missing a gem, you may have it installed locally but not specified in your `Gemfile`.  **You must isolate all local testing using `bundle exec`.**  For example, don't run `ruby web.rb`, run `bundle exec ruby web.rb`.  Don't run `rake db:migrate`, run `bundle exec rake db:migrate`.
+アプリケーションにgemの欠落が原因でクラッシュした場合、それがローカルにはインストールされているが、`Gemfile`に指定されていない可能性があります。**`bundle exec`を使ってローカルでのテストを分離する必要があります。**たとえば、`ruby web.rb`とは実行せずに、 `bundle exec ruby web.rb`と実行します。`rake db:migrate`ではなく、`bundle exec rake db:migrate`と実行します。
 
-Another approach is to create a blank RVM gemset to be absolutely sure you're not touching any system-installed gems:
+別のアプローチとしては、システムにインストールされたgemには絶対に触れないようには空のRVMのgemsetを作成します。
 
     :::term
     $ rvm gemset create myapp
     $ rvm gemset use myapp
 
-### Runtime dependencies on development/test gems
+### 開発/テスト時のgemのランタイム依存
 
-If you're still missing a gem when you deploy, check your Bundler groups.  Heroku builds your app without the `development` or `test` groups, and if you app depends on a gem from one of these groups to run, you should move it out of the group.
+もし、まだデプロイ時にgemが不足しているようでしたら、Bundlerのグループを確認してください。Herokuは、 `development`や`test`グループは含まない状態でアプリケーションを構築し、アプリケーションが実行するために、これらのグループのいずれかのgemに依存している場合は、グループの外に移動する必要があります。
 
-One common example using the RSpec tasks in your `Rakefile`.  If you see this in your Heroku deploy:
+一つの一般的な例として、`Rakefile`でRSpecタスクを使用する場合があります。Herokuのデプロイで次が表示された場合:
 
     :::term
     $ heroku run rake -T
@@ -239,7 +240,7 @@ One common example using the RSpec tasks in your `Rakefile`.  If you see this in
     rake aborted!
     no such file to load -- rspec/core/rake_task
 
-Then you've hit this problem.  First, duplicate the problem locally like so:
+そうすると次の問題にも遭遇します。ローカルでも同じような問題が再現されます。
 
     :::term
     $ bundle install --without development:test
@@ -248,7 +249,7 @@ Then you've hit this problem.  First, duplicate the problem locally like so:
     rake aborted!
     no such file to load -- rspec/core/rake_task
 
-Now you can fix it by making these Rake tasks conditional on the gem load.  For example:
+gemがロードされる際にRakeタスクの条件をを作成して修正します。例えば、
 
 ### Rakefile
 
@@ -264,4 +265,4 @@ Now you can fix it by making these Rake tasks conditional on the gem load.  For 
     rescue LoadError
     end
 
-Confirm it works locally, then push to Heroku.
+ローカルで動作確認してから、Herokuのにプッシュします。
