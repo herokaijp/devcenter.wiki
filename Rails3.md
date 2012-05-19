@@ -8,13 +8,13 @@ Prerequisites（前提条件）
 -------------
 
 * Basic Ruby/Rails knowledge, including an installed version of Ruby 1.9.2, Rubygems, Bundler, and Rails 3.
-* Ruby/Railsの基礎知識、Ruby 1.9.2, Rubygems, Bundler, Rails 3がインストール済みであること。
+　Ruby/Railsの基礎知識、Ruby 1.9.2, Rubygems, Bundler, Rails 3がインストール済みであること。
 
 * Basic Git knowledge
-* Gitの基礎知識
+　Gitの基礎知識
 
 * Your application must run on Ruby (/wiki/MRI) 1.9.2.
-* アプリケーションは、 Ruby (/wiki/MRI) 1.9.2上で実装する必要があります。
+　アプリケーションは、 Ruby (/wiki/MRI) 1.9.2上で実装する必要があります。
 
 ## Local Workstation Setup（ローカル端末のセットアップ）
 
@@ -48,8 +48,8 @@ Write Your App（アプリの作成）
 --------------
 
 You may be starting from an existing app.  If not, a vanilla Rails 3 app will serve as a suitable sample app:
-既存のアプリから始めることになるでしょうが、既存のアプリが存在しない場合、標準的なRails 3アプリがサンプルアプリとして
-適切でしょう。（以下、作成例）
+既存のアプリから始めることになるでしょうが、既存のアプリが存在しない場合、一般的なRails3アプリがサンプルアプリとして
+最適でしょう。（以下、作成例）
 
     :::term
     $ rails new myapp
@@ -57,7 +57,7 @@ You may be starting from an existing app.  If not, a vanilla Rails 3 app will se
 
 <div class="callout" markdown="1">
 We highly recommend using PostgreSQL during development.  Maintaining parity between your development and deployment environments prevents difficult to diagnose bugs introduced by subtle differences between your environments.
-
+<br />
 開発期間中は、PostgreSQLを使用することを強く推奨します。開発環境とディプロイ環境の同期を保つことで、
 環境依存による微少な違いから発生するバグを見つけることの煩わしさから解放されます。
 </div>
@@ -137,6 +137,7 @@ Deploy your code:
      * [new branch]      master -> master
 
 Before looking at the app on the web, let's check the state of the app's processes:
+作成されたアプリをウェブ上で閲覧する前に、アプリのプロセスの状態を確認しましょう：
 
     :::term
     $ heroku ps
@@ -145,6 +146,7 @@ Before looking at the app on the web, let's check the state of the app's process
     web.1         up for 5s           bundle exec rails server -p $PORT
 
 The web process is up.  Review the logs for more information:
+webプロセスが起動しています。ログでより詳細な情報をレビューしてみましょう：
 
     :::term
     $ heroku logs
@@ -156,11 +158,13 @@ The web process is up.  Review the logs for more information:
     2011-03-10T11:10:42-08:00 heroku[web.1]: State changed from starting to up
 
 Looks good.  We can now visit the app with `heroku open`.
+いい感じです。`heroku open`コマンドで、webアプリを訪問することが出来ます。
 
-Console
+Console（コンソール）
 -------
 
 Cedar allows you to launch a Rails console process attached to your local terminal for experimenting in your app's environment:
+Cedarは、あなたのアプリの環境で試験を行えるようにするために、ローカルターミナルからRailsのコンソールを使用可能とします：
 
     :::term
     $ heroku run console
@@ -168,38 +172,48 @@ Cedar allows you to launch a Rails console process attached to your local termin
     Loading production environment (Rails 3.0.4)
     irb(main):001:0>
 
-Rake
+Rake（レイク）
 ----
 
 Rake can be run as an attached process exactly like the console:
+レイクはコンソールと同様に付加プロセスとして実行することが出来ます：
 
     :::term
     $ heroku run rake db:migrate
 
-Webserver
+Webserver（Webサーバー）
 ---------
 
 By default, your app's web process runs `rails server`, which uses Webrick.  This is fine for testing, but for production apps you'll want to switch to a more robust webserver.  We recommend Thin.
 
+デフォルトで、`rails server`コマンドで使用されるWebサーバーは、Webrickとなります。これはテスト環境では良いかもしれません。
+ですが、本番環境ではもっと堅牢なWebサーバーへ切り替えたくなるかもしれません。我々は、Thinを推奨します。
+
 To use Thin with Rails 3, add it to your `Gemfile`:
+ThinをRails3で使用するには、Gemfileへ以下のものを追加して下さい。
 
     :::ruby
     gem 'thin'
 
 Run `bundle install` to set up your bundle locally.
+`bundle install`コマンドを実行し、ローカルのバンドルをセットアップして下さい。
 
-### Procfile
+### Procfile（プロックファイル）
 
 Change the command used to launch your web process by creating a [Procfile](procfile), like this:
+[Procfile](/wiki/procfile)を以下のようにクリエイトすることで、webプロセスを起動するために使われるコマンド（`rails server`）
+を変更して下さい。：
 
     web: bundle exec rails server thin -p $PORT -e $RACK_ENV
 
 Set the `RACK_ENV` to development in your environment
+あなたの環境の`RACK_ENV`へ開発用（development）をセットして下さい。
 
     $ echo "RACK_ENV=development" >>.env
 
 
 Test your Procfile locally using Foreman:
+Foremanを使い、ローカルでプロックファイルをテストして下さい。
 
     $ foreman start
     11:35:11 web.1     | started with pid 3007
@@ -212,12 +226,14 @@ Test your Procfile locally using Foreman:
     11:35:15 web.1     | >> Listening on 0.0.0.0:5000, CTRL+C to stop
 
 Looks good, so press Ctrl-C to exit.  Deploy your changes to Heroku:
+いい感じです。さて、Ctrl-Cを押して、exitしましょう。　変更をHerokuへディプロイしましょう。
 
     $ git add .
     $ git commit -m "use thin via procfile"
     $ git push heroku
 
-Check `ps`, you'll see the web process uses your new command specifying Thin as the webserver:
+Check `ps`, you'll see the web process uses your new command specifying Thin as the web server:
+`ps`コマンドで確認して下さい。webプロセスが、Thinをwebサーバーとして使用していることを確認出来るでしょう：
 
     :::term
     $ heroku ps
@@ -226,6 +242,7 @@ Check `ps`, you'll see the web process uses your new command specifying Thin as 
     web.1         starting for 3s     bundle exec rails server thin -p $..
 
 The logs also reflect that we are now using Thin:
+ログにもThinを使用していることが反映されています：
 
     :::term
     $ heroku logs
@@ -240,38 +257,60 @@ The logs also reflect that we are now using Thin:
     2011-03-10T11:38:50-08:00 app[web.1]: >> Listening on 0.0.0.0:34533, CTRL+C to stop
     2011-03-10T11:38:55-08:00 heroku[web.1]: State changed from starting to up
 
-## Rails 3.1+ asset pipeline
+## Rails 3.1+ asset pipeline（Rails 3.1とアセットパイプライン）
 
 There are several options for invoking the [Rails 3.1+ asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html) when deploying to Heroku. For full details please see the [Rails 3.1+ Asset Pipeline on Heroku Cedar](rails3x-asset-pipeline-cedar) article.
+Herokuへディプロイする際、[Rails 3.1+ asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html) 
+の呼び出しには、いくつかのオプションがあります。
+詳細は、[Rails 3.1+ Asset Pipeline on Heroku Cedar](rails3x-asset-pipeline-cedar) を参照して下さい。
 
-Troubleshooting
+Troubleshooting（トラブルシューティング）
 ---------------
 
 If you push up your app and it crashes (`heroku ps` shows state `crashed`), check your logs to find out what went wrong.  Here are some common problems.
+アプリをプッシュしたけれども、それがクラッシュしてしまった場合（`heroku ps`コマンドが`crashed`の状態を返す場合）、
+何が悪いのかを発見するために、ログを確認して下さい。
 
-### Failed to require a sourcefile
+### Failed to require a sourcefile　（ソースファイルのrequireに失敗する場合）
 
 If your app failed to require a sourcefile, chances are good you're running Ruby 1.9.1 or 1.8 in your local environment.  The load paths have changed in Ruby 1.9.  Port your app forward to Ruby 1.9.2 making certain it works locally before trying to push to Cedar again.
+もし、ソースファイルのrequireに失敗する場合、ローカル環境でRuby 1.9.1、または1.8を使用しているのであれば、
+解決する可能性が高いです。ロードパスがRuby 1.9で変更となっています。あなたのアプリをRuby 1.9.2へ移行して下さい。
+Cedarへプッシュする前にローカルで動作することを確認して下さい。
 
-### Encoding error
+### Encoding error（エンコーディングのエラー）
 
 Ruby 1.9 added more sophisticated encoding support to the language.  Not all gems work with Ruby 1.9 (see [isitruby19](http://isitruby19.com/) for information on a particular gem).  If you hit an encoding error, you probably haven't fully tested your app with Ruby 1.9.2 in your local environment.  Port your app forward to Ruby 1.9.2 making certain it works locally before trying to push to Cedar again.
+Ruby 1.9では、より洗練されたエンコーディングサポートを機能付加しています。全てのgemsがRuby 1.9で動作するわけではありません。
+ (特定のgemの情報は、こちらを参照して下さい。[isitruby19](http://isitruby19.com/))
+もし、エンコーディングのエラーが発生するのであれば、あなたのローカル環境で、Ruby 1.9.2を使用した十分なテストが行えていません。
+あなたのアプリをRuby 1.9.2へ移行して下さい。Cedarへプッシュする前にローカルで動作することを確認して下さい。
 
-### Missing a gem
+### Missing a gem（gemの紛失）
 
 If your app crashes due to missing a gem, you may have it installed locally but not specified in your `Gemfile`.  **You must isolate all local testing using `bundle exec`.**  For example, don't run `ruby web.rb`, run `bundle exec ruby web.rb`.  Don't run `rake db:migrate`, run `bundle exec rake db:migrate`.
+もし、gemの紛失により、アプリがクラッシュしてしまった場合、ローカルでは、そのgemをインストールしているものの、
+`Gemfile`の中に明記されていない可能性があります。**全てのローカル上でのテストは、`bundle exec`コマンドを使用し、
+分離する必要があります。例えば、`ruby web.rb`と実行するのではなく、`bundle exec ruby web.rb`と実行して下さい。
+`rake db:migrate`と実行するのではなく、`bundle exec rake db:migrate`と実行して下さい。
 
 Another approach is to create a blank RVM gemset to be absolutely sure you're not touching any system-installed gems:
+その他のアプローチとして、どのインストール済みのgemsにも触れていないことを確実にするために、
+ブランクのRVM gemsetをクリエイトする方法があります。
 
     :::term
     $ rvm gemset create myapp
     $ rvm gemset use myapp
 
-### Runtime dependencies on development/test gems
+### Runtime dependencies on development/test gems（開発とテストのgemsにおけるランタイムの依存関係）
 
 If you're still missing a gem when you deploy, check your Bundler groups.  Heroku builds your app without the `development` or `test` groups, and if you app depends on a gem from one of these groups to run, you should move it out of the group.
+それでも、ディプロイ時にgemが紛失するのであれば、Bundlerのグループを確認してみて下さい。Herokuでは、
+開発やテストのグループ無しで、アプリを構築します。あなたのアプリが、これらのグループのgemに依存しているのであれば、
+そのgemをこれらのグループから取り除いて下さい。
 
 One common example using the RSpec tasks in your `Rakefile`.  If you see this in your Heroku deploy:
+`Rakefile`内のRSpecタスクを使った一般的な例を挙げてみます。Herokuへのディプロイ時にこれを見ることがあるなら：
 
     :::term
     $ heroku run rake -T
@@ -280,6 +319,7 @@ One common example using the RSpec tasks in your `Rakefile`.  If you see this in
     no such file to load -- rspec/core/rake_task
 
 Then you've hit this problem.  First, duplicate the problem locally like so:
+次にこの問題にも遭遇するでしょう。最初に、以下のようにローカルでも同様の問題を発生させて下さい：
 
     :::term
     $ bundle install --without development:test
@@ -289,8 +329,9 @@ Then you've hit this problem.  First, duplicate the problem locally like so:
     no such file to load -- rspec/core/rake_task
 
 Now you can fix it by making these Rake tasks conditional on the gem load.  For example:
+gemロード時に、これらのRakeタスクを条件付きにすることで、この問題をフィックス出来ます。例えば：
 
-### Rakefile
+### Rakefile（レイクファイル）
 
     :::ruby
     begin
@@ -305,3 +346,5 @@ Now you can fix it by making these Rake tasks conditional on the gem load.  For 
     end
 
 Confirm it works locally, then push to Heroku.
+ローカルで動作することを確認した上で、Herokuへプッシュして下さい。
+
