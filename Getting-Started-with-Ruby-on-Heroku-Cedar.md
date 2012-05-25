@@ -1,5 +1,4 @@
-
-このクイックスタートでは、[Cedar](cedar)スタックで[Ruby](http://www.ruby-lang.org/)と[Sinatra](http://www.sinatrarb.com/)を動かします。Railsアプリケーションは、[Rails 3クイックスタート]を(rails3)を参照してください。
+このクイックスタートでは、[Cedar](cedar)スタックで[Ruby](http://www.ruby-lang.org/)と[Sinatra](http://www.sinatrarb.com/)を動かします。Railsアプリケーションは、[Rails 3クイックスタート](rails3)を参照してください。
 
 事前準備
 -------------
