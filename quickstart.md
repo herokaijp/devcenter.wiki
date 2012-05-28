@@ -1,20 +1,21 @@
-[Heroku](http://heroku.com/how) is a polyglot cloud application platform.  With Heroku, you don't need to think about servers at all.  You can write apps in [the programming language of your choice](http://devcenter.heroku.com/articles/cedar#supported_languages_and_frameworks), back it with add-on resources such as [SQL](http://devcenter.heroku.com/articles/database) and [NoSQL](http://addons.heroku.com/mongohq) databases, [Memcached](http://addons.heroku.com/memcache), and [many others](http://addons.heroku.com/).  You manage your app using the Heroku command-line tool and you deploy code using the [Git](http://devcenter.heroku.com/articles/git) revision control system, all running on the [Heroku infrastructure.](http://heroku.com/how)
+[Heroku](http://heroku.com/how) は多様性のあるクラウドアプリケーションプラットフォームです。Herokuを使えば、サーバーのことは全く考える必要がありません。[あなたの好きな言語](http://devcenter.heroku.com/articles/cedar#supported_languages_and_frameworks)から好きな言語で開発することが出来き、バックエンドには[SQL](http://devcenter.heroku.com/articles/database) や [NoSQL](http://addons.heroku.com/mongohq) データベース, [Memcached](http://addons.heroku.com/memcache)、 [その他いろいろなアドオン](http://addons.heroku.com/)といったリソースをアドオンで利用可能です。アプリケーションの管理は Heroku コマンドラインツールを用いて行います。アプリケーションのデプロイには、バージョン管理システムの[Git](http://devcenter.heroku.com/articles/git)を用います。すべては、[Heroku インストラクチャー](http://heroku.com/how)の上で動作しています。
 
-Let's get started.
+では始めましょう。
 
-## Step 1: Sign-Up 
+## ステップ 1: 登録
 
-[Sign-up](https://api.heroku.com/signup) for a Heroku account, if you don't already have one.
+[登録](https://api.heroku.com/signup)にてHerokuアカウントを作成します。もしすでにアカウントをお持ちの場合はこのステップはスキップして下さい。
 
-## Step 2: Install the Heroku Toolbelt
+## ステップ 2: Heroku Toolbeltをインストール
 
-Install the [Heroku Toolbelt](https://toolbelt.heroku.com/) for your development operating system. 
+あなたの開発環境に適した[Heroku Toolbelt](https://toolbelt.heroku.com/)をインストールします。
 
-The toolbelt contains the [Heroku client](http://devcenter.heroku.com/categories/command-line), a CLI tool for creating and managing Heroku apps; Foreman, an easy option for running your apps locally; and Git, the revision control system needed for pushing applications to Heroku.
+The toolbelt は、Herokuでアプリケーションを作成・管理するためのCLIツールである[Heroku クライアント](http://devcenter.heroku.com/categories/command-line)や、ローカルでアプリケーションを動作させるために便利な Foreman、Herokuにアプリケーションをデプロイするために必要なバージョン管理システムgitが含まれています。
 
-## Step 3: Login
+## ステップ 3: ログイン
 
-After installing the Toolbelt, you'll have access to the `heroku` command from your command shell.  Log in using the email address and password you used when creating your Heroku account:
+Toolbeltをインストールしたら、コマンドラインツールからheroku コマンドを入力して下さい。そして、Herokuアカウント作成時に入力したEメールアドレスとパスワードを入力してログインして下さい。
+
 
     :::term
     $ heroku login
@@ -26,30 +27,30 @@ After installing the Toolbelt, you'll have access to the `heroku` command from y
     Generating new SSH public key.
     Uploading ssh public key /Users/adam/.ssh/id_rsa.pub
 
-Press enter at the prompt to upload your existing `ssh` key or create a new one, used for pushing code later on.
+プロンプトでエンターを押し、すでにお持ちの`ssh`の公開鍵または作成したものをアップロードして下さい。これは後ほどコードをデプロイする際に使います。
 
-## Step 4: Deploy An Application
+## ステップ 4: アプリケーションをデプロイする
 
-Choose from the following getting started tutorials to learn how to deploy your first application using a supported language or framework:
+以下のサポートされている言語やフレームワークの、最初デプロイ手順を選んで始めてみましょう。
 
 <table>
   <tr>
-    <th colspan="2">Get started with...</th>
+    <th colspan="2">はじめましょう</th>
   </tr>
   <tr>
-    <td style="text-align: left; width: 50%;"><a href="http://devcenter.heroku.com/articles/clojure">Clojure</a></td>
-    <td style="text-align: left"><a href="http://devcenter.heroku.com/articles/facebook">Facebook</a></td>	
+    <td style="text-align: left; width: 50%;"><a href="https://github.com/herokaijp/devcenter/wiki/clojure">Clojure</a></td>
+    <td style="text-align: left"><a href="https://github.com/herokaijp/devcenter/wiki/facebook">Facebook</a></td>	
   </tr>
   <tr>
-    <td style="text-align: left"><a href="http://devcenter.heroku.com/articles/java">Java</a>, <a href="http://devcenter.heroku.com/articles/spring-mvc-hibernate">Spring</a> or <a href="http://devcenter.heroku.com/articles/play">Play</a></td>
-    <td style="text-align: left"><a href="http://devcenter.heroku.com/articles/nodejs">Node.js</a></td>
+    <td style="text-align: left"><a href="https://github.com/herokaijp/devcenter/wiki/java">Java</a>, <a href="https://github.com/herokaijp/devcenter/wiki/spring-mvc-hibernate">Spring</a> or <a href="https://github.com/herokaijp/devcenter/wiki/play">Play</a></td>
+    <td style="text-align: left"><a href="https://github.com/herokaijp/devcenter/wiki/nodejs">Node.js</a></td>
   </tr>
   <tr>
-    <td style="text-align: left"><a href="http://devcenter.heroku.com/articles/python">Python</a> or <a href="http://devcenter.heroku.com/articles/django">Django</a></td>
-    <td style="text-align: left"><a href="http://devcenter.heroku.com/articles/ruby">Ruby</a> or <a href="http://devcenter.heroku.com/articles/rails3">Rails</a></td>
+    <td style="text-align: left"><a href="https://github.com/herokaijp/devcenter/wiki/python">Python</a> or <a href="https://github.com/herokaijp/devcenter/wiki/django">Django</a></td>
+    <td style="text-align: left"><a href="https://github.com/herokaijp/devcenter/wiki/ruby">Ruby</a> or <a href="https://github.com/herokaijp/devcenter/wiki/rails3">Rails</a></td>
   </tr>
   <tr>
-    <td style="text-align: left"><a href="http://devcenter.heroku.com/articles/scala">Scala</a></td>
+    <td style="text-align: left"><a href="https://github.com/herokaijp/devcenter/wiki/scala">Scala</a></td>
     <td></td>
   </tr>
 </table>
