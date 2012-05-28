@@ -1,8 +1,9 @@
-This guide is for Facebook developers who are creating apps on Heroku via the Facebook Cloud Services integration.
+このガイドはFacebookのクラウドサービス統合機能を用いてHerokuでアプリケーションを作成するFacebook開発者向けのガイドです。
 
-It assumes no previous knowledge of Heroku, and will walk through every part of the process: creating an app and a Heroku account, setting up local development tools, and deploying changes to your Facebook app.
+Herokuの前提知識は不要という想定です。Herokuアカウントを追加し、アプリケーションを作成し、ローカルに開発環境をセットアップし、facebookアプリケーションの変更をデプロイするまでのすべてのプロセスを紹介します。
 
-## Create an App
+
+## アプリケーションを作成する
 
 (If you've already created a Heroku app via Facebook, you can skip to [the next section](#what_is_heroku).)
 
