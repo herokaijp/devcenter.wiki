@@ -1,20 +1,21 @@
-Heroku does not provide an outgoing mail service but does allow the use of an
-external SMTP server. Consult the [Heroku Add-ons](https://addons.heroku.com/) catalog for an appropriate email service, letting you scale from very light requirements to thousands of emails per day with no change in configuration.
+Herokuでは、メールサービスを提供していませんが、外部のSMTPサーバーを使用することを許可しています。
+適切なemailサービスを [Heroku Add-ons](https://addons.heroku.com/)のカタログから
+探し出してみて下さい。とても軽量に、設定を変更せず1日に何千通ものemailを扱うことが出来ます。
 
-Sending Email from Rails
+RailsからEmailを送るには
 ------------------------
 
-Here's a quick guide to setting up a Rails app to send email with an external
-SMTP provider.  
+ここでは、外部のSMTPプロバイダーを利用したemail送信のRailsアプリをセットアップする
+クイックガイドを提供してみます。
 
-### 1. Set the delivery method
+### 1. deliveryメソッドの設定
 
-In `config/environment.rb` set ActionMailer's delivery method to SMTP:
+`config/environment.rb`内にあるActionMailerのdeliveryメソッドをSMTPに設定
 
     :::ruby
     config.action_mailer.delivery_method = :smtp
 
-### 2. Configure your SMTP connection
+### 2. SMTP接続の調整
 
     :::ruby
     ActionMailer::Base.smtp_settings = {
@@ -25,22 +26,25 @@ In `config/environment.rb` set ActionMailer's delivery method to SMTP:
       :authentication  => :login
     }
 
-You'll want to make sure Rails raises errors on mail delivery, so turn that on
-as well:
+Railsがメール配信時にエラーを返すように設定したいのであれば、下記パラメータをtrueにします。
 
     :::ruby
     config.action_mailer.raise_delivery_errors = true
     
-If you would like to use Gmail as your SMTP server, there are a few additional configuration steps required, as outlined in this [blog post](http://blog.heroku.com/archives/2009/11/9/tech_sending_email_with_gmail/).
+GmailをSMTPサーバーとして使いたいのであれば、もう少し余分な設定が必要となります。
+概要は[このブログ](http://blog.heroku.com/archives/2009/11/9/tech_sending_email_with_gmail/)を参照して下さい。
 
-### 3. Build a Mailer class
+### 3. Mailerクラスのビルド
 
-Start by creating a mailer class:
+Mailerクラスを作成することから始めます:
 
     :::term
     $ ./script/generate mailer <name>
 
-Where `<name>` is the class name (e.g., Notifier). Rails mailers are somewhat similar to controllers in that both have one method for each action and an accompanying template under `views/<class_name>`. For mailers, each method is the definition of an email message: who is the recipient, what’s the subject, etc. The email body is contained in the view.
+`<name>`はクラス名（例えば、Notifier等）です。RailsのMailerは、それぞれのアクションに一つのメソッドを持ち、
+`views/<class_name>`配下にテンプレートが作成されるコントローラーの動きに似ているところがあります。
+Mailerでは、それぞれのメソッドが、emailメッセージの定義となります。（誰が受信者で、どんな件名で等）
+emailのボディは、ビューに格納されます。
 
 Here's an example:
 
