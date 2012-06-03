@@ -32,7 +32,7 @@ Railsがメール配信時にエラーを返すように設定したいのであ
     config.action_mailer.raise_delivery_errors = true
     
 GmailをSMTPサーバーとして使いたいのであれば、もう少し余分な設定が必要となります。
-概要は[このブログ](http://blog.heroku.com/archives/2009/11/9/tech_sending_email_with_gmail/)を参照して下さい。
+概要は[こちらのブログ](http://blog.heroku.com/archives/2009/11/9/tech_sending_email_with_gmail/)を参照して下さい。
 
 ### 3. Mailerクラスのビルド
 
@@ -46,7 +46,7 @@ Mailerクラスを作成することから始めます:
 Mailerでは、それぞれのメソッドが、emailメッセージの定義となります。（誰が受信者で、どんな件名で等）
 emailのボディは、ビューに格納されます。
 
-Here's an example:
+例:
 
     :::ruby
     class UserMailer < ActionMailer::Base
@@ -59,8 +59,7 @@ Here's an example:
       end
     end
 
-And the view in `app/views/user_mailer/signup_notification.rhtml` looks like
-this:
+`app/views/user_mailer/signup_notification.rhtml`配下のビューは、このような感じになります。:
 
     :::html
     Your account has been created.
@@ -70,20 +69,19 @@ this:
     Visit this url to activate your account:
 
 <div class="callout" markdown="1">
-If you're using Rails 3.0 or higher, you can call the mailer method directly, without the "deliver_" prefix.
+もし、Rails 3.0以降を使用しているのであれば、"deliver_"のプレフィクス無しで、mailerメソッドを直接呼び出すことが出来ます。
 </div>
 
-Now you are ready to send emails. You can manually send one from the console to
-make sure it’s working:
+さあ、emailを送信する準備が整いました。正常に動作するかを確認するため、コンソールから手動で送信してみましょう:
 
     :::term
     $ heroku console
     >>> user = User.new(:name => 'Me', :email => 'me@gmail.com', :login => 'me', :password => '1234')
     >>> UserMailer.deliver_signup_notification(user)
 
-Check the output of `heroku logs` to confirm that the email was sent.
+emailが送信されたことを確認するため、`heroku logs`の結果をチェックして下さい。
 
-Once you've verified it as working, you'll probably want to hook it into your model:
+一度、動作検証がなされると、モデルへ追記したくなることでしょう。:
 
     :::ruby
     after_create :deliver_signup_notification
@@ -92,7 +90,12 @@ Once you've verified it as working, you'll probably want to hook it into your mo
       UserMailer.deliver_signup_notification(self)
     end
     
-Sending Email with Gmail
+GmailでEmailの送信
 ------------------------
 
 For limited email needs, Gmail can be a good choice.  You can send up to 500 messages a day.  The from address will ALWAYS be set to the account email address.  [This blog post](http://blog.heroku.com/archives/2009/11/9/tech_sending_email_with_gmail/) outlines the steps necessary to send email through Gmail.  Follow the instructions in the blog post, then start at step #1 above to configure Rails to use Gmail.
+制限された環境で良ければ、Gmailが選択肢となるでしょう。1日に500メッセージまで送信可能となります。
+差出人のアドレスは、<b>常に</b>アカウントのemailアドレスとなります。
+[こちらのブログ](http://blog.heroku.com/archives/2009/11/9/tech_sending_email_with_gmail/)にて
+Gmail経由でのemail送信に関する必要なステップが記載されています。ブログに記載された内容に従って下さい。
+終わりましたら、Gmailを使うためにRailsを設定して行きます。上記#1のステップから始めて下さい。
