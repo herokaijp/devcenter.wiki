@@ -92,8 +92,6 @@ emailが送信されたことを確認するため、`heroku logs`の結果を�
     
 GmailでEmailの送信
 ------------------------
-
-For limited email needs, Gmail can be a good choice.  You can send up to 500 messages a day.  The from address will ALWAYS be set to the account email address.  [This blog post](http://blog.heroku.com/archives/2009/11/9/tech_sending_email_with_gmail/) outlines the steps necessary to send email through Gmail.  Follow the instructions in the blog post, then start at step #1 above to configure Rails to use Gmail.
 制限された環境で良ければ、Gmailが選択肢となるでしょう。1日に500メッセージまで送信可能となります。
 差出人のアドレスは、<b>常に</b>アカウントのemailアドレスとなります。
 [こちらのブログ](http://blog.heroku.com/archives/2009/11/9/tech_sending_email_with_gmail/)にて
