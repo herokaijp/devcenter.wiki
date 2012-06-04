@@ -1,16 +1,18 @@
-<!-- #HOME: http://devcenter.heroku.com/articles/config-vars -->
-A given codebase may have numerous deployments: a production site, a staging site, and any number of local environments maintained by each developer.  An open source app may have hundreds or thousands of deployments.
+config-vars
 
-Although all running the same code, each of these deploys have environment-specific configurations.  One example would be credentials for an external service, such as Amazon S3.  Developers may share one S3 account, while the staging site and production sites each have their own keys.
+コードベースのソースは本番環境、ステージング環境、各開発者のローカル環境など多数の環境にdeployされる可能性があります。オープンソースのコードの場合数百〜数千の環境が存在する可能性があります。
 
-The traditional approach for handling such config vars is to put them under source - in a properties file of some sort.  This is an error-prone process, and is especially complicated for open source apps which often have to maintain separate (and private) branches with app-specific configurations.
+すべて同じコードで開発していても、各環境は固有の構成を持っています。例えば、Amazon S3などの外部サービスの認証情報がそれにあたります。ステージングサイトと本番サイトがそれぞれ独自のキーを持っていながら、開発者は、1つのS3のアカウントを共有することがあります。
 
-A better solution is to use environment variables, and keep the keys out of the code.  On a traditional host or working locally you can set environment vars in your `bashrc`.  On Heroku, you use config vars.
+伝統的なアプローチは、それらの変数を記述したファイルをソースコードに含まることです。これは、不都合が発生しやすく、特に頻繁に別ブランチにおけるアプリケーションの環境を構築する必要があるようなオープンソースのアプリケーションにおいては顕著です。
 
-Setting up config vars for a deployed application
+より良い解決策は、環境変数を使用して、コードのキーを維持することです。従来のホスト上、またはローカルの作業、あなたの`bashrcファイルの`環境のvarsを設定することができます。 Herokuでは、環境変数の内容を使用しています。
+deployしたアプリケーションに環境変数を設定する方法を示します。
+
 ------------------------------------
 
-Use the Heroku CLI's  `config`, `config:add`, and `config:remove` to manage your config vars:
+Herokuコマンドラインで`config`, `config:add`, and `config:remove`といったコマンドを利用することで、環境変数を管理することが出来ます。
+
 
     :::term
     $ heroku config:add GITHUB_USERNAME=joesmith
@@ -21,13 +23,13 @@ Use the Heroku CLI's  `config`, `config:add`, and `config:remove` to manage your
     GITHUB_USERNAME => joesmith
     OTHER_VAR => production
 
-Heroku manifests these config vars as environment variables to the application. These 
-environment variables are persistent – they will remain in place across deploys and app restarts – so unless you need to change values, you only need to set them once.  
+Herokuは、アプリケーションに環境変数としてこれらを設定します。これらの環境変数は永続的です - それらはdeployし、アプリを再起動しても残ります - よって、値を変更する必要がない限り、それらは一度だけ設定すれば良いです。
 
-Example
+
+例
 --------------------------
 
-Add some config vars for your S3 account keys:
+S3アカウントのキーを環境変数へ追加する例:
 
     :::term
     $ cd myapp
@@ -37,7 +39,8 @@ Add some config vars for your S3 account keys:
       S3_SECRET => 9s83109d3+583493190
     Restarting app...done.
 
-Set up your code to read the vars at runtime.  For example, in Ruby you access the environment variables using the `ENV['KEY']` pattern - so now you can write an initializer like so:
+実行時に環境変数の内容を読み取るようにコードを設定します。たとえば、Rubyでは、 `ENV['KEY']`といったように環境変数へアクセスします。 - 以下のように初期化の処理を書くことができます。
+
 
     :::ruby
     AWS::S3::Base.establish_connection!(
@@ -45,7 +48,7 @@ Set up your code to read the vars at runtime.  For example, in Ruby you access t
       :secret_access_key => ENV['S3_SECRET']
     )
 
-In Java, you can access it through calls to `System.getenv('key')`, like so:
+Javaでは、`System.getenv('key')`でアクセス可能です。:
 
 	:::java
 	S3Handler = new S3Handler(System.getenv("S3_KEY"), System.getenv("S3_SECRET"))
@@ -55,18 +58,18 @@ Python:
 	:::python
 	s3 = S3Client(os.environ['S3_KEY'], os.environ['S3_SECRET'])
 	
-Now, upon deploying to Heroku, the app will use the keys set in the config.  
+Herokuにdeployしたアプリケーションは環境変数に設定されたキーを使うようになります。
 
-Local setup
+
+ローカルの環境構築
 -----------
 
-### Using Foreman
+### Foremanを利用する
 
-In the example shown above, the app would run with the S3 keys set to `nil` on a developer workstation or any host other than Heroku.  However, you may more typically use a different service locally.
+上記の例では、アプリケーションは開発者の環境またはHerokuの以外の他のホスト上ではS3のキーは`nil`に設定されます。典型的には局所的に異なるサービスを使用することができます。
 
-For example, your deployed app may have `DATABASE_URL` referencing a Heroku Postgres database, but your local app may have `DATABASE_URL` referencing your local installation of Postgres.
+たとえば、deployされたアプリケーションでは`DATABASE_URL`はHeroku上のPostgreSQLを参照しますが、ローカルアプリケーションでは、ローカルのストレージを参照することでしょう。
 
-{.callout}
 Foreman has the advantage of letting you select a different environment file, or even multiple files, at launch: `foreman -e alternate_env start`
 
 Where should you put your local environment variables?  One solution is to place them in a `.env` file and use [Foreman](procfile#developing_locally_with_foreman)(installed with the [Heroku Toolbelt](http://toolbelt.heroku.com/)) to start your application.  Foreman will then ensure the variables are set, before starting up the processes specified in your `Procfile`.  Here's a `.env`:
