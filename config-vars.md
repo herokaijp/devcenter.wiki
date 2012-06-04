@@ -70,61 +70,67 @@ Herokuにdeployしたアプリケーションは環境変数に設定された�
 
 たとえば、deployされたアプリケーションでは`DATABASE_URL`はHeroku上のPostgreSQLを参照しますが、ローカルアプリケーションでは、ローカルのストレージを参照することでしょう。
 
-Foreman has the advantage of letting you select a different environment file, or even multiple files, at launch: `foreman -e alternate_env start`
+Foremanは`foreman -e alternate_env start`というように、起動時に別の環境ファイルを選択できるという利点があります。
 
-Where should you put your local environment variables?  One solution is to place them in a `.env` file and use [Foreman](procfile#developing_locally_with_foreman)(installed with the [Heroku Toolbelt](http://toolbelt.heroku.com/)) to start your application.  Foreman will then ensure the variables are set, before starting up the processes specified in your `Procfile`.  Here's a `.env`:
+ではどこにローカル用の環境変数を置くのでしょう。1つの解決方法は、`.env`ファイルを使い[Foreman](procfile#developing_locally_with_foreman)を利用することです。foremanは[Heroku Toolbelt](http://toolbelt.heroku.com/)をインストールした際のパッケージに含まれまれています。foremanを使えば、`Procfile`に書かれたプロセスが立ち上がる前に、環境変数がセットされた状態でアプリケーションが立ち上がります。
+
+以下のような`.env`を用意します。
 
 	S3_KEY=mykey
 	S3_SECRET=mysecret
 	
-Now start the application:
+foremanを以下のようにスタートさせます。
 
 	:::term
 	foreman start
 
-When using this approach, add your environment files to `.gitignore`.
+このアプローチを利用する際には、環境変数を書き込んだファイルは`.gitignore`に追加しておきましょう。
 
-### Using Foreman and heroku-config
 
-[heroku-config](https://github.com/ddollar/heroku-config) is a plugin for the Heroku CLI that makes it easy to grab your application's config vars, and place them in your local `.env`, and vice versa.
+### foremanとheroku configを使う
 
-Install it:
+[heroku-config](https://github.com/ddollar/heroku-config) はHeroku コマンドラインツールのプラグインです。これらを使えばアプリケーションに設定された環境変数を取得し、ローカルの`.env`ファイルに設定したり、その逆も出来ます。
+
+
+以下のようにインストールします。:
 
 	:::term
 	$ heroku plugins:install git://github.com/ddollar/heroku-config.git
 	heroku-config installed
 	
-Interactively pull your config vars, prompting for each value to be overwritten in your local file:
+
+対話形式でアプリケーションの環境変数をローカルに取得するコマンドは以下のようになります。各環境変数ごとに上書きの確認をしてくれます。
 
 	:::term
 	$ heroku config:pull --overwrite --interactive	
 
-Push a local environment file to Heroku:
+ローカルの環境変数をHerokuにpushする手順です。
 
 <p class="warning">
-Pushing a local environment will overwrite the environment in your Heroku application. Take care when performing this command.
+Herokuの環境変数を上書きするので、このコマンドを実行する際には十分に気をつけてください。
 </p>
 
 	:::term
 	$ heroku config:push
 	
-### Other local options
+### その他のローカルオプション
 
-A less useful alternative to using Foreman's `.env` file is to set these values in the `~/.bashrc` for the user:
+foremanと`.env`を利用する方法以外には、以下のように`~/.bashrc`ファイルに環境変数を記述する方法があります。
 
     export S3_KEY=mykey
     export S3_SECRET=mysecret
 
-Or, specify them when running the application (or any other command) by prepending the shell command:
+もしくは起動時のコマンドの前に環境変数をセットする方法があります。
+
 
     :::term
     $ S3_KEY=mykey S3_SECRET=mysecret application
 
    
-## Production and development modes
+## 本番環境と開発環境について
 
-Many languages and frameworks support a development mode.  This typically enables more debugging, as well as dynamic reloading or recompilation of changed source files.  
+多くのフレームワークは開発環境モードをサポートしています。デバック目的や、ファイルの変更を検知して動的に再読み込みを行ったり再コンパイルを行うようなことがあります。
 
-For example, in a Ruby environment you could set a `RACK_ENV` config var to `development` to enable such a mode.
+例えば、Rubyの環境では`RACK_ENV`に`development`をセットすることでそのような環境にモードを切り替えます。
 
-It's important to understand and keep track of these config vars on a production Heroku app.  While a development mode is typically great for development, it's not so great for production - leading to a degradation of performance.
+Herokuのアプリ上のこれらの環境変数を理解しておくことが重要です。開発環境モードは、開発時には素晴らしい効果がありますが、本番環境としてはパフォーマンスの低下に繋がるため、好ましい設定ではありあません。
