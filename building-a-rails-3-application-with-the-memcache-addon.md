@@ -1,18 +1,20 @@
-Adding caching to your web applications can drastically improve performance. The results of complex database queries, expensive calculations, or slow calls to external resources can be archived in a simple key-value store that can be accessed via fast O(1) lookups.
+webアプリケーションへキャッシュを追加することにより、劇的にパフォーマンスを改善することが出来ます。
+複雑なDBへの問い合わせ結果や、高度な計算処理、外部リソースへの時間の要するコール、これらの結果は、
+高速にO(1)のルックアップでアクセス可能となるシンプルなキー値へアーカイブすることが出来ます。
 
 <div class="callout" markdown="1">
-Static asset caching in Rails 3.1+ using Rack::Cache is outlined in [this article](rack-cache-memcached-static-assets-rails31)
+Rails 3.1でStatic asset caching　＋　Rack::Cacheを使う場合の概要は、[こちらの記事](rack-cache-memcached-static-assets-rails31)にあります。
 </div>
 
-This tutorial will walk you through the steps of creating a simple Rails 3.2 application, deploying to Heroku, and using the [Memcache Add-on](memcache) to cache expensive queries.
+このチュートリアルでは、シンプルなRails 3.2アプリケーションをクリエートし、Herokuへディプロイ、そして高度なクエリーの結果をキャッシュするために[Memcache Add-on](/wiki/memcache)を使用することで学んで行きます。
 
 <p class="note" markdown="1">
-Sample code for the [demo Rails application](https://github.com/mattmanning/memcache-example) is available on GitHub.
+勉強用のシンプルなコードは、GitHubに上がっています。[demo Rails application](https://github.com/mattmanning/memcache-example)
 </p>
 
-## Create your application
+## アプリケーションのクリエート
 
-Use the `rails` command to generate your app skeleton:
+スケルトンの作成のため、`rails`コマンドを使います:
 
     :::term
     $ rails new memcache-example
