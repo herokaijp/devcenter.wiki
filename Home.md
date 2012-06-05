@@ -41,7 +41,7 @@
  * よちよち始めたいと思います。
 * [@fakestarbaby](http://twitter.com/fakestarbaby)
  * 新規事業に従事するRailsエンジニアです。
- * [Blog](http://fakestarbaby.github.com/) / [Qiita](http://qiita.com/users/fakestarbaby)
+ * [GitHub](https://github.com/FakeStarBaby) / [Blog](http://fakestarbaby.github.com/) / [Qiita](http://qiita.com/users/fakestarbaby)
 
 ---
 
