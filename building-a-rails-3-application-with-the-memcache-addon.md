@@ -3,7 +3,7 @@ webアプリケーションへキャッシュを追加することにより、�
 高速にO(1)のルックアップでアクセス可能となるシンプルなキー値へアーカイブすることが出来ます。
 
 <div class="callout" markdown="1">
-Rails 3.1でStatic asset caching　＋　Rack::Cacheを使う場合の概要は、[こちらの記事](rack-cache-memcached-static-assets-rails31)にあります。
+Rails 3.1でStatic asset caching　＋　Rack::Cacheを使う場合の概要は、<a href="/herokaijp/devcenter/wiki/rack-cache-memcached-static-assets-rails31">[こちらの記事]</a>にあります。
 </div>
 
 このチュートリアルでは、シンプルなRails 3.2アプリケーションをクリエートし、Herokuへディプロイ、そして高度なクエリーの結果をキャッシュするために[Memcache Add-on](/wiki/memcache)を使用することで学んで行きます。
@@ -20,12 +20,12 @@ Rails 3.1でStatic asset caching　＋　Rack::Cacheを使う場合の概要は�
     $ rails new memcache-example
     $ cd memcache-example/
 
-In your [Gemfile](http://devcenter.heroku.com/articles/bundler), change the line that reads:
+[Gemfile](http://devcenter.heroku.com/articles/bundler)内の下記個所を変更して下さい:
 
     :::ruby
     gem 'sqlite3'
 
-to
+を
 
     :::ruby
     group :development do
@@ -36,83 +36,92 @@ to
       gem 'pg'
     end
 
-This ensures the app will make use of the Postgres database in production.
+へ変更して下さい。
 
-Next run:
+こうすることで、本番環境のアプリが、Postgresのデータベースを使用することを保証します。
+
+次に以下のコマンドを実行して下さい。:
 
     :::term
     $ bundle install --without production
 
-to install the specified gems and create your `Gemfile.lock` file. The `--without production` option will prevent the pg gem from being installed locally.
+このコマンドは、明記されたgemsのみをインストールするために使います。そして`Gemfile.lock`というファイルが作成されます。
+`--without production`オプションは、pgのgemがローカルにインストールされることを防ぎます。
 
-Make this project a Git repository and commit your changes:
+このプロジェクトをGitのリポジトリに作成し、変更をコミットして下さい。:
 
     :::term
     $ git init
     $ git add .
     $ git commit -m "first commit"
 
-## Deploy to heroku
+## Herokuへのディプロイ
 
 Use the `heroku` command to provision a new Heroku app:
+Heroku側に新しいアプリ作成するために、`heroku`コマンドを使用して下さい:
 
     :::term
     $ heroku create --stack cedar
 
-then deploy to Heroku:
+その後で、Herokuへディプロイして下さい。:
 
     :::term
     $ git push heroku master
 
-## Install the Memcache add-on and configure caching
+## Memcacheアドオンをインストールし、キャッシュを設定して下さい。
 
-As noted in the [Memcache](http://devcenter.heroku.com/articles/memcache#deploying_to_heroku) article, installation, you need to install the add-on, as well as the  `dalli` gem:
+[Memcache](http://devcenter.heroku.com/articles/memcache#deploying_to_heroku)この記事にある通り、
+Memcacheアドオン以外に、`dalli`というgemもインストールが必要です。:
 
-At the terminal, run:
+ターミナルで以下を実行します。:
 
 	:::term
 	$ heroku addons:add memcache:5mb
 
-Modify your Gemfile to include `dalli`, a memcache client library:
+`dalli`（memcacheクライアントのライブラリ）をインクルードするために、Gemfileを変更して下さい。:
 
 	:::ruby
 	gem 'dalli'
 
-Now configure the default Rails caching to utilise the cache store provided by `dalli` by modifying `config/environments/production.rb` to include:
+`dalli`により提供されるキャッシュの保管を利用するために、デフォルトで使用されるRailsのキャッシュを設定して下さい。
+`config/environments/production.rb`にあるファイルに、下記を含めます。
 
 	:::ruby
 	config.cache_store = :dalli_store
 	
-To make it easier to see how this example works, temporarily turn off built-in caching by commenting out this line:
+このサンプルアプリがどのように動作するかを簡単に検証するために、元々備わっているキャッシュの機能を一時的にオフに
+して下さい。下記の箇所をコメント化します。:
 
     :::ruby
     # config.action_controller.perform_caching = true
 
-## Add some functionality
+## 機能の追加
 
-Use the Rails scaffold generator to create an interface for storing and viewing a simple directory of names and email addresses:
+名前とemailアドレスだけのシンプルなテーブルへ、データの格納と参照を行うために、
+Railsのscaffold generatorを使用して下さい。:
 
     :::term
     $ rails g scaffold contact name:string email:string
     $ rake db:migrate
 
-Edit `config/routes.rb` to set `contacts#index` as the root route,
+rootのルートへ`contacts#index`をセットするために、`config/routes.rb`を下記のように編集して下さい。
 
     :::ruby
     root :to => 'contacts#index'
 
-and delete `public/index.html`.
+それから、`public/index.html`を削除して下さい。
 
-Commit the changes, push to Heroku and use the following command to migrate your remote database:
+変更をコミットし、Herokuへプッシュして下さい。下記のコマンドを使用し、リモートのデータベースをマイグレートして下さい。:
 
     :::term
     $ heroku run rake db:migrate
 
-You should now be able to navigate to your app using `heroku open` to view your list of contacts. Follow the "New Contact" link and create a few records.
+contactsのリストを確認するため、`heroku open`コマンドを使用すれば、Heroku上に作成したアプリを確認することが出来るでしょう。
+"New Contact"のリンクを押し、いくつかのレコードを作成して下さい。
 
-## Add some caching
+## キャッシュの追加
 
-The code in your `ContactsController` looks something like this:
+現在の`ContactsController`内のコードは、このような感じかと思います。:
 
     :::ruby
     def index
@@ -124,9 +133,13 @@ The code in your `ContactsController` looks something like this:
         end
     end
 
-Every time `/contacts` is requested, the `index` method will execute and a database query to fetch all of the records in the contacts table is run.  
+`/contacts`がリクエストされる度に、`index`メソッドが実行され、contactsテーブル内の全てのレコードをフェッチする
+クエリーが走ります。
     
-When the table is small and request volume is low this isn't much of an issue, but as your database and user volume grow, queries like these can impact the performance of your app. Let's cache the results of `Contact.all` so that a database query isn't run every time this page is visited.
+テーブルが小規模で、リクエストされる量も少ない場合、あまり問題にはなりませんが、
+データ量が増え、ユーザー数も増えた場合、アプリのパーフォーマンスへ与えるインパクトは大きくなります。
+`Contact.all`の結果をキャッシュしてみましょう。こうすることで、同一のページを訪問する度に、データベースへの
+問い合わせが走ることはありません。
 
 <div class="callout" markdown="1">
   The `Rails.cache.fetch` method takes a key argument and a block. If the key is present, then the corresponding value is returned. If not, the block is executed and the value is stored with the given key, then returned.
