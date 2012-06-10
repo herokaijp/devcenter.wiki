@@ -6,7 +6,7 @@ webアプリケーションへキャッシュを追加することにより、�
 Rails 3.1でStatic asset caching　＋　Rack::Cacheを使う場合の概要は、<a href="/herokaijp/devcenter/wiki/rack-cache-memcached-static-assets-rails31">[こちらの記事]</a>にあります。
 </div>
 
-このチュートリアルでは、シンプルなRails 3.2アプリケーションをクリエートし、Herokuへディプロイ、そして高度なクエリーの結果をキャッシュするために[Memcache Add-on](/wiki/memcache)を使用することで学んで行きます。
+このチュートリアルでは、シンプルなRails 3.2アプリケーションをクリエートし、Herokuへディプロイ、そして高度なクエリーの結果をキャッシュするために[Memcache Add-on](/herokaijp/devcenter/wiki/memcache)を使用することで学んで行きます。
 
 <p class="note" markdown="1">
 勉強用のシンプルなコードは、GitHubに上がっています。[demo Rails application](https://github.com/mattmanning/memcache-example)
