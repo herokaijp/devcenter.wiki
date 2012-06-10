@@ -142,32 +142,34 @@ contactsのリストを確認するため、`heroku open`コマンドを使用�
 問い合わせが走ることはありません。
 
 <div class="callout" markdown="1">
-  The `Rails.cache.fetch` method takes a key argument and a block. If the key is present, then the corresponding value is returned. If not, the block is executed and the value is stored with the given key, then returned.
+`Rails.cache.fetch`メソッドは、キー値の引数とブロックを設定することが出来ます。もしキー値が存在すれば、
+対応する値が返されます。もしキー値が存在しなければ、ブロックが実行され、与えられたキー値に値が格納され、返されます。
 </div>
 
-In `app/models/contact.rb`, add the following method:
+`app/models/contact.rb`に下記のメソッドを追加して下さい。:
 
     :::ruby
     def self.all_cached
       Rails.cache.fetch('Contact.all') { all }
     end
 
-In `app/controllers/contacts_controller.rb` change
+`app/controllers/contacts_controller.rb`内の
 
     :::ruby
     @contacts = Contact.all
 
-to
+を下記に変更して下さい。
 
     :::ruby
     @contacts = Contact.all_cached
 
-Let's also display some statistics on the index page. Add the following line to the `index` method in `app/controllers/contacts_controller.rb`:
+さらに、indexのページに統計情報を表示させてみましょう。`app/controllers/contacts_controller.rb`内の
+`index`メソッドへ、下記の行を追加して下さい。:
 
     :::ruby
     @stats = Rails.cache.stats.first.last
 
-And add the following markup to the bottom of `app/views/contacts/index.html.erb`:
+それから、`app/views/contacts/index.html.erb`内の一番最終行に、下記のマークアップを追加して下さい。:
 
     :::html
     <h1>Cache Stats</h1>
@@ -191,19 +193,26 @@ And add the following markup to the bottom of `app/views/contacts/index.html.erb
       </tr>
     </table>
 
-Commit the results and push to Heroku. Refresh the `/contacts` page and you'll see "Cache misses: 1". This is because you attempted to fetch the 'Contact.all' key, but it wasn't present.  Refresh again and you'll now see "Cache hits: 1".  This time the 'Contact.all' key was present because it was stored during your previous request.
+修正をコミットし、Herokuへプッシュして下さい。`/contacts`のページをリフレッシュすると、"Cache misses: 1"と
+表示されるでしょう。これは、'Contact.all'キー値でフェッチしようと試みたものの、値が存在しなかったことを意味しています。
+再度、ページのリフレッシュを行って下さい。そうすると、"Cache hits: 1"と表示されるでしょう。
+今回は、先ほどのリクエストにより値が格納されたため、'Contact.all'のキー値が存在することとなります。
 
-You can see this effect again if you clear the cache at the heroku console:
+Herokuのコンソールからキャッシュをクリアしてみると、再びこの効果を確認することが出来ます。:
 
     :::term
     $ heroku run console
     >> Rails.cache.clear
 
-## Expiring the cache
+## キャッシュの失効
 
-Now that `Contact.all` is cached, what happens when that table changes? Try adding a new contact and returning to the listing page. You'll see that your new contact isn't displayed. Since `Contact.all` is cached, the old value is still being served. You need a way of expiring cache values when something changes.  This can be accomplished with filters in the `Contact` model.
+`Contact.all`がキャッシュされるようになりましたが、テーブルの値が変更された時、何が起こるでしょうか？
+新たにcontactのレコードを追加し、リストのページに戻ってみて下さい。新たに追加したはずのcontactが表示されないでしょう。
+これは、`Contact.all`がキャッシュされるので、古いテーブルの値が格納され、表示されていることが原因となります。
+テーブルの値が変更された時に、キャッシュを失効させる方法が必要となります。これは、`Contact`モデルに
+フィルターを追加することで対応可能となります。
 
-Add the following code to `app/models/contact.rb`:
+下記のコードを`app/models/contact.rb`に追加して下さい。:
 
     :::ruby
     after_save    :expire_contact_all_cache
@@ -213,26 +222,33 @@ Add the following code to `app/models/contact.rb`:
       Rails.cache.delete('Contact.all')
     end
 
-Commit these changes and push to Heroku. Now you can see that every time you save (create or update) or destroy a contact, the `Contact.all` cache key is deleted. Every time you make one of these changes and return to `/contacts`, you should see the "Cache misses" count get incremented by 1.
+これらの修正をコミットし、Herokuへプッシュして下さい。テーブルへcontactを格納（追加または更新）するか、contactを
+削除する毎に、`Contact.all`のキャッシュのキー値が削除されます。テーブルの値を変更し、`/contacts`のページへ戻る度に、
+"Cache misses"のカウントが1ずつ増加しているのが確認出来るでしょう。
 
-## Built-in rails action caching
+## ビルトイン済みのRails Action Cachingについて
 
-The examples above explain how to fetch and expire caches explicitly. Conveniently, Rails builds in much of this functionality for you.  If you want to cache the results of the `show` action, for example, add the following line in `app/controllers/contacts_controller.rb`:
+上記の例では、キャッシュのフェッチと失効について、詳細な説明を行っています。便利なことに、Railsは、このような機能の
+ほとんどをビルトインで提供してくれます。例えば、もし`show`アクションの結果をキャッシュしたいのであれば、
+`app/controllers/contacts_controller.rb`内に下記の行を追加して下さい。:
 
     :::ruby
     caches_action :show
 
-For proper expiration, add the following line in both the the `update` and `destroy` methods in `contacts_controller.rb`
+適切にキャッシュを失効させるために、`contacts_controller.rb`内の`update`と`destroy`メソッドの両方へ
+下記の行を追加して下さい。
 
     :::ruby
     expire_action :action => :show
 
-Action caching stores objects and views in a very similar to page caching, but requests actually hit the application stack so that before filters can be applied for things like authentication.
+Action Cachingは、ページキャッシュと同じような形で、オブジェクトとビューをキャッシュしますが、
+リクエストがアプリケーションスタックにヒットするので、認証のようなものにbeforeフィルターを適用することが出来ます。
 
-For further reading, the [Rails Guide on Caching](http://guides.rubyonrails.org/caching_with_rails.html) has excellent information on action, fragment, and other types of caching built into Rails.
+さらに理解を深めるために、[Rails Guide on Caching](http://guides.rubyonrails.org/caching_with_rails.html)を
+読んで下さい。Railsにビルトインされているアクション、フラグメント等へのキャッシュ機能に関し、素晴らしい情報が記載されています。
 
-## Code
+## コードについて
 
-The full source of the application built in this tutorial is freely available for download on [GitHub][repo].
+このチュートリアルで作成されたアプリケーションの全ソースは、[GitHub][repo]上から、自由にダウンロード可能となっています。
 
 [repo]: https://github.com/mattmanning/memcache-example "Examples Rails app with MemCache"
