@@ -1,5 +1,6 @@
 <p class="callout" markdown="1">
-Though slightly more complex, using a CDN is the most performant option for serving static assets. See the [CDN asset host](cdn-asset-host-rails31) article for more details.
+少し複雑になりますけど、静的アセットを提供するためには、CDNを使用することが最も効率的なオプションとなります。
+詳細はこちらの記事を参照して下さい。 [CDN asset host](cdn-asset-host-rails31)
 </p>
 
 Ruby on Rails applications should use [Rack::Cache](http://rtomayko.github.com/rack-cache/) to efficiently serve assets on the [Cedar stack](cedar). Proper Rack::Cache usage improves response time, decreases load and is important when serving static assets through your application.
