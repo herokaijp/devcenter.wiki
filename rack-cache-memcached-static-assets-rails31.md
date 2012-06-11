@@ -8,17 +8,19 @@ Ruby on Railsのアプリケーションでは、[Cedar stack](cedar)上にア�
 適切なRack::Cacheの使用は、レスポンスタイムを改善し、ロードを減らし、アプリケーションを通して静的アセットを
 供給する際に重要となります。
 
-This article will summarize the concepts of caching assets using Rack::Cache and walk you through the appropriate configuration of a Rails 3.1 application and the asset pipeline.
+この記事は、Rack::Cacheを使ったキャッシュのアセットの概念についてサマライズしています。
+また、Rails 3.1のアプリケーションとアセットパイプラインの適切な設定に関しても、手順を示します。
 
 <p class="note" markdown="1">
-Sample code for this article's [reference application](https://github.com/heroku/rack-cache-demo) is available on
-GitHub and can be seen running at
-[http://rack-cache-demo.herokuapp.com/](http://rack-cache-demo.herokuapp.com/)
+この記事で[参照するアプリケーション](https://github.com/heroku/rack-cache-demo)のサンプルコードは、
+GitHub上に置かれており、[http://rack-cache-demo.herokuapp.com/](http://rack-cache-demo.herokuapp.com/)で
+動作を確認することが出来ます。
 </p>
 
-## Understanding Rack
+## Rackを理解する
 
 Rack::Cache is [Rack](http://rack.rubyforge.org/doc/) middleware that enables HTTP caching on your application and allows an application to serve assets from a storage backend without requiring work from the main Rails application. Many Ruby web frameworks, including Rails 3+ and Sinatra, are built on top of Rack.
+
 
 At a high level, Rack works by taking a request and passing it through a series of steps, called middleware. Each Rack middleware performs some action, then passes the request to the next middleware in the rack. Eventually the request is properly formatted and it will reach your application.
 
