@@ -2,24 +2,31 @@ Heroku はフル機能の [Postgres](http://postgresql.org/) データベース�
 
 複数の[データベースパッケージをフォーム](http://heroku.com/pricing)で選べますし、プランはいつでも変更できます。
 Heroku はプランに関係なく冗長性とフェイルオーバーの機能を提供します。
+
+複数の Postgres データベースを１つの Heroku アプリケーションに割り当てられます。
+しかし、共用データベースは１つだけです。
 データはあなたのアプリケーションからのみアクセスでき、[常に守られています](heroku-postgres-documentation#continuous_protection)。
 
-You can have multiple Heroku Postgres databases attached to a single Heroku app, but only one shared database. Regardless of which database you choose, your data is always protected, accessible only by your own application.
-
-Shared vs. Development vs. Production
+共用と開発用と製品用
 --------------------
 
-Heroku offers you the choice of running a development or production database. 
+開発用もしくは製品用のデータベースの選択を薦めます。
 
-### Shared Database
-The `shared-database` add-on is suitable for development and staging applications. It runs Postgres 8.3. We recommend using the new, beta dev plan instead of the shared database.
+### 共用データベース
 
-Most new apps created on Heroku automatically have a shared database installed. See the [troubleshooting section](#troubleshooting) if `DATABASE_URL` is not defined in your app.
+共用プランは、開発もしくはステージング環境に最適です。
+Postgres 8.3 が動いています。共用データベースの変わりに新しい開発プランを薦めます。
 
-### Heroku Postgres Dev databases
-The [Heroku Postgres](/categories/heroku-postgres) dev plan, currently in beta, will replace the older shared database system. It runs Postgres 9.1 and offers almost complete feature parity with the production plans, but is intended for development and staging application. 
+Heroku のアプリケーション は、自動で共用データベースを持っています。
+もしもアプリケーションに DATABASE_URL が定義されていない場合は、[トラブルシューティング](#troubleshooting)を見てください。
 
-For more information read the [Heroku Postgres Dev Plan](heroku-postgres-dev-plan) article.
+### Heroku 開発用データベース
+
+[Heroku Postgres](/categories/heroku-postgres) 開発用プランは現在ベータ版ですが、そのうち共用データベースに置き換わります。
+開発用プランは、Postgres 9.1 で製品用プランと概ね同等の特徴を持っています。
+しかし、開発もしくはステージング環境を目的としたものです。
+
+詳細は [Heroku Postgres 開発用プラン](heroku-postgres-dev-plan)の記事を参照してください。
 
 ### Heroku Postgres Production databases
 Production plans are suitable for production scale applications. In addition, the production databases offer a number of advantages over shared, including direct access (via psql or any native postgres library), stored procedures, and Postgres 9.1 support.
