@@ -42,6 +42,9 @@
 * [@fakestarbaby](http://twitter.com/fakestarbaby)
  * 新規事業に従事するRailsエンジニアです。
  * [GitHub](https://github.com/FakeStarBaby) / [Blog](http://fakestarbaby.github.com/) / [Qiita](http://qiita.com/users/fakestarbaby)
+* [@toydev](http://twitter.com/toydev)
+ * [mail2weblog](http://sourceforge.jp/projects/mail2weblog/) というメール投稿型の Ruby 製モブログソフトをオープンソースで開発しています。普段は平凡サラリーマンです。
+ * 実行基盤として heroku を利用するため devcenter の文章を必要に応じて和訳してます。
 
 ---
 
