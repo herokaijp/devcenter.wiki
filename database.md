@@ -1,8 +1,8 @@
-Heroku provides each app with a full-featured [Postgres
-database](http://postgresql.org/). 
+Heroku はフル機能の [Postgres](http://postgresql.org/) データベースをアプリケーションに提供します。
 
-There are [multiple database packages to choose from](http://heroku.com/pricing),
-and you can change plans at any time. Database redundancy and failover is managed by Heroku's infrastructure regardless of plan. All databases include Heroku's [Continuous Protection](heroku-postgres-documentation#continuous_protection) feature.
+複数の[データベースパッケージをフォーム](http://heroku.com/pricing)で選べますし、プランはいつでも変更できます。
+Heroku はプランに関係なく冗長性とフェイルオーバーの機能を提供します。
+データはあなたのアプリケーションからのみアクセスでき、[常に守られています](heroku-postgres-documentation#continuous_protection)。
 
 You can have multiple Heroku Postgres databases attached to a single Heroku app, but only one shared database. Regardless of which database you choose, your data is always protected, accessible only by your own application.
 
