@@ -1,14 +1,15 @@
-## Heroku Status
+## Heroku ステータス
 
-[Heroku Status](https://status.heroku.com/) provides the current status and incident history report for the Heroku platform. The status site covers all stacks on the Heroku platform (Aspen, Bamboo and Cedar) as well as key add-ons necessary for smooth operation of production applications.
+[Heroku ステータス](https://status.heroku.com/)ステータスはHerokuプラットフォームの現在のステータスとインシデントの履歴を提供します。Heroku ステータスは、Herokuプラットフォームのすべてのスタック(Aspen, Bamboo, Cedar)をカバーしています。また本番アプリケーションの円滑な運営のために必要な常用なアドオンのステータスもカバーしています。
 
-## Accessing Heroku Status
 
-The current status and history of platform issues is shown at:
+## Heroku ステータスサイトへのアクセス
+
+現在のステータスや問題の履歴は以下で確認出来ます。
 
 [https://status.heroku.com](https://status.heroku.com)
 
-The heroku client can be used to ascertain the current status:
+Heroku クライアントからも現在のHerokuプラットフォームのステータスを確認出来ます。
 
     :::term
     $ heroku status
@@ -16,13 +17,18 @@ The heroku client can be used to ascertain the current status:
     Development: No known issues at this time.
     Production:  No known issues at this time.
 
-## Status Information
+## ステータスの情報
 
-The [status site](https://status.heroku.com) includes the current status of the platform, the uptime for the last full month, and the most recent incidents, all broken down into production and development issues. The site will auto-refresh when there is an incident or update.
+[ステータスサイトでは](https://status.heroku.com)Herokuプラットフォームの現在のステータスは、ここ一ヶ月の稼働時間、最近のインシデント時間をProductionとDevelopmentに分けて表示しています。それらは自動アップデートされます。
 
-**Production** issues are those that affect running, stable, production applications that have at least two web dynos and use a production-grade database (or no database at all). Includes dynos, database, caching (HTTP caching and memcached), other platform components (DelayedJob workers, scheduler, etc.), and routing.
+**Production** には、少なくとも2つのweb dynosとProduction版データベース(もしくはまったくデータベースを利用していない)を利用した安定して稼働中のProductionアプリケーションに影響を与える問題が掲載されます。dynosやデータベース、キャッシュ機構(HTTPキャッシンクとmemcached)、また他のコンポーネント(DelayedJob workers, scheduler、など)やルーティングを含みます。
 
 **Development** issues are those that affect the health of deployment workflow and tools. Includes deployment (git push, gem installation, slug compilation, etc.), general git activity, command line gem/API (scaling up/down, changing configuration, etc.), and related services (rake, console, db push/pull with TAPS, etc.). Development also includes issues specific to the operation of non-production applications such as unidling free 1-dyno apps and the operation of shared development databases.
+
+**Development** には、
+
+開発問題は、展開のワークフローとツールの健康に影響を与えるものである。展開が含まれています（gitのプッシュ、宝石のインストール、スラグのコンパイルなど）、一般的なgitの活動は、コマンドライン宝石/ API（/スケールアップダウン、構成変更など）、および関連サービス（熊手、コンソール、DBプッシュ/プルとTAPSなど）。開発はまた、無料の1ダイノアプリケーションと共有開発データベースの動作をunidlingなどの非本番アプリケーションの動作に固有の問題が含まれています。
+
 
 Note that the uptime numbers are weighted averages based on the percentage of users affected and do not include third-party add-ons, even if they are reported as incidents on the status site.
 
