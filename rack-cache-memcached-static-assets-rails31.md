@@ -12,20 +12,25 @@ Ruby on Railsのアプリケーションでは、[Cedar stack](cedar)上にア�
 また、Rails 3.1のアプリケーションとアセットパイプラインの適切な設定に関しても、手順を示します。
 
 <p class="note" markdown="1">
-この記事で[参照するアプリケーション](https://github.com/heroku/rack-cache-demo)のサンプルコードは、
-GitHub上に置かれており、[http://rack-cache-demo.herokuapp.com/](http://rack-cache-demo.herokuapp.com/)で
+この記事で<a href="https://github.com/heroku/rack-cache-demo">参照するアプリケーション</a>のサンプルコードは、
+GitHub上に置かれており、
+<a href="http://rack-cache-demo.herokuapp.com/">http://rack-cache-demo.herokuapp.com/</a>で
 動作を確認することが出来ます。
 </p>
 
 ## Rackを理解する
 
-Rack::Cache is [Rack](http://rack.rubyforge.org/doc/) middleware that enables HTTP caching on your application and allows an application to serve assets from a storage backend without requiring work from the main Rails application. Many Ruby web frameworks, including Rails 3+ and Sinatra, are built on top of Rack.
+Rack::Cacheは、[Rack](http://rack.rubyforge.org/doc/)のミドルウェアで、アプリケーションに対し、HTTPのキャッシュを
+可能とし、メインのRailsアプリケーションからワークを獲得すること無しに、バックエンドのストレージからアセットを供給することを
+アプリケーションに対し許可します。
 
+ミドルウェアと呼ばれる、リクエストを得て、それをステップの連続でパスすることにより、Rackは高いレベルで動作します。
+それぞれのRackミドルウェアは、いくつかのアクションを実行し、それからRack内の次のミドルウェアへリクエストをパスします。
+最終的にはリクエストは適切にフォーマットされ、アプリケーションに返されます。
 
-At a high level, Rack works by taking a request and passing it through a series of steps, called middleware. Each Rack middleware performs some action, then passes the request to the next middleware in the rack. Eventually the request is properly formatted and it will reach your application.
-
-Rack is written to be lightweight and flexible. If middleware can respond to a request directly, then it doesn't have to hit your Rails application. This means that the request is retuned faster, and the overall load on the Rails application is decreased.
-
+Rackは、計量かつ柔軟に記述されます。もしミドルウェアが、直接、リクエストに対しレスポンス出来るのであれば、
+Railsアプリケーションへアクセスする必要はありません。これは、リクエストがより早く返され、Railsアプリケーションの
+全体のロードを減らすことを意味します。
 
 ## Rack::Cache storage
 
