@@ -1,5 +1,5 @@
 <p class="callout" markdown="1">
-少し複雑になりますけど、静的アセットを提供するためには、CDNを使用することが最も効率的なオプションとなります。
+少し複雑になりますけど、静的アセットを供給するためには、CDNを使用することが最も効率的なオプションとなります。
 詳細はこちらの記事を参照して下さい。 <a href="cdn-asset-host-rails31">CDN asset host</a>
 </p>
 
@@ -32,44 +32,61 @@ Rackは、計量かつ柔軟に記述されます。もしミドルウェアが�
 Railsアプリケーションへアクセスする必要はありません。これは、リクエストがより早く返され、Railsアプリケーションの
 全体のロードを減らすことを意味します。
 
-## Rack::Cache storage
+## Rack::Cache のストレージ
 
-Rack::Cache has two different storage areas: meta and entity stores. The metastore keeps high level information about each cache entry including HTTP request and response headers. This area stores small chunks of data that is accessed at a high frequency. The entitystore caches the response body content which can be a relatively large amount of data though it is accessed less frequently than the metastore.
+Rack::Cacheは、２つの異なるストレージ領域を持っています。: metaとentityのストアです。
+metaストアは、HTTPリクエストとレスポンスヘッダを含む、それぞれのキャッシュに関する高度なレベルの情報を格納します。
+この領域は、高頻度でアクセスされる小さな塊のデータを格納します。
+entityストアは、metaストアよりはアクセス頻度が下がるものの、比較的大きめのデータ量となるbodyの中身を格納します。
 
-Rack::Cache ships with three different storage engines: `file`, `heap`, and `memcache`. Storing data in the `file` engine is slower but memory efficient. Using `heap` means your process' memory will be used which is quicker but can have an impact on performance if it grows unbounded. Using `memcache` is the fastest option though it isn't well suited to store large objects.
+Rack::Cacheは、３つの異なるストレージエンジンを提供します。: `file`、`heap`、`memcache`です。
+`file`エンジンの格納データは、低速なものの、メモリ効率は良いです。
+`heap`エンジンを使うことは、プロセスメモリをより高速に使えるものの、無制限にプロセスメモリが増え続けるのであれば、
+パフォーマンスに大きな影響を与えます。
+`memcache`エンジンを使うことは、多数のオブジェクトを格納するには適さないものの、最も高速な手段となります。
 
 <div class="callout" markdown="1">
-For more information on the entity and meta stores read about [Rack Cache Storage](http://rtomayko.github.com/rack-cache/storage).
+entityストアとmetaストアに関する情報は、こちらを参照して下さい。
+<a href="http://rtomayko.github.com/rack-cache/storage">Rack Cache Storage</a>
 </div>
 
-Using the metastore with the `memcache` storage engine, which allows very quick access to shared meta-data, while using the `file` engine for the entitystore and its larger objects results in an efficient and predictable application performance profile and is recommended on Heroku.
+`memcache`エンジンでmetaストアを使うことは、共有されるmetaデータへ高速なアクセスが可能となることを意味します。
+`file`エンジンでentityストアとより多くのオブジェクトを扱うという選択肢もあるものの、
+効率的で予測可能なパフォーマンスを発揮し、Herokuでは推奨されています。
 
-## Install Memcache locally
+## Memcacheをローカルへインストール
 
 <div class="callout" markdown="1">
-Local installation instructions for other OSs can be found in the [Memcache add-on article](http://devcenter.heroku.com/articles/memcache).
+その他OSへのインストール方法は、こちらで見つけることが出来ます。
+<a href="http://devcenter.heroku.com/articles/memcache">Memcache add-on article</a>
 </div>
 
-To run your application locally and test the Rack::Cache setup you will need to have Memcache installed. You can install it on Mac OSX using a tool such as homebrew.
+アプリケーションをローカルで実行し、Rack::Cacheをテストするために、Memcacheをインストールする必要があります。
+Mac OSXでは、homebrewのようなツールを使用することで、インストール可能です。
 
     :::term
     $ brew install memcached
 
-At the end of installation homebrew will give you instructions on how to start Memcache manually and automatically on system start.
+homebrewでのインストールの最後に、システム起動時にMemcacheをマニュアルでスタートさせるか、自動でスタートさせるかの
+インストラクションが表示されます。
 
-## Configure Rails cache-store
+## Railsのキャッシュストアの設定
 
-Heroku recommends using Memcache with the [Dalli](https://github.com/mperham/dalli) gem as part of your `Rack::Cache` backend. In your `Gemfile` add:
+Herokuでは、Memcacheと一緒に、`Rack::Cache`のバックエンドとして
+[Dalli](https://github.com/mperham/dalli)というgemを使用することを推奨しています。
+`Gemfile`へ下記を追加して下さい。:
 
     :::ruby
     gem 'dalli'
 
-After running `bundle install` to establish Dalli as an application dependency tell Rails to use the Dalli client for its cache-store in `config/application.rb`.
+Dalliのアプリケーション依存関係を確立するために`bundle install`を実行した後、
+`config/application.rb`内の下記を修正することで、RailsへDalliをキャッシュストアとして使うことを伝えます。
 
     :::ruby
     config.cache_store = :dalli_store
 
-Confirm dalli/memcache configuration by starting a local Rails console session and getting/setting a simple key-value.
+ローカルのRailsコンソールを起動し、シンプルなKey-Valueのセット/ゲットをすることで、
+Dalli/Memcacheの設定を確定して下さい。
 
     :::term
     $ rails c
@@ -78,11 +95,12 @@ Confirm dalli/memcache configuration by starting a local Rails console session a
     > memcache.get('foo')
     'bar'
 
-Once you've configured your application to use memcached it's now time to configure Rack::Cache.
+Memcacheを使うためのアプリケーション設定が完了しますと、次は、Rack::Cacheを設定することとなります。
 
-## Configure Rack::Cache
+## Rack::Cacheの設定
 
-Modify your `config/environments/production.rb` environment file to specify the appropriate storage backends for Rails' built-in Rack::Cache integration.
+ビルトインされたRailsのRack::Cacheへ、適切なストレージのバックエンドを明示するため、
+`config/environments/production.rb`の環境設定ファイルを修正して下さい。
 
     :::ruby
     config.action_dispatch.rack_cache = {
@@ -92,16 +110,22 @@ Modify your `config/environments/production.rb` environment file to specify the 
     }
 
 <p class="note" markdown="1">
-If not specified, `Dalli::Client.new` automatically retrieves the Memcache server location from the `MEMCACHE_SERVERS` environment variable. Otherwise it will default to localhost and default port.
+仮に明示しなかった場合、`Dalli::Client.new`は自動的に`MEMCACHE_SERVERS`環境変数からMemcacheサーバの場所を
+検索します。環境変数から取得出来なければ、localhostと初期ポートをデフォルトとします。
 </p>
 
-## Serve static assets
+## 静的アセットの供給
 
 <div class="callout" markdown="1">
-See the `production.rb` config of the [reference application](https://github.com/heroku/rack-cache-demo/blob/master/config/environments/production.rb) on GitHub.
+`production.rb`のコンフィグに関しては、GitHub上のものを参照して下さい。
+<a href="https://github.com/heroku/rack-cache-demo/blob/master/config/environments/production.rb">reference application</a>
 </div>
 
 To allow your application to properly serve, invalidate and refresh static assets several config settings must be updated in `config/environments/production.rb`. Allow Rails to serve assets with the `serve_static_assets` setting.
+
+アプリケーションが適切に、静的アセットを供給、無効、リフレッシュ出来るように、`config/environments/production.rb`内の
+いくつかのコンフィグを更新する必要があります。`serve_static_assets`のセッティングを行うことで、
+Railsが静的アセットを供給出来るよう許可して下さい。
 
     :::ruby
     config.serve_static_assets = true
