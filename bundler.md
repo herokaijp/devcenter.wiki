@@ -1,35 +1,35 @@
 <div class="callout" markdown="1">
-Bundler can only be used on the [Cedar](cedar) and [Bamboo](bamboo) stacks. Bundler will not work on the [Aspen stack](aspen).
+Bundlerは、[Cedar](Cedar)と[Bamboo](bamboo)スタックのみで使用することができます。Bundlerは、[Aspen stack](aspen)では動作しません。
 </div>
 
-Bundler is the default gem manager for Rails 3, though it can be used with any Ruby project as it has no dependency on framework.  Bundler is the suggested way to manage your gems on Heroku.
+BundlerはRails 3のデフォルトのgemマネージャですが、フレームワークには依存していないので、どのようなRubyプロジェクトでも使用することができます。BundlerはHeroku上のgemを管理するのに推奨する方式です。
 
-Using Bundler
+Bundlerを使用する
 -------------
 
-To use, install bundler:
+使用するには、Bundlerをインストールします。
 
     :::term
     $ gem install bundler
 
-Create a file named `Gemfile` in the root of your app specifying what gems are required to run it:
+アプリケーションのルートに`Gemfile`という名前のファイルを作成し、実行に必要なgemを指定します。
 
     :::ruby
     source :gemcutter
     gem 'sinatra', '1.0'
 
-This file should be added to the git repository since it is part of the app. You should also add the `.bundle` directory to your `.gitignore` file.  Once you have added the `Gemfile`, it makes it easy for other developers to get their environment ready to run the app:
+それはアプリケーションの一部であるので、このファイルをgitリポジトリに追加する必要があります。また、`.bundle`ディレクトリは`.gitignore`ファイルに 追加します。`Gemfile`を追加することで、他の開発者がアプリを実行するための環境を準備するのを容易にします。
 
     :::term
     $ bundle install
 
-This ensures that all gems specified in `Gemfile`, together with their dependencies, are available for your application.  Running `bundle install` also generates a `Gemfile.lock` file, which should be added to your git repository. `Gemfile.lock` ensures that your deployed versions of gems on Heroku match the version installed locally on your development machine.
+これで、`Gemfile`に指定されたすべてのgemとそれに依存するgemと共にあなたのアプリケーションから利用できることを保証します。`bundle install`を実行することで`Gemfile.lock`ファイルが生成され、これはgitリポジトリに追加する必要があります。`Gemfile.lock`ファイルは、Heorkuにデプロイされたgemのバージョンがローカルの開発マシンにインストールされたのと一致することを保証します。
 
 <div class="warning" markdown="1">
-If the `platforms` section of your `Gemfile` contains Windows entries, such as `mswin` or `mingw`, then the `Gemfile.lock` file will be ignored.  
+あなたの`Gemfile`の`platforms`セクションに`mswin`や`mingw`などのWindowsの項目がある場合、`Gemfile.lock`ファイルは無視されます。
 </div>
 
-Heroku also uses that file to resolve and install your application dependencies automatically. All you need to do is to push it:
+Herokuが自動的にアプリケーションの依存関係を解決してインストールするためにそのファイルを使用しています。やらなければいけないことはそれをpushするだけです。
 
     :::term
     -----> Heroku receiving push
@@ -45,48 +45,48 @@ Heroku also uses that file to resolve and install your application dependencies 
            Compiled slug size is 10.7MB
     -----> Launching.... done
 
-Specifying Gems & Groups
+Gemsとグループを指定する
 ------------------------
 
-The recommended use of gem bundler is to bundle absolutely every gem your app depends upon.  This includes your framework (Rails, Sinatra, etc) and your database connectors. 
+gem bundlerの推奨する使用方法は、アプリケーションが依存しているすべてのgemを確実にバンドルすることです。これはフレームワーク（Rails、シナトラなど）やデータベースコネクタも含みます。
 
-Bundling Rails and other dependencies does increase your slug size by a few megabytes.  Increased slug size is a worthwhile tradeoff for vastly simplified dependency management, as well as the flexibility of being able to use any version of Rails you wish.
+Railsと他の依存関係をバンドルすると数メガバイトスラグのサイズが増加します。増加したスラグのサイズは、大幅に簡素化されて依存関係の管理および、あなたが望むRailsのすべてのバージョンを使用することができるという柔軟性のための価値あるトレードオフです。
 
-You can exclude certain groups from being installed by bundler using the `BUNDLE_WITHOUT` config var.
+config変数`BUNDLE_WITHOUT`を使用することで、bundlerでのインストールから特定のグループを除外することができます。
 
     :::term
     $ heroku config:add BUNDLE_WITHOUT="development:test"
 
-Please note - for the time being, the Cedar stack does not support `BUNDLE_WITHOUT`.
+当分の間、Cedarスタックは `BUNDLE_WITHOUT`をサポートし低ないことに 注意してください。
 
-Frameworks
+フレームワーク
 ---------
 
-### Using Bundler with Rails 3
+### Rails 3でBundlerを使用する
 
-Rails 3 is built on top of Bundler. That means there is no setup needed, all gems specified on the `Gemfile` are ready for use on your app.
+Rails 3は、バンドラー上に構築されています。これはセットアップが必要ないことを意味し、`Gemfile`に指定された全てのgemがあたたのアプリで利用する準備ができています。
     
-### Using Bundler with Rails 2.3.X
+### Rails 2.3.xでBundlerを使用する
 
-Follow the instructions [here](http://gembundler.com/rails23.html).  Remember to remove all your `config.gem` lines from your environment configuration file!  Also remember to specify the appropriate database gem for your app.
+[こちら](http://gembundler.com/rails23.html)に従ってください。環境設定ファイルから`config.gem`行を削除することを忘れないでください！また、アプリケーションに適切なデータベースgemを指定することを忘れないでください。
 
     :::ruby
-    gem "pg", :group => :production
+宝石 "PG"、：グループ=>：生産
     gem "sqlite3-ruby", :group => :development
     
-After you have added the code to your application, run
+アプリケーションにコードを追加した後、下記を実行します。
 
     :::term
     $ bundle install
     
-And your app is running with Bundler.
+そして、アプリケーションはBundlerで実行されます。
 
-### Using Bundler from Sinatra (or Other Rack Apps)
+### Sinatra（または他のRackアプリ）からBundlerを使用する
 
-Gembundler has a great set of [documentation](http://gembundler.com/sinatra.html) on how to use Bundler with Sinatra and other frameworks as well.
+Gembundlerには、Sinatraと他のフレームワークでBundlerを使用する方法についても同様に、素晴らしい[ドキュメント](http://gembundler.com/sinatra.html)一式があります。
 
 
-Further Reading
+参考文献
 ---------------
 
-* [Gem Bundler Docs](http://gembundler.com/)
+* [Gem Bundlerドキュメント](http://gembundler.com/)
