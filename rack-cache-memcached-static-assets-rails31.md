@@ -28,14 +28,14 @@ Rack::Cacheは、[Rack](http://rack.rubyforge.org/doc/)のミドルウェアで�
 それぞれのRackミドルウェアは、いくつかのアクションを実行し、それからRack内の次のミドルウェアへリクエストをパスします。
 最終的にはリクエストは適切にフォーマットされ、アプリケーションに返されます。
 
-Rackは、計量かつ柔軟に記述されます。もしミドルウェアが、直接、リクエストに対しレスポンス出来るのであれば、
+Rackは、軽量かつ柔軟に記述されます。もしミドルウェアが、直接、リクエストに対しレスポンス出来るのであれば、
 Railsアプリケーションへアクセスする必要はありません。これは、リクエストがより早く返され、Railsアプリケーションの
 全体のロードを減らすことを意味します。
 
 ## Rack::Cache のストレージ
 
 Rack::Cacheは、２つの異なるストレージ領域を持っています。: metaとentityのストアです。
-metaストアは、HTTPリクエストとレスポンスヘッダを含む、それぞれのキャッシュに関する高度なレベルの情報を格納します。
+metaストアは、HTTPリクエストとレスポンスヘッダーを含む、それぞれのキャッシュに関する高度なレベルの情報を格納します。
 この領域は、高頻度でアクセスされる小さな塊のデータを格納します。
 entityストアは、metaストアよりはアクセス頻度が下がるものの、比較的大きめのデータ量となるbodyの中身を格納します。
 
@@ -121,76 +121,81 @@ Memcacheを使うためのアプリケーション設定が完了しますと、
 <a href="https://github.com/heroku/rack-cache-demo/blob/master/config/environments/production.rb">reference application</a>
 </div>
 
-To allow your application to properly serve, invalidate and refresh static assets several config settings must be updated in `config/environments/production.rb`. Allow Rails to serve assets with the `serve_static_assets` setting.
-
 アプリケーションが適切に、静的アセットを供給、無効、リフレッシュ出来るように、`config/environments/production.rb`内の
-いくつかのコンフィグを更新する必要があります。`serve_static_assets`のセッティングを行うことで、
-Railsが静的アセットを供給出来るよう許可して下さい。
+いくつかのコンフィグを更新する必要があります。
+`serve_static_assets`の設定を行うことで、Railsが静的アセットを供給出来るよう許可して下さい。
 
     :::ruby
     config.serve_static_assets = true
 
-Additionally, specify how long an item should stay cached by setting the Cache-Control headers. Without a Cache-Control header static files will not be stored by `Rack::Cache`
+さらに、Cache-Controlヘッダーを設定することで、アイテムがどのくらいの期間キャッシュされるかを明示して下さい。
+Cache-Controlヘッダーの設定無しに、静的ファイルが`Rack::Cache`によりストアされることはありません。
 
     :::ruby
     config.static_cache_control = "public, max-age=2592000"
 
-These settings tell `Rack::Cache` to store static elements for a very long time. To properly invalidate modified files Rails updates a hash digest in the file name. Enable this approach with the `config.assets.digest` setting.
+これらの設定は、`Rack::Cache`がとても長い時間、静的な要素をストアすることを意味します。
+変更されたファイルのキャッシュを適切に無効化するために、Railsはファイル名のハッシュダイジェストを更新します。
+`config.assets.digest`を設定することで、この動作を可能とします。
 
     :::ruby
     config.assets.digest = true
 
-You also want to confirm that caching is turned on in production.
+本番環境でもこのキャッシュ設定を有効としたいでしょう。下記の設定を行って下さい。
 
     :::ruby
     config.action_controller.perform_caching = true
 
-## Provision Memcache add-on
+## Memcacheアドオンの準備
 
-Since you will use memcache as your `Rack::Cache` metastore, you will need to add the [Memcache add-on](https://addons.heroku.com/memcache) to your application on Heroku.
+`Rack::Cache`のmetaストアとして、Memcacheを使うでしょうから、
+[Memcacheアドオン](https://addons.heroku.com/memcache) をHeroku上のアプリケーションへ追加する必要があります。
 
     :::term
     $ heroku addons:add memcache
     ----> Adding memcache to myapp... done, v25 (free)
 
-## Caching in production
+## 本番環境のキャッシュ
 
-Deploy the application to Heroku and use the `heroku logs` command to view cache output.
+アプリケーションをHerokuへディプロイし、キャッシュの結果を見るために、`heroku logs`コマンドを実行して下さい。
 
     :::term
     $ git push heroku master
     $ heroku logs --ps web -t
 
 <div class="callout" markdown="1">
-Using a hard refresh clears your browser cache and is useful for forcing asset requests.
+ハードリフレッシュは、ブラウザのキャッシュをクリアし、アセットのリクエストを強制するために役立ちます。
 </div>
 
-You should see `cache` entries in your production log-stream. Tailing `miss, store` tokens indicate that the item was not found in the cache but has been saved for the next request.
+沢山あるログの中から`cache`エントリを参照して下さい。
+`miss, store`は、対象のアイテムがキャッシュ内に見つからなかったものの、次回リクエスト時のために保存されたことを示唆しています。
 
     :::term
     cache: [GET /assets/application-95bd4fe1de99c1cd91ec8e6f348a44bd.css] miss, store
     cache: [GET /assets/application-95fca227f3857c8ac9e7ba4ffed80386.js] miss, store
     cache: [GET /assets/rails-782b548cc1ba7f898cdad2d9eb8420d2.png] miss, store
 
-`fresh` indicates item was found in cache and will be served from cache.
+`fresh`は、対象のアイテムがキャッシュ内に見つかり、キャッシュから供給されることを示唆しています。
 
     :::term
     cache: [GET /assets/application-95bd4fe1de99c1cd91ec8e6f348a44bd.css] fresh
     cache: [GET /assets/application-95fca227f3857c8ac9e7ba4ffed80386.js] fresh
     cache: [GET /assets/rails-782b548cc1ba7f898cdad2d9eb8420d2.png] fresh
 
-Your Rails 3.1+ application is now configured to cache static assets using Memcached, freeing up dynos to perform dynamic application requests.
+これで、あなたのRails 3.1+のアプリケーションが、Memcacheを使い、ダイナミックなアプリケーションのリクエストを
+実現させるためにdynosを有効活用し、静的アセットをキャッシュするよう設定されたこととなります。
 
-## Debugging
+## デバッグ
 
-If a setting is not configured properly, you might see `miss` in your logs instead of `store` or `fresh`.
+もし設定が適切になされていないと、`store`や`fresh`の代わりに、`miss`を見ることになります。
 
     :::term
     cache: [GET /assets/application-95bd4fe1de99c1cd91ec8e6f348a44bd.css] miss
     cache: [GET /assets/application-95fca227f3857c8ac9e7ba4ffed80386.js] miss
     cache: [GET /assets/rails-782b548cc1ba7f898cdad2d9eb8420d2.png] miss
 
-When this happens ensure that the Cache-Control header exists by using `curl` to inspect asset response headers.
+この現象が発生した場合、アセットのレスポンスヘッダーを検査するために、`curl`を使い、
+Cache-Controlヘッダーが存在していることを確実にします。
 
     :::term
     $ curl -I 'http://rack-cache-demo.herokuapp.com/assets/shipit-72351bb81da0eca408d9bd8342f1b972.jpg'
@@ -202,20 +207,25 @@ When this happens ensure that the Cache-Control header exists by using `curl` to
     Last-Modified: Sun, 25 Mar 2012 01:51:21 GMT
     X-Rack-Cache: fresh
 
-The response headers should contain `Cache-Control` with the value specific in the `config.static_cache_control` setting i.e.: `public, max-age=2592000`. Also confirm that you are seeing the `X-Rack-Cache` header indicating the status of your asset (fresh/store/miss). If you see unexpected results please check your production configuration settings. 
+レスポンスヘッダーは、`Cache-Control`を含んでいるべきであり、`config.static_cache_control`内に設定した
+詳細な値（例えば、`public, max-age=2592000`）を返すべきです。
+また、アセットの状態(fresh/store/miss)を示す`X-Rack-Cache`ヘッダーが表示されているかを確認して下さい。
+もし、予期せぬ結果が表示されているのであれば、本番環境の設定を確認して下さい。
 
+### thin上のRackサーバー環境
 
-### Rack server environment on thin
-
-When using the thin web server, ensure that `Rack::Cache` settings are properly configured, by passing `$RACK_ENV` at start time in your [Procfile](https://devcenter.heroku.com/articles/procfile).
+thinをwebサーバーとして使用する場合、`Rack::Cache`の設定が適切になされているかを
+[Procfile](procfile)内の開始位置に`$RACK_ENV`を渡すことで確認して下さい。
     
     web: bundle exec rails server thin -p $PORT -e $RACK_ENV
 
+### ファイルバージョンの不一致
 
-
-### Inconsistent file versions
-
-If you modify a file and your server continues to serve the old file check that you committed it to your Git repository before deploying. You can check to see if it exists in your compiled code by using `heroku run bash` and listing the contents of the `public/assets` directory. This directory should contain the hashed asset file names.
+もし、ファイルを変更したにも関わらず、サーバーが古いファイルを返し続ける場合、ディプロイする前に、
+Gitのリポジトリにコミットされているかを確認して下さい。
+ファイルがコンパイル済みのコードに存在するかは、`heroku run bash`コマンドを実行し、
+`public/assets`ディレクトリの中身を見ることで確認可能です。
+このディレクトリは、ハッシュ化されたファイル名のアセットを管理しています。
 
     :::term
     $ heroku run bash
@@ -226,7 +236,7 @@ If you modify a file and your server continues to serve the old file check that 
     application-95fca227f3857c8ac9e7ba4ffed80386.js       application.js            rails.png
     application-95fca227f3857c8ac9e7ba4ffed80386.js.gz    application.js.gz
 
-Also confirm that the file is listed in Rails' `manifest.yml`.
+また、ファイルがRailsの`manifest.yml`にリストされていることを確認して下さい。
 
     :::term
     $ cat public/assets/manifest.yml
@@ -234,4 +244,5 @@ Also confirm that the file is listed in Rails' `manifest.yml`.
     application.js: application-95fca227f3857c8ac9e7ba4ffed80386.js
     application.css: application-95bd4fe1de99c1cd91ec8e6f348a44bd.css
 
-If the file you're looking for does not show up try running `bundle exec rake assets:precompile RAILS_ENV=production` locally and ensure that it is in your own `public/assets` directory.
+もし、探しているファイルが見つからないのであれば、ローカルで`bundle exec rake assets:precompile RAILS_ENV=production`を
+実行し、`public/assets`ディレクトリにファイルが存在していることを確認して下さい。
