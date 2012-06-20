@@ -1,6 +1,10 @@
-Web Usability isn't just about the User Interface: a large component of usability is speed. On the web, that translates to page load time performance. While focusing on your application code is important, there are many quick win improvements that can be made to the User Interface to dramatically speed up page loads.
+Webのユーザビリティは、ユーザーインターフェースに限るわけではありません: ユーザビリティの大きな構成要素は、速度です。
+Webでは、速度とはページのロード時間のパフォーマンスと読み替えられます。アプリケーションのコードにフォーカスすることは重要で、
+ページのロード時間を劇的に改善するためのユーザーインターフェースを作り出す簡単な必勝法がたくさん存在します。
 
-Using a Content Delivery Network (CDN) optimises the delivery of static assets on your site. This allows us to offload all requests for these static assets off of your web dynos, which in turn will free those dynos to handle more requests for dynamic content.
+Content Delivery Network (CDN)を使うことは、サイトにある静的アセットの配信を最適化してくれます。
+このことは、静的アセットへの全リクエストに対するWeb dynoの負荷を下げ、代わりに、動的コンテンツへの
+より多くのリクエストを処理出来るよう、dynoを解放します。
 
 With a Rails 3.1 application on Heroku Cedar when you `git push heroku` your assets will all be pre-compiled as part of the deploy process by using the rake task `bundle exec rake assets:precompile`.
 
