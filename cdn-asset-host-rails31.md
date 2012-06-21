@@ -6,53 +6,64 @@ Content Delivery Network (CDN)を使うことは、サイトにある静的ア�
 このことは、静的アセットへの全リクエストに対するWeb dynoの負荷を下げ、代わりに、動的コンテンツへの
 より多くのリクエストを処理出来るよう、dynoを解放します。
 
-With a Rails 3.1 application on Heroku Cedar when you `git push heroku` your assets will all be pre-compiled as part of the deploy process by using the rake task `bundle exec rake assets:precompile`.
+Heroku Cedar上のRails 3.1アプリケーションで、`git push heroku`を実行した場合、
+`bundle exec rake assets:precompile`のRakeタスクを使うことで、ディプロイのプロセスの一環として、
+アセットがプリコンパイルされます。
 
-This article will show you how to use the  [asset_sync](https://github.com/rumblelabs/asset_sync) gem for a one-step process to push your Rails 3.1 compiled assets into a CDN.
+この記事では、Rails 3.1のコンパイル済みアセットをCDNへ移行することを一工程で可能とする
+[asset_sync](https://github.com/rumblelabs/asset_sync)というgemの使い方をお見せします。
 
 <p class="note" markdown="1">
-For simpler, but less performant, in-application static asset caching see the [Rack::Cache and memcached in Rails 3.1+](rack-cache-memcached-static-assets-rails31) article.
+よりシンプルですが、パフォマーンスが劣る、アプリケーション組み込み型の静的アセットキャッシュに関しては、
+[Rack::Cache and memcached in Rails 3.1+](rack-cache-memcached-static-assets-rails31)の記事を参照して下さい。
 </p>
 
-Installation
+インストール方法
 ------------
 
-Add the gem into your `Gemfile`:
+`Gemfile`へ下記のgemを追加して下さい。:
 
     :::ruby
     gem "asset_sync"
 
-Install:
+インストール:
 
     :::term
     $ bundle install
 
-Configuration
+設定
 -------------
 
-[Sign up for an S3 account](http://aws.amazon.com/s3/) if you don't already have one, then add your credentials as [config vars](config-vars):
+まだお持ちでなければ、[S3 アカウントのサインアップ](http://aws.amazon.com/s3/)を行って下さい。
+その後で、[config vars](config-vars)へ証明書の追加を行います。:
 
     :::term
     $ heroku config:add FOG_PROVIDER=AWS AWS_ACCESS_KEY_ID=xxx AWS_SECRET_ACCESS_KEY=yyy
 
-You also need to chose a bucket name. Typically this will be something like yourappname-assets. If the bucket doesn't exist yet you should sign in to the [AWS Management Console](http://aws.amazon.com/console/) and create it first.
+また、バケット名を選択する必要があります。通常は、アプリ名-assetsのような感じになるでしょう。
+バケットがまだ存在していないのであれば、[AWS Management Console](http://aws.amazon.com/console/)へサインインし、
+最初にバケットを作っておく必要があります。
 
     :::term
     $ heroku config:add FOG_DIRECTORY=yourappname-assets
 
-In `config/environments/production.rb`, set your `asset_host`:
+`config/environments/production.rb`内に、`asset_host`を記述して下さい。:
 
     :::ruby
     config.action_controller.asset_host = "https://#{ENV['FOG_DIRECTORY']}.s3.amazonaws.com"
 
-Make sure you're using the Rails [AssetTagHelper](http://api.rubyonrails.org/classes/ActionView/Helpers/AssetTagHelper.html) methods (like `image_tag`). This will ensure all of your assets will reference the new asset host.
+Railsの[AssetTagHelper](http://api.rubyonrails.org/classes/ActionView/Helpers/AssetTagHelper.html)メソッド
+（`image_tag`のような）を使用していることを確認して下さい。
+このことは、アプリのアセットが、新しいアセットのホストを参照することを保証します。
 
-If you are using an S3 region other than the default (United States) make sure to check out all the configuration options for the initializer in the full documentation on Github [asset_sync](https://github.com/rumblelabs/asset_sync).
+デフォルト (United States)以外のS3リージョンをお使いの場合、初期化プログラムの全設定オプションについて書かれた
+Github上のドキュメント[asset_sync](https://github.com/rumblelabs/asset_sync)を必ず参照して下さい。
 
-Syncing assets
+アセットの同期
 --------------
 
-After deploying your app via `git push heroku master`, you can sync your assets.  You may run this before or after running your database migrations.
+`git push heroku master`でアプリをディプロイ後、アセットを同期することが出来ます。
+データベースのマイグレーション実行前、実行後のいずれかで、下記の処理を実行して下さい。
 
     :::term
     $ heroku run rake assets:precompile
@@ -69,17 +80,19 @@ After deploying your app via `git push heroku master`, you can sync your assets.
     Uploading: assets/manifest.yml
     Done.
 
-Your assets will be compiled on Heroku and then synced up to your S3 bucket.
+Heroku上でアセットがコンパイルされ、S3のバケットと同期が行われます。
 
-Staging/production
+ステージング環境/本番環境
 ------------------
 
 If you have multiple deploys of your app (most commonly, staging and production) you should set each app to have its own `FOG_DIRECTORY`.  For example:
+複数のディプロイ（ほとんどの場合、ステージング環境と本番環境）を行っている場合、それぞれの環境に
+自身の`FOG_DIRECTORY`を管理するよう、設定する必要があります。
 
     $ heroku config:add FOG_DIRECTORY=yourappname-assets --remote production
     $ heroku config:add FOG_DIRECTORY=yourappname-assets-staging --remote staging
 
-[Read more about Git remotes and staging/production deploys of your app.](multiple-environments)
+[Gitリモートとステージング環境/本番環境のディプロイ](multiple-environments)に関しては、こちらを参照して下さい。
 
 SSL Support
 -----------
