@@ -15,7 +15,7 @@ Heroku Cedar上のRails 3.1アプリケーションで、`git push heroku`を実
 
 <p class="note" markdown="1">
 よりシンプルですが、パフォマーンスが劣る、アプリケーション組み込み型の静的アセットキャッシュに関しては、
-[Rack::Cache and memcached in Rails 3.1+](rack-cache-memcached-static-assets-rails31)の記事を参照して下さい。
+<a href="/herokaijp/devcenter/wiki/rack-cache-memcached-static-assets-rails31">[Rack::Cache and memcached in Rails 3.1+]</a>の記事を参照して下さい。
 </p>
 
 インストール方法
@@ -54,7 +54,7 @@ Heroku Cedar上のRails 3.1アプリケーションで、`git push heroku`を実
 
 Railsの[AssetTagHelper](http://api.rubyonrails.org/classes/ActionView/Helpers/AssetTagHelper.html)メソッド
 （`image_tag`のような）を使用していることを確認して下さい。
-このことは、アプリのアセットが、新しいアセットのホストを参照することを保証します。
+このことは、アプリのアセットが、新しいアセットホストを参照することを保証します。
 
 デフォルト (United States)以外のS3リージョンをお使いの場合、初期化プログラムの全設定オプションについて書かれた
 Github上のドキュメント[asset_sync](https://github.com/rumblelabs/asset_sync)を必ず参照して下さい。
@@ -85,7 +85,6 @@ Heroku上でアセットがコンパイルされ、S3のバケットと同期が
 ステージング環境/本番環境
 ------------------
 
-If you have multiple deploys of your app (most commonly, staging and production) you should set each app to have its own `FOG_DIRECTORY`.  For example:
 複数のディプロイ（ほとんどの場合、ステージング環境と本番環境）を行っている場合、それぞれの環境に
 自身の`FOG_DIRECTORY`を管理するよう、設定する必要があります。
 
@@ -94,10 +93,10 @@ If you have multiple deploys of your app (most commonly, staging and production)
 
 [Gitリモートとステージング環境/本番環境のディプロイ](multiple-environments)に関しては、こちらを参照して下さい。
 
-SSL Support
+SSLのサポート
 -----------
 
-Conditional asset hosts may be used for sites served with both SSL and non-SSL assets:
+条件付きのアセットホストは、SSLと非SSLのアセット両方が提供されるサイトに使えます。:
 
     :::ruby
     config.action_controller.asset_host = Proc.new do |source, request|
@@ -105,24 +104,25 @@ Conditional asset hosts may be used for sites served with both SSL and non-SSL a
       "#{method}://#{ENV['FOG_DIRECTORY']}.s3.amazonaws.com"
     end
 
-CDN Support
+CDNのサポート
 -----------
     
-Large sites that want to maximize their speed may be using [Cloudfront](http://aws.amazon.com/cloudfront/), so enter your Cloudfront host:
+速度を最大限出したい大規模なサイトでは、[Cloudfront](http://aws.amazon.com/cloudfront/)を使うことでしょう。
+Cloudfrontホストを入力して下さい。:
 
     :::ruby
     config.action_controller.asset_host = "http://yourhost.cloudfront.net"
 
-Local Testing
+ローカルでのテスト
 -------------
 
-You can also sync your assets from your local machine by setting your config values as environment variables.
+環境変数として、設定値をセットすることで、ローカル端末のアセットを同期させることも出来ます。
 
     :::term
     $ export AWS_ACCESS_KEY_ID=xxx export AWS_SECRET_ACCESS_KEY=yyy
     $ export FOG_DIRECTORY=yourapp-dev-assets
 
-Then compile and sync your assets:
+この後で、コンパイルの実施、アセットの同期を行って下さい。:
 
     :::term
     $ bundle exec rake assets:precompile
@@ -130,46 +130,52 @@ Then compile and sync your assets:
     Uploading: assets/application-9f98b53212a48cc52bc1db6f3031e546.css.gz
     Done.
 
-Booting up your local Rails app should now show all of the assets loading off the remote asset host. (Once you know everything is working you may want to revert your development environment config to not use an external asset host. Otherwise this will require running the compile task after each change to CSS and JavaScript).
+ローカルのRailsアプリを起動すると、リモートのアセットホストからロードされた全てのアセットが表示されるでしょう。
+（一度、全てが正常動作していることをを知ったら、外部のアセットホストを使わないよう、開発環境の設定値を戻したくなるかもしれません。
+ただ、そうすると、CSSとJavaScriptに変更が入る度に、コンパイルを実行する必要が発生します。）
 
-Asset References in CSS / JS
+CSS / JS内のアセット参照
 ----------------------------
 
-If you are using background image references in your *CSS* you will need some additional configuration to ensure those also reference the new asset host. Our approach is to use the new *multiple asset pre-processor* support. 
+もし、*CSS*内でbackground imageの参照を使っているのであれば、これらが新しいアセットホストを参照するよう、
+いくつかの追加設定が必要となります。私たちの手法は、新たな*multiple asset pre-processor*サポートを使うこととしています。
 
-For example, the file `app/assets/master.css`:
+例えば、`app/assets/master.css`ファイルは:
 
     :::css
     .selector {
       background: url('logo.png');
     }
 
-Would become `app/assets/master.css.erb`:
+`app/assets/master.css.erb`となるでしょう。:
 
     :::css
     .selector {
       background: url(<%= asset_path 'logo.png' %>);
     }
 
-Results
+検証結果
 -------
 
-Visit your app in your browser.  If you open the **Resources** tab in the Safari or Google Chrome developer you can see that the app is now serving assets from S3.
+ブラウザからアプリを訪問してみて下さい。SafariまたはChromeで、**Resources**タブを開くと、
+S3からアセットが提供されていることを確認出来るでしょう。
 
-You can also do some ad-hoc benchmarks to see the difference in speed from our original and new asset host:
+通常設定とアセットホストを使った場合の速度の違いを確認するために、ベンチマークテストを実施することも可能です。:
 
     :::term
     $ time curl http://my-domain.org/assets/logo.png > /dev/null
 
     $ time curl http://my-bucket.s3.amazonaws.com/assets/logo-f3626b3c07a87edb678237aa63edb414.png > /dev/null
 
-Advanced Configuration
+高度な設定
 ----------------------
 
-There are additional features available in asset_sync, not covered in this article.  Read the [full documentation](https://github.com/rumblelabs/asset_sync) to learn about:
-	
-* Support for Rackspace
-* Multi-region support
-* Automatic gzip compression
-* Flags for keeping or deleting previously compiled files
-* Additional configuration options
+この記事では紹介しきれない、asset_syncの追加機能があります。
+以下のようなことを学ぶために、[完全版ドキュメント](https://github.com/rumblelabs/asset_sync)をお読み下さい。:
+
+* Rackspaceのサポート
+* マルチリージョンのサポート
+* gzipへの自動圧縮
+* 前回コンパイルされたファイルの保管、削除のためのフラグについて
+* 追加設定のオプションについて
+
