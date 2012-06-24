@@ -1,8 +1,16 @@
 <div class="callout" markdown="1">
-Web applications will typically have a small handful of pages that take an exceptionally long time to load. On Heroku, long running requests can tie up your dynos and seriously effect application performance. Use [New Relic](newrelic) to determine which pages and database requests are running slowly (see the Web Transactions and Database tabs). Examine the longest running requests. If they are caused by slow database or API transactions, then use low-level caching (i.e. `Rails.cache.read/write/fetch`) to cache the information. 
+Webアプリケーションは、ロードに予期せぬ時間を要するページを、少しばかり抱えてしまうことが良くあります。
+Heroku上では、長時間のリクエストがdynoと結びつき、アプリケーションのパフォーマンスに深刻な影響を与えます。
+どのページ、どのデータベースが低速なのかを判断するために、[New Relic](newrelic)を使用して下さい。
+（Webトランザクションとデータベースのタブを参照して下さい。）
+一番時間を要するリクエストを試験してみて下さい。もし、原因が低速なデータベース、またはAPIのトランザクションにあるのであれば、
+情報をキャッシュするために、低水準のキャッシュ（例えば、`Rails.cache.read/write/fetch`）を使用して下さい。
 </div>
 
-Heroku recommends against using 'automagic' caching libraries such as cache-money or cache_fu. We have spent time searching for an easy caching solution, but haven't found one that with which we are satisfied. In general caching is an application-specific endeavor. The below is a roadmap for approaching performance enhancement through caching on a Rails app running on Heroku.
+Herokuは、'automagic'のcache-moneyやcache_fuのようなライブラリを使わないことを推奨します。
+我々は、容易なキャッシュ解決方法を模索中ですが、満足行くものを見つけ出せていません。
+一般的にキャッシュは、アプリケーションに特化した試みです。以下は、Heroku上でRailsアプリを走らせる上で、キャッシュを使い
+パフォーマンス向上を計るためのロードマップとなります。
 
 Once you have [configured your application to use memcached](memcache), Rails will automatically use it for both action and fragment caching.
 
