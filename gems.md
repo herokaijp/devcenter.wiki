@@ -1,3 +1,4 @@
-Ruby gems can be installed on Heroku via [Bundler](http://gembundler.com) and an associated `Gemfile`.
+Ruby Gemsは、[Bundler](http://gembundler.com)と関連する`Gemfile`を介して、
+Herokuにインストールされます。
 
-See the [gem manifest](gemmanifest) page for full details on the *deprecated* `.gems` support.
+*廃止された* `.gems`のサポートに関する詳細は、[gem manifest](gemmanifest)のページを参照して下さい。
