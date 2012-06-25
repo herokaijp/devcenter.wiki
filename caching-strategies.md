@@ -20,7 +20,7 @@ Railsは、アクションキャッシュとフラグメントキャッシュの
 Railsに[組み込まれたページキャッシュ機能](http://guides.rubyonrails.org/caching_with_rails.html#page-caching)は、
 ファイルシステムへの書き込み権限を必要とします。そのようなものは、Heroku上では動作しません。
 しかしながら、我々が提供する[Varnish HTTP Cache](http-caching)は、同等のことを満たしてくれます。
-（しかも、驚くほど早く実装出来ます。）
+（しかも、驚くほど早く動作します。）
 HTTPキャッシュのサポートは、全てのHerokuアプリケーションに組み込まれており、memcachedを必要としません。
 
 Varnishのページキャッシュは、before_filterのロジックを必要としないページ（典型的なのは、認証のページ）に適切です。
