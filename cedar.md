@@ -1,4 +1,3 @@
-ceda
 Celedon Cedar is Heroku's most recent [runtime stack](stack) and is a flexible, polyglot environment with robust introspection and erosion-resistance capabilities. It embodies the [Twelve-factor app](http://www.12factor.net) methodology of building, deploying and managing modern web applications.
 
 Celedon Cedar は Herokuの最新の (ランタイム スタック)[wiki/stack]です。堅牢なイントロスペクションとエロージョン抵抗機能を備えた、柔軟で多言語環境です。それは展開とモダンなWebアプリケーションにおけるビルド、デプロイ、管理の方法論である[12factor](http://www.12factor.net)を体現しています。
@@ -93,6 +92,8 @@ The process model also allows applications with logical components to manage and
 
 Cedar's flexibility is most evident with the `heroku run` command which lets you execute any command against your application. Many languages support a [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) which gives you a console with which to interact with your application. Use `heroku run` to establish an interactive session with a remote REPL for a Clojure app.
 
+Cedar の柔軟さは、あなたのアプリケーションに対してどんなコマンドでも実行できる `heroku run` コマンドでも明らかです。多くの言語は、コンソールでアプリケーションと対話するための [REPL](http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop) をサポートしています。`heroku run` を使うと、 Clojure アプリケーション用のリモート REPL 対話セッションを確立できます。
+
     :::term
     $ heroku run "lein repl"
     Running lein repl attached to terminal... up, run.1
@@ -100,6 +101,8 @@ Cedar's flexibility is most evident with the `heroku run` command which lets you
     user=>
 
 [One-off processes](oneoff-admin-ps), such as rake tasks for Ruby applications, can also be executed against their remote environment on Heroku.
+
+Ruby アプリケーションの rake タスクのような [ワンオフプロセス](oneoff-admin-ps) も、同様に Heroku のリモート環境に対して実行できます。
 
     :::term
     $ heroku run rake db:migrate
