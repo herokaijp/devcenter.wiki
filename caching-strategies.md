@@ -12,13 +12,22 @@ Herokuは、'automagic'のcache-moneyやcache_fuのようなライブラリを�
 一般的にキャッシュは、アプリケーションに特化した試みです。以下は、Heroku上でRailsアプリを走らせる上で、キャッシュを使い
 パフォーマンス向上を計るためのロードマップとなります。
 
-Once you have [configured your application to use memcached](memcache), Rails will automatically use it for both action and fragment caching.
+一度、[memcachedを使うようアプリケーションを設定](memcache)した場合、
+Railsは、アクションキャッシュとフラグメントキャッシュの両方を自動的に使うようになります。
 
-## Page Caching
+## ページキャッシュ
 
-Rails's [built-in page-caching](http://guides.rubyonrails.org/caching_with_rails.html#page-caching) requires write-access to the file system. As such it does not work on Heroku. However our [Varnish HTTP Cache](http-caching) will accomplish the same thing (and do it amazingly quickly). HTTP caching support is built into every Heroku application and does not require memcached.
+Railsに[組み込まれたページキャッシュ機能](http://guides.rubyonrails.org/caching_with_rails.html#page-caching)は、
+ファイルシステムへの書き込み権限を必要とします。そのようなものは、Heroku上では動作しません。
+しかしながら、我々が提供する[Varnish HTTP Cache](http-caching)は、同等のことを満たしてくれます。
+（しかも、驚くほど早く実装出来ます。）
+HTTPキャッシュのサポートは、全てのHerokuアプリケーションに組み込まれており、memcachedを必要としません。
 
-Varnish page caching is appropriate for pages that don't require any before_filter logic (typically authentication) and that are the same for all users (i.e. don't have any customized content). As the application owner, you simply need to decide how up-to-date (or out-of-date) you need the page to be. See the [http cache](/articles/http-caching#caching_dynamic_content_by_age) documentation for instructions on how to set it up.
+Varnishのページキャッシュは、before_filterのロジックを必要としないページ（典型的なのは、認証のページ）に適切です。
+そして、それは全てのユーザー（すなわち、カスタマイズされたコンテンツを持たない）にとって同様です。
+アプリケーションの所有者として、どのようにページを最新式（または旧式）にするかを決める必要があります。
+設定方法のインストラクションは、
+[http cache](/articles/http-caching#caching_dynamic_content_by_age)のドキュメントを参照して下さい。
 
 ## Action Caching
 
