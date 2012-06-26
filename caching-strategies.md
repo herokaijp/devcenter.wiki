@@ -29,13 +29,18 @@ Varnishのページキャッシュは、before_filterのロジックを必要と
 設定方法のインストラクションは、
 [http cache](/articles/http-caching#caching_dynamic_content_by_age)のドキュメントを参照して下さい。
 
-## Action Caching
+## アクションキャッシュ
 
-If your pages requires authentication or other before/after filters, the content can still be cached using rails [built-in action caching](http://guides.rubyonrails.org/caching_with_rails.html#action-caching). Action caching uses (and requires) the [Heroku Memcache add-on](memcache). 
+あなたが作成しているページが、認証や、その他before/afterフィルターが必要な場合、
+Railsに[組み込まれたアクションキャッシュ機能](http://guides.rubyonrails.org/caching_with_rails.html#action-caching)を
+使うことで、コンテンツをキャッシュし続けることが可能です。アクションキャッシュは、[HerokuのMemcacheアドオン](memcache)を
+使います。（必須となります。）
 
-Simply add `caches_action :<action_name>` to your controller to turn on caching for specific actions. If your layout contains dynamic elements (such as your user's name or email address in the header), you can render the layout dynamically while still caching the action's contents. Use the `:layout => false` flag to accomplish this. Finally, you can use the `expire_action` command to remove the action from you cache when new data is written.
+特定のアクションへのキャッシュを有効にするため、シンプルにコントローラーへ`caches_action :<action_name>`と追記して下さい。
+もし、レイアウトに動的コンテンツ（ヘッダー内のユーザー名やemailアドレスのようなもの）を含む場合、
+アクションのコンテンツをキャッシュし続けながら、動的にレイアウトをレンダーすることが可能です。
 
-The following Rails controller code illustrate these concepts:
+下記コントローラーのコードが、これらの概念を明確にしてくれます。:
 
     :::ruby
     # products_controller.rb
@@ -59,11 +64,13 @@ The following Rails controller code illustrate these concepts:
 
     end
 
-(source: [Rails Guides](http://guides.rubyonrails.org/caching_with_rails.html#action-caching))
+(ソース: [Rails Guides](http://guides.rubyonrails.org/caching_with_rails.html#action-caching))
 
-## Fragment Caching
+## フラグメントキャッシュ
 
-Fragment caching is a great mechanism for caching widgets or partials in your application. Fragment caching uses (and requires) the [Heroku Memcache add-on](memcache). For example, if your app lists products like this:
+フラグメントキャッシュは、アプリ内のウィジェットやパーシャルをキャッシュするための素晴らしい仕組みです。
+フラグメントキャッシュは、[HerokuのMemcacheアドオン](memcache)を使います。（必須となります。）
+例えば、アプリがproductsをこのようにリスト化しているとします。:
 
     :::ruby
     # index.html.erb
@@ -73,7 +80,8 @@ Fragment caching is a great mechanism for caching widgets or partials in your ap
     <div><%= link_to product, product.name %>: <%= product.price%></div>
     <div><%= do_something_comlicated%></div>
     
-Then you could easily cache the partial for each individual product with fragment caching. Rails will automatically generate a cache key if you pass it an ActiveRecord object:
+それであれば、フラグメントキャッシュを使うことで、product毎のパーシャルを簡単にキャッシュすることが出来るでしょう。
+パーシャルにActiveRecordオブジェクトを渡せば、Railsは、自動的にキャッシュキーを生成します。:
 
     :::ruby
     # _product.html.erb
@@ -82,7 +90,10 @@ Then you could easily cache the partial for each individual product with fragmen
        <div><%= do_something_comlicated%></div>
     <% end %>
 
-Another fragment caching strategy is to cache widgets or other discrete portions of pages that do not need to be refreshed from your live datastore for each new page load. If for example the front page of your website listed top selling products, you could cache this fragment. Let's assume that you want to refresh the information every hour:
+別のフラグメントキャッシュ戦略として、新たなページロード毎に直接データストアからリフレッシュする必要の無い
+ウィジェットやその他ページの一部分をキャッシュするという方法があります。例えば、ウェブサイトのフロントページが、
+売上高トップのproductsをリスト表示する場合、このフラグメントをキャッシュすることが出来るでしょう。
+1時間毎に、情報をリフレッシュしたいと仮定します。:
 
     :::ruby
     # index.html.erb
@@ -93,7 +104,7 @@ Another fragment caching strategy is to cache widgets or other discrete portions
       </div>
     <% end %>
 
-## Low Level Caching
+## 低水準のキャッシュ
 
 Low-level caching entails using the `Rails.cache` object directly to cache any information. Use it to store any data that is costly to retrieve and that can afford to be somewhat out-of-date. Database queries or API calls are common uses for this. 
 
