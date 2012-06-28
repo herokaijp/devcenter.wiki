@@ -106,15 +106,14 @@ Railsに[組み込まれたアクションキャッシュ機能](http://guides.r
 
 ## 低水準のキャッシュ
 
-Low-level caching entails using the `Rails.cache` object directly to cache any information. Use it to store any data that is costly to retrieve and that can afford to be somewhat out-of-date. Database queries or API calls are common uses for this. 
-
 低水準のキャッシュは、どの情報をもキャッシュするために、直接`Rails.cache`オブジェクトを使うことを必要とします。
 検索するのにコスト（金銭的ではない）が掛かり、いくぶん時代遅れとなるものの、いかなるデータをストアするために、これを使って下さい。
 データベースクエリかAPIの呼び出しが、これを使う上での共通の方法となります。
 
 The most efficient way to implement low-level caching is using the `Rails.cache.fetch` method. It will read a value from the cache if it available; otherwise it will execute a block passed to it and return the result:
 低水準のキャッシュを実装する上で、最も効率的な方法は、`Rails.cache.fetch`メソッドを使うこととなります。
-この方法は、利用可能であれば、キャッシュから値を読み込みます。; さもなければ、それへ渡されるブロックを実行し、結果を返すでしょう。:
+このメソッドは、利用可能であれば、キャッシュから値を読み込みます。; 別な方法では、ブロック付きのメソッドを
+実行し、結果を返すことも出来ます。:
 
     >> Rails.cache.fetch('answer')
     ==> "nil"
