@@ -1,7 +1,7 @@
 <div class="callout" markdown="1">
 Webアプリケーションは、ロードに予期せぬ時間を要するページを、少しばかり抱えてしまうことが良くあります。
 Heroku上では、長時間のリクエストがdynoと結びつき、アプリケーションのパフォーマンスに深刻な影響を与えます。
-どのページ、どのデータベースが低速なのかを判断するために、[New Relic](newrelic)を使用して下さい。
+どのページ、どのデータベースが低速なのかを判断するために、<a href="/herokaijp/devcenter/wiki/newrelic">[New Relic]</a>を使用して下さい。
 （Webトランザクションとデータベースのタブを参照して下さい。）
 一番時間を要するリクエストを試験してみて下さい。もし、原因が低速なデータベース、またはAPIのトランザクションにあるのであれば、
 情報をキャッシュするために、低水準のキャッシュ（例えば、`Rails.cache.read/write/fetch`）を使用して下さい。
@@ -12,12 +12,12 @@ Herokuは、'automagic'のcache-moneyやcache_fuのようなライブラリを�
 一般的にキャッシュは、アプリケーションに特化した試みです。以下は、Heroku上でRailsアプリを走らせる上で、キャッシュを使い
 パフォーマンス向上を計るためのロードマップとなります。
 
-一度、[memcachedを使うようアプリケーションを設定](memcache)した場合、
+一度、[memcached](memcache)を使うようアプリケーションを設定した場合、
 Railsは、アクションキャッシュとフラグメントキャッシュの両方を自動的に使うようになります。
 
 ## ページキャッシュ
 
-Railsに[組み込まれたページキャッシュ機能](http://guides.rubyonrails.org/caching_with_rails.html#page-caching)は、
+Railsに組み込まれた[ページキャッシュ機能](http://guides.rubyonrails.org/caching_with_rails.html#page-caching)は、
 ファイルシステムへの書き込み権限を必要とします。そのようなものは、Heroku上では動作しません。
 しかしながら、我々が提供する[Varnish HTTP Cache](http-caching)は、同等のことを満たしてくれます。
 （しかも、驚くほど早く動作します。）
@@ -27,13 +27,13 @@ Varnishのページキャッシュは、before_filterのロジックを必要と
 そして、それは全てのユーザー（すなわち、カスタマイズされたコンテンツを持たない）にとって同様です。
 アプリケーションの所有者として、どのようにページを最新式（または旧式）にするかを決める必要があります。
 設定方法のインストラクションは、
-[http cache](/articles/http-caching#caching_dynamic_content_by_age)のドキュメントを参照して下さい。
+[http cache](http-caching#caching_dynamic_content_by_age)のドキュメントを参照して下さい。
 
 ## アクションキャッシュ
 
 あなたが作成しているページが、認証や、その他before/afterフィルターが必要な場合、
-Railsに[組み込まれたアクションキャッシュ機能](http://guides.rubyonrails.org/caching_with_rails.html#action-caching)を
-使うことで、コンテンツをキャッシュし続けることが可能です。アクションキャッシュは、[HerokuのMemcacheアドオン](memcache)を
+Railsに組み込まれた[アクションキャッシュ機能](http://guides.rubyonrails.org/caching_with_rails.html#action-caching)を
+使うことで、コンテンツをキャッシュし続けることが可能です。アクションキャッシュは、Herokuの[Memcache](memcache)アドオンを
 使います。（必須となります。）
 
 特定のアクションへのキャッシュを有効にするため、シンプルにコントローラーへ`caches_action :<action_name>`と追記して下さい。
@@ -69,7 +69,7 @@ Railsに[組み込まれたアクションキャッシュ機能](http://guides.r
 ## フラグメントキャッシュ
 
 フラグメントキャッシュは、アプリ内のウィジェットやパーシャルをキャッシュするための素晴らしい仕組みです。
-フラグメントキャッシュは、[HerokuのMemcacheアドオン](memcache)を使います。（必須となります。）
+フラグメントキャッシュは、Herokuの[Memcache](memcache)アドオンを使います。（必須となります。）
 例えば、アプリがproductsをこのようにリスト化しているとします。:
 
     :::ruby
@@ -110,10 +110,9 @@ Railsに[組み込まれたアクションキャッシュ機能](http://guides.r
 検索するのにコスト（金銭的ではない）が掛かり、いくぶん時代遅れとなるものの、いかなるデータをストアするために、これを使って下さい。
 データベースクエリかAPIの呼び出しが、これを使う上での共通の方法となります。
 
-The most efficient way to implement low-level caching is using the `Rails.cache.fetch` method. It will read a value from the cache if it available; otherwise it will execute a block passed to it and return the result:
 低水準のキャッシュを実装する上で、最も効率的な方法は、`Rails.cache.fetch`メソッドを使うこととなります。
-このメソッドは、利用可能であれば、キャッシュから値を読み込みます。; 別な方法では、ブロック付きのメソッドを
-実行し、結果を返すことも出来ます。:
+このメソッドは、利用可能であれば、キャッシュから値を読み込みます。; 
+別な方法では、ブロック付きのメソッドを実行し、結果を返すことも出来ます。:
 
     >> Rails.cache.fetch('answer')
     ==> "nil"
@@ -122,7 +121,9 @@ The most efficient way to implement low-level caching is using the `Rails.cache.
     Rails.cache.fetch('answer')
     ==> 2
 
-Consider the following example. An application has a Product model with a class method returning all out of stock items, and an instance method that looks up the product's price on a competing website. The data returned by these methods would be perfect for low-level caching:
+以下の例を考えてみて下さい。在庫切れのproductを全て返すクラスメソッドを持ったProductモデルと、競争相手のwebサイトから
+価格でproductを検索するインスタンスメソッドです。これらのメソッドにより返されるデータには、低水準のキャッシュが
+適切でしょう。
 
     :::ruby
     # product.rb
@@ -139,9 +140,11 @@ Consider the following example. An application has a Product model with a class 
       end
     end
 
-Notice that in this final example, we generated a cache-key based on the model's id and update_at attributes. This is a common convention and has the benefit of invalidating the cache whenever the product is updated. In general when you use low-level caching for instance level information you need to generate a cache key.
+この最後の例では、モデルのidとupdate_at属性をベースとしたcache-keyを生成していることに気付いて下さい。
+これは一般的な規約となり、productが更新された際、常にキャッシュを無効とするのに役立ちます。
+一般的に、インスタンスレベルの情報へ低水準のキャッシュを使用する場合、cache-keyを生成する必要があります。
 
-Further Reading
+これ以外の読み物
 ------------
 
 * [Caching with Rails](http://guides.rubyonrails.org/caching_with_rails.html) by RailsGuides
