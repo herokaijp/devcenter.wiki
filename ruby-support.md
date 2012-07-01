@@ -1,24 +1,30 @@
-The [Heroku Cedar stack](cedar) is capable of running Ruby applications across a variety of Ruby runtimes and includes support for framework-specific workflows.
+[Heroku Cedar stack](cedar)は、Rubyの多種多様なランタイムに渡りRubyアプリケーションを実行することが可能であり、
+フレームワークに特化したワークフローのサポートを含んでいます。
 
-This document describes the general behavior of the Cedar stack as it relates to the recognition and execution of Ruby applications. For framework specific tutorials please see:
+このドキュメントは、Rubyアプリーケーションの承認と実行に関わるCedar stackの一般的な動作について記述しています。
+フレームワークに特化したチュートリアルは、こちらを参照して下さい。:
 
-* [Getting Started with Ruby on Heroku/Cedar](http://devcenter.heroku.com/articles/ruby)
-* [Getting Started with Rails 3.0 on Heroku/Cedar](http://devcenter.heroku.com/articles/rails3).
+* [Getting Started with Ruby on Heroku/Cedar](ruby)
+* [Getting Started with Rails 3.0 on Heroku/Cedar](rails3).
 
-## General support
+## 一般的なサポート
 
-The following support is provided, irrespective of the type of Ruby application deployed.
+ディプロイされたRubyアプリケーションの種類を問わず、以下のサポートが提供されます。
 
-### Activation
+### アクティベーション
 
-The Heroku Ruby Support will be applied to applications only when the application has a `Gemfile` in the root directory. Even if an application has no gem dependencies it should include an empty `Gemfile` to document that your app has no gem dependencies.
+HerokuのRubyサポートは、rootディレクトリに`Gemfile`を管理しているアプリケーションの場合にのみ適用されます。
+たとえ、アプリケーションがGemを一つも使っていなかったとしても、アプリケーションがGemを使っていないことを
+記述した空の`Gemfile`を含める必要があります。
 
-Particular actions, documented in subsequent sections, are taken depending on the type of application deployed, which is determined by the following rules:
+以降の項に記述されている個々のアクションは、ディプロイされたアプリケーションのタイプに依存し、
+以下のようなルールで決定されます:
 
-* Presence of `Gemfile` indicates a Ruby application
-* Presence of `config.ru` indicates a Rack application
-* Presence of `config/environment.rb` indicates a Rails 2 application
-* Presence of `config/application.rb` containing the string `Rails::Application` indicates a Rails 3 application
+* `Gemfile`が存在する場合、Rubyアプリケーションであることを示します。
+* `config.ru`が存在する場合、Rackアプリケーションであることを示します。
+* `config/environment.rb`が存在する場合、Rails 2のアプリケーションであることを示します。
+* `Rails::Application`という文字列を含む`config/application.rb`が存在する場合、
+　Rails 3のアプリケーションであることを示します。
 
 ### Libraries
 
