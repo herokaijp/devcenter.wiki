@@ -49,16 +49,20 @@ Heroku のアプリケーション は、自動で共用データベースを持
 プランの変更は、ユーザの管理プロセスとして
 [マイグレーションフォーム](migrating-data-between-plans)から簡単にできます。
 
-Connecting and using Database URLs
-----------------------------------
+## データベースに接続し、利用するための URL
 
-Each database installed on a Heroku app has a unique database URL which can be used by your app to connect to that database. Database URLs take the format `postgres://username:password@host:port/database_name`.
+Heroku アプリケーションにインストールしたデータベースは、
+データベース接続用のユニークな URL を持っています。
+データベースの URL は `postgres://username:password@host:port/database_name` という形式です。
 
-The URLs are viewable and accessible through [config vars](config-vars). The config var name for the default shared database is `SHARED_DATABASE_URL`. 
+URL は [config vars](config-vars) で見れます。
+標準の共用データベースの config var 名は、`SHARED_DATABASE_URL` です。
 
-In addition, each app has a `DATABASE_URL` config var; this is the the database that represents your default database. You can change which database is set to `DATABASE_URL` with the [`heroku pg:promote`](heroku-postgresql#promotion-and-database-urls) command.
+さらにアプリケーションは DATABASE_URL という config var を持っています。
+これはあなたの標準のデータベースの URL です。
+[`heroku pg:promote`](heroku-postgresql#promotion-and-database-urls) コマンドで DATABASE_URL の値を変更できます。
 
-### Language-specific references
+### 言語仕様リファレンス
 
 Connecting to postgres varies between each of Heroku's [supported languages](cedar#supported_languages_and_frameworks):
 
@@ -68,15 +72,17 @@ Connecting to postgres varies between each of Heroku's [supported languages](ced
 * **Clojure:** [Compojure](clojure-web-application)
 * **Java, Scala:** [Overview](connecting-to-relational-databases-on-heroku-with-java), [Play!](database-driven-play-apps)
 
-Backups
--------
+##バックアップ
 
-The [PG Backups](pgbackups) add-on lets you easily capture and manage backups for your databases. It has basic plans for one-off captures. For production databases it also has automatic daily backup plans.
+[PG Backups](pgbackups) アドオンは、データベースバックアップの保存と管理を簡単にしてくれます。
+基本プランは、１つだけバックアップを保存できます。
+製品データベースは、自動でデイリーバックアップの機能を有しています。
 
-Importing and Exporting
------------------------
+##インポートとエクスポート
 
-There are many options for importing data; please see the [Importing Data into Heroku Postgres](import-data-heroku-postgres) article. The preferred way to export data is through the [PG Backups](pgbackups) add-on.
+インポートデータにはオプションがたくさんあります。
+詳細は [Heroku Postgres へのインポートデータ](import-data-heroku-postgres)の記事を参照して下さい。
+データのエクスポートは、[PG Backups](pgbackups) アドオンの利用を推奨します。
 
 Performance
 -----------
