@@ -72,35 +72,39 @@ Connecting to postgres varies between each of Heroku's [supported languages](ced
 * **Clojure:** [Compojure](clojure-web-application)
 * **Java, Scala:** [Overview](connecting-to-relational-databases-on-heroku-with-java), [Play!](database-driven-play-apps)
 
-##バックアップ
+## バックアップ
 
 [PG Backups](pgbackups) アドオンは、データベースバックアップの保存と管理を簡単にしてくれます。
 基本プランは、１つだけバックアップを保存できます。
 製品データベースは、自動でデイリーバックアップの機能を有しています。
 
-##インポートとエクスポート
+## インポートとエクスポート
 
 インポートデータにはオプションがたくさんあります。
 詳細は [Heroku Postgres へのインポートデータ](import-data-heroku-postgres)の記事を参照して下さい。
 データのエクスポートは、[PG Backups](pgbackups) アドオンの利用を推奨します。
 
-Performance
------------
+## パフォーマンス
 
-Database performance on Heroku is measured by connections, memory, and CPU Units. Connections are the number of processes (dynos + workers + external connections) which can connect to a database simultaneously. Memory is the amount of physical RAM available to your database; loading your entire database into memory offers significant performance advantages. CPU Units are a measure of the the processor speed and overall IO performance of the underlying machine. 
+※ この節が何を意図して書かれた内容なのか良くわかりません（訳者コメント）
 
-Note that CPU units are only one measure of database performance. Regardless of which database you choose, each [dyno](dynos) is its own independent grid process. 
+Heroku のデータベースパフォーマンスは、コネクション・メモリ・CPU ユニットによって測定されます。
+コネクションは、プロセス（dynos + workers + external connections）によって同時に接続可能な数です。
+メモリは、データベースに利用可能な物理的な RAM の量です。
+メモリに全てのデータベースをロードすることで著しい性能向上を実現できます。
+CPU ユニットは、プロセッサーのスピードとマシンの IO パフォーマンス全体の尺度です。
 
-References
-----------
+Note that CPU units are only one measure of database performance.
+Regardless of which database you choose, each [dyno](dynos) is its own independent grid process. 
+
+## リファレンス
 
 * [Postgres Manual](http://www.postgresql.org/docs/manuals/)
 * [Heroku Postgres Devcenter Category](http://devcenter.heroku.com/categories/heroku-postgres)
 * [PG Backups](pgbackups)
 * [Migrating Data Between Plans](migrating-data-between-plans)
 
-Troubleshooting
----------------
+## トラブルシューティング
 
 ### No Shared Database or no DATABASE_URL
 
