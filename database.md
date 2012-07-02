@@ -21,26 +21,33 @@ Heroku はプランに関係なく冗長性とフェイルオーバーの機能�
 
 ### 共用データベース
 
-共用プランは、開発もしくはステージング環境に最適です。
+`shared-database` アドオンは、開発もしくはステージング環境に最適です。
 Postgres 8.3 が動いています。共用データベースの変わりに新しい開発プランを薦めます。
 
 Heroku のアプリケーション は、自動で共用データベースを持っています。
-もしもアプリケーションに DATABASE_URL が定義されていない場合は、[トラブルシューティング](#troubleshooting)を見てください。
+もしもアプリケーションに `DATABASE_URL` が定義されていない場合は、
+[トラブルシューティング](#troubleshooting)を見てください。
 
 ### Heroku 開発用データベース
 
-[Heroku Postgres](/categories/heroku-postgres) 開発用プランは現在ベータ版ですが、そのうち共用データベースに置き換わります。
+[Heroku Postgres](/categories/heroku-postgres) 開発用プランは現在ベータ版ですが、
+そのうち共用データベースに置き換わります。
 開発用プランは、Postgres 9.1 で製品用プランと概ね同等の特徴を持っています。
 しかし、開発もしくはステージング環境を目的としたものです。
 
 詳細は [Heroku Postgres 開発用プラン](heroku-postgres-dev-plan)の記事を参照してください。
 
-### Heroku Postgres Production databases
-Production plans are suitable for production scale applications. In addition, the production databases offer a number of advantages over shared, including direct access (via psql or any native postgres library), stored procedures, and Postgres 9.1 support.
+### Heroku 製品用データベース
 
+製品プランは、スケールアプリケーションに最適です。
+製品データベースは、共用データベースに無い多くの特徴を持っています。
+それは直接アクセス（psql もしくは native postgres library 経由の）、
+ストアドプロシージャ、Postgres 9.1 のサポート等です。
 
-### Migrating
-[Migrating](migrating-data-between-plans) from a shared to a Heroku Postgres database or between plans is a simple, user-managed process.
+### マイグレーション
+
+プランの変更は、ユーザの管理プロセスとして
+[マイグレーションフォーム](migrating-data-between-plans)から簡単にできます。
 
 Connecting and using Database URLs
 ----------------------------------
