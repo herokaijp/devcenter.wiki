@@ -86,7 +86,7 @@ Connecting to postgres varies between each of Heroku's [supported languages](ced
 
 ## パフォーマンス
 
-※ この節が何を意図して書かれた内容なのか良くわかりません（訳者コメント）
+※ この節が何を意図して書かれた内容なのか良くわかりません（訳者コメント）。
 
 Heroku のデータベースパフォーマンスは、コネクション・メモリ・CPU ユニットによって測定されます。
 コネクションは、プロセス（dynos + workers + external connections）によって同時に接続可能な数です。
