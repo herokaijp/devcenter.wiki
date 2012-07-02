@@ -1,30 +1,43 @@
-Many apps need to run jobs at scheduled times. For example, polling a remote API every 5 minutes, or sending email reports every night at midnight. Cron has been used historically, but is [ill-suited for horizontally scalable environments](http://adam.heroku.com/past/2010/4/13/rethinking_cron/) such as Heroku. A more powerful, flexible solution is a clock process.
+scheduled-jobs-custom-clock-processes
+
+
+多くのアプリケーションは、定期的にジョブを実行する必要があります。たとえば、リモートAPIへ5分ごとにポーリングする。または毎晩深夜に報告メールを送信するなどの処理です。歴史的にcronが使用されますが、Herokuのように[水平方向にスケーラブルな環境には向いていません。](http://adam.heroku.com/past/2010/4/13/rethinking_cron/)。より強力で柔軟なソリューションではクロックのプロセスです。
 
 <div class="callout" markdown="1">
-See the [simple job scheduling](#simple_job_scheduling) section for less demanding use-cases.
-</div>
+デーモンにする程でもない場合は [簡単なスケジューリングjob](#simple_job_scheduling)セクションを御覧ください。</div>
 
-A clock process uses the [process model](process-model) to run a lightweight singleton process that wakes up at a specified interval and schedules the work to be performed. When paired with [background workers](background-jobs-queueing) it forms a very clean and extensible approach to job scheduling.
+クロック·プロセスは、指定した間隔でスケジュール実行するための軽量なシングルトンプロセスを実行するために[プロセス model](wiki/process-model)を利用しています。[バックグラウンド](wiki/background-jobs-queueing)と組み合わせるときに、ジョブスケジューリングは非常にクリーンで拡張可能なアプローチとなります。
 
-## Overview
 
-Scheduling a job and executing a job are two related but independent tasks. Separating a job's execution from its scheduling ensures the responsibilities of each component are clearly defined and results in a more structured and manageable system.
+## 概要
 
-Use a job scheduler only to [queue background work](background-jobs-queueing) and not to perform it. Background workers then receive the work to be executed out of process from the scheduler.
+ジョブのスケジューリングと、ジョブの実行は関連していますが、独立したタスクです。ジョブのスケジューリングからジョブの実行を分離することで、各コンポーネントの責任が明確に定義され、その結果、構造化された管理しやすいシステムとなることが保証されます。
+
+ジョブスケジューラーは実行のためでなく、[バックグラウンド処理へキューする](wiki/background-jobs-queueing)ためだけに利用します。バックグラウンドワーカーは、スケジューラから別のプロセスを通じて作業を受けとります。
+
 
 ![Scheduling background work](https://dl.dropbox.com/u/674401/devcenter/Screen%20shot%202012-04-30%20at%202.28.04%20PM.png)
 
-Appropriately decoupled scheduling and execution components will be able to scale independently. To avoid duplicate work being scheduled, or the need for complicated locking logic, job scheduling should be performed by a single component. The background workers, however, can be scaled to meet demand.
+適切に分離されたスケジューリングと実行コンポーネントが独立してスケールすることが可能です。重複したスケジューリングや、複雑なロックロジックを避けるために、スケジューリングジョブは単一のコンポーネントによって実行されるべきです。しかし、バックグラウンドワーカーは必要であればスケールすることが可能です。
 
-## Simple job scheduling
 
-Apps that have very basic scheduling needs such as executing a task on a very course-grained interval (daily, hourly or every 10 minutes) can use the [Scheduler add-on](scheduler). It is a free tool that suffices for simple recurring jobs.
+## シンプルなスケジューリング
 
-However, for applications that demand the ability to define a much more specific execution interval (three times a day, every two hours or even every 5 seconds) it is necessary to implement a custom clock process to schedule jobs.
+簡単なスケジューリング間隔（毎日、毎時、毎10分など）のジョブの場合は[スケジューラアドオン](wiki/scheduler)を使用することができます。これは、単純な繰り返しジョブについては十分な無料のツールです。
 
-## Custom clock processes
+しかし、多くの特定の実行間隔（一日三回、二時間ごと、あるいは5秒ごと）を定義する必要があるアプリケーションでは、ジョブをスケジュールするためのカスタム·クロック·プロセスを実装する必要があります。
+
+
+
+## カスタムプロックプロセス
 
 Beyond the ability to specify a custom schedule, a clock process has the additional benefit of being defined as part of the [process model](process-model) - consistent with other logical application components. This simplifies testing, reduces external dependencies and increases [environment parity](http://www.12factor.net/dev-prod-parity) between development and production.
+
+他の論理的なアプリケーション·コンポーネントと一致する - カスタムスケジュールを指定する能力を超えて、クロック·プロセスは、[プロセスモデル]（プロセスモデル）の一部として定義されている追加の利点があります。これはテストを簡素化し、外部依存関係と増加[環境パリティ]（http://www.12factor.net/dev-prod-parity）の開発と生産の間を減らすことができます。
+
+カスタムスケジュールはその能力だけでなく、[プロセスモデル](wiki/process-model)として定義されるという利点があります。すなわち他の論理的なアプリケーションコンポーネントと同じようにみなされます。テストの単純化、外部依存の低下と、開発環境と本番環境の
+[環境同化](http://www.12factor.net/dev-prod-parity)を増大させます。
+
 
 ### Defining custom clock processes
 
