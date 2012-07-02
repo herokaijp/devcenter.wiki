@@ -1,14 +1,21 @@
-Heroku はフル機能の [Postgres](http://postgresql.org/) データベースをアプリケーションに提供します。
+[原文](https://devcenter.heroku.com/articles/database)
+***
+Postgres
+----------
 
-複数の[データベースパッケージをフォーム](http://heroku.com/pricing)で選べますし、プランはいつでも変更できます。
+Heroku はフル機能の [Postgres データベース](http://postgresql.org/) をアプリケーションに提供します。
+
+複数の[データベースパッケージをフォーム](http://heroku.com/pricing)で選べますし、
+プランはいつでも変更できます。
 Heroku はプランに関係なく冗長性とフェイルオーバーの機能を提供します。
+全てのデータベースは[継続的プロテクション](heroku-postgres-documentation#continuous_protection)という特徴を持っています。
 
-複数の Postgres データベースを１つの Heroku アプリケーションに割り当てられます。
-しかし、共用データベースは１つだけです。
-データはあなたのアプリケーションからのみアクセスでき、[常に守られています](heroku-postgres-documentation#continuous_protection)。
+複数の Postgres データベースを１つの Heroku アプリケーションに割り当てられます。 
+しかし、共用データベースは１つだけです。 
+いずれのデータベースを選んでもデータベースは常に守られ、
+データはあなたのアプリケーションからのみアクセスできます。
 
-共用と開発用と製品用
---------------------
+## 共用と開発用と製品用
 
 開発用もしくは製品用のデータベースの選択を薦めます。
 
