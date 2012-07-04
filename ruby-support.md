@@ -1,5 +1,5 @@
 [Heroku Cedar stack](cedar)は、Rubyの多種多様なランタイムに渡りRubyアプリケーションを実行することが可能であり、
-フレームワークに特化したワークフローのサポートを含んでいます。
+フレームワークに特化したワークフローをサポートします。
 
 このドキュメントは、Rubyアプリーケーションの承認と実行に関わるCedar stackの一般的な動作について記述しています。
 フレームワークに特化したチュートリアルは、こちらを参照して下さい。:
@@ -26,32 +26,40 @@ HerokuのRubyサポートは、rootディレクトリに`Gemfile`を管理して
 * `Rails::Application`という文字列を含む`config/application.rb`が存在する場合、
 　Rails 3のアプリケーションであることを示します。
 
-### Libraries
+### ライブラリ
 
-The following libraries are used by the platform for managing and running Ruby applications and cannot be specified.
+以下のライブラリがRubyのアプリケーションを管理、実行するためのプラットフォームとして使われます。
+他のバージョンを指定することは出来ません。
 
-* Bundler v1.2.0.pre: Application dependency resolution and management.
+* Bundler v1.2.0.pre: アプリケーション依存の解決と管理
 
-### Environment
+### 環境変数
 
-The following environment variables will be set:
+以下の環境変数がセットされるでしょう。:
 
 * `GEM_PATH` => "vendor/bundle/1.9.1"
 * `LANG` => "en-us"
 * `PATH` => "bin:vendor/bundle/1.9.1/bin:/usr/local/bin:/usr/bin:/bin"
 
-`GEM_PATH` is set to the bundler gem vendor directory.
+`GEM_PATH`は、bundlerのgem vendorディレクトリにセットされます。
 
-### Process types
+### プロセスタイプ
 
-The following two process types are always made available:
+以下の2つのプロセスタイプは、常に利用可能となっています。:
 
     rake: bundle exec rake
 	console: bundle exec irb
 
-### Build behavior
+### 構築時の挙動
 
 When an application is deployed, the build phase configures the underlying Rack or Rails application to use the provisioned database if a `config` directory exists, and a `RAILS_ENV` or `RACK_ENV` environment variable is present.  Under these conditions, a `database.yml` file will be created .  If a `database.yml` file already exists, it will be replaced.  The `database.yml` file is created as Ruby code that dynamically creates its output by parsing the `DATABASE_URL` environment variable.
+
+仮に、`config`ディレクトリが存在し、`RAILS_ENV`または、`RACK_ENV`の環境変数が存在するのであれば、
+アプリケーションのディプロイ時、構築フェーズでは、基となるRackやRailsのアプリケーションが供給されたデータベースを
+使うように設定します。これらの状況下では、`database.yml`ファイルが作成されます。
+もし、`database.yml`が既に存在するのであれば、置き換えされます。`database.yml`ファイルは、`DATABASE_URL`の環境変数を
+パースすることで、動的にアウトプットを作成するRubyコードとしてクリエートされます。
+
 
 ## Ruby versions
 
