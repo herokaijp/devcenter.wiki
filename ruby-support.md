@@ -23,8 +23,7 @@ HerokuのRubyサポートは、rootディレクトリに`Gemfile`を管理して
 * `Gemfile`が存在する場合、Rubyアプリケーションであることを示します。
 * `config.ru`が存在する場合、Rackアプリケーションであることを示します。
 * `config/environment.rb`が存在する場合、Rails 2のアプリケーションであることを示します。
-* `Rails::Application`という文字列を含む`config/application.rb`が存在する場合、
-　Rails 3のアプリケーションであることを示します。
+* `Rails::Application`という文字列を含む`config/application.rb`が存在する場合、Rails 3のアプリケーションであることを示します。
 
 ### ライブラリ
 
@@ -33,7 +32,7 @@ HerokuのRubyサポートは、rootディレクトリに`Gemfile`を管理して
 
 * Bundler v1.2.0.pre: アプリケーション依存の解決と管理
 
-### 環境変数
+### 環境
 
 以下の環境変数がセットされるでしょう。:
 
@@ -48,157 +47,174 @@ HerokuのRubyサポートは、rootディレクトリに`Gemfile`を管理して
 以下の2つのプロセスタイプは、常に利用可能となっています。:
 
     rake: bundle exec rake
-	console: bundle exec irb
+    console: bundle exec irb
 
 ### 構築時の挙動
 
-When an application is deployed, the build phase configures the underlying Rack or Rails application to use the provisioned database if a `config` directory exists, and a `RAILS_ENV` or `RACK_ENV` environment variable is present.  Under these conditions, a `database.yml` file will be created .  If a `database.yml` file already exists, it will be replaced.  The `database.yml` file is created as Ruby code that dynamically creates its output by parsing the `DATABASE_URL` environment variable.
-
-仮に、`config`ディレクトリが存在し、`RAILS_ENV`または、`RACK_ENV`の環境変数が存在するのであれば、
-アプリケーションのディプロイ時、構築フェーズでは、基となるRackやRailsのアプリケーションが供給されたデータベースを
-使うように設定します。これらの状況下では、`database.yml`ファイルが作成されます。
+アプリケーションのディプロイ時、仮に、`config`ディレクトリが存在し、`RAILS_ENV`または、`RACK_ENV`の環境変数が
+設定されているのであれば、供給されたデータベースを使うよう、構築フェーズでは、基礎的なRackやRailsアプリケーションを設定します。
+これらの状況下では、`database.yml`ファイルが作成されます。
 もし、`database.yml`が既に存在するのであれば、置き換えされます。`database.yml`ファイルは、`DATABASE_URL`の環境変数を
-パースすることで、動的にアウトプットを作成するRubyコードとしてクリエートされます。
+パースすることで、動的にアウトプットを作成するRubyコードとして生成されます。
 
+## Rubyのバージョン
 
-## Ruby versions
+Rubyのバージョンを明示する方法についてのインストラクションは、[Ruby Versions](ruby-versions)のドキュメントを参照して下さい。
 
-Please see our [Ruby Versions](ruby-versions) document for instructions on how to specify your ruby version.
-
-Heroku supports the following Ruby versions:
+Herokuでは、以下のRubyのバージョンをサポートしています。:
 
 * `1.9.2`
 * `1.9.3`
 
-You will get the latest available patchlevel for each version. If your `Gemfile` does not contain a `ruby` entry, you will get the Cedar stack default of `1.9.2-p290`.
+それぞれのバージョンにおける最新の利用可能なパッチレベルが取得されます。もし、`Gemfile`に`ruby`のエントリが含まれていない
+のであれば、Cedar stackのデフォルトである`1.9.2-p290`が取得されます。
 
-## Ruby applications
+## Rubyアプリケーション
 
-Pure Ruby applications, such as headless processes and evented web frameworks like Goliath, are fully supported on Cedar.
+ヘッドレスプロセスでかつ、イベント駆動型のフレームワークであるGoliathのような、ピュアRubyアプリケーションが
+Cedarでは完全にサポートされています。
 
-### Activation
+### アクティベーション
 
-When a deployed application is recognized as a pure Ruby application, Heroku responds with `-----> Ruby app detected`.
+ディプロイされたアプリケーションが、ピュアRubyアプリケーションであると認識された場合、
+Herokuは、`-----> Ruby app detected`を返します。
 
     :::term
     $ git push heroku master
     -----> Ruby app detected
 
-### Add-ons
+### アドオン
 
-A shared database add-on is provisioned if the Ruby application has the `pg` gem in the `Gemfile`.  This  populates the `DATABASE_URL` environment var.  
+Rubyアプリケーションが、`Gemfile`内に`pg`のGemを管理していた場合、シェアードデータベースのアドオンが供給されます。
+これは、`DATABASE_URL`の環境変数に格納されます。
 
-### Process types
+### プロセスタイプ
 
-No default `web` process type is created if a pure Ruby application is detected.  
+ピュアRubyのアプリケーションが検知された場合、デフォルトの`web`プロセスタイプが生成されることはありません。
 
+## Rackアプリケーション
 
-## Rack applications
+Rackアプリケーションは、以下に記載する通り、Rubyアプリケーションのように動作します。
 
-Rack applications behave like Ruby applications, with the following additions.
+### アクティベーション
 
-### Activation
-
-A root-level `config.ru` file specifies the existence of a Rack application. Applications recognized as Rack apps are denoted with a `-----> Ruby/Rack app detected` at deploy-time.
+rootレベルの`config.ru`ファイルは、Rackアプリケーションの存在を明確にします。
+Rackアプリであると認識されたアプリケーションは、ディプロイ時に、`-----> Ruby/Rack app detected`と明示されます。
 
     :::term
     $ git push heroku master
     -----> Ruby/Rack app detected
 
-### Environment
+### 環境
 
-The following additional environment variable will be set:
+以下の環境変数が追加でセットされます。:
 
 * `RACK_ENV` => "production"
 
-### Add-ons
+### アドオン
 
-A shared database add-on is provisioned if the Rack application has the `pg` gem in the `Gemfile`.  This  populates the `DATABASE_URL` environment variable.
+Rackアプリケーションが、`Gemfile`内に`pg`のGemを管理していた場合、シェアードデータベースのアドオンが供給されます。
+これは、`DATABASE_URL`の環境変数に格納されます。
 
-### Process types
+### プロセスタイプ
 
-A default `web` process type is added.  If the deployed application bundles the `thin` gem, then it's defined as follows:
+デフォルトの`web`プロセスタイプが追加されます。もし、ディプロイされたアプリケーションが`thin`のGemをバンドルしているのであれば、
+以下のように定義されます。:
 
     web: bundle exec thin start -R config.ru -e $RACK_ENV -p $PORT
 
-Otherwise it's defined as:
+もしくは次のように定義されます。:
 
-	web: bundle exec rackup config.ru -p $PORT
+    web: bundle exec rackup config.ru -p $PORT
 
-## Rails 2.x applications
+## Rails 2.x アプリケーション
 
-### Activation
+### アクティベーション
 
-Applications containing a `config/environment.rb` file will be treated as Rails 2 web apps.  Applications recognized as Rails 2.x apps are denoted with a `-----> Ruby/Rails app detected` at deploy-time.
+`config/environment.rb`ファイルを含むアプリケーションは、Rails 2のwebアプリとして扱われます。
+Rails 2.xのアプリとして認識されたアプリケーションは、ディプロイ時に、`-----> Ruby/Rails app detected`と明示されます。
 
     :::term
     $ git push heroku master
     -----> Ruby/Rails app detected
 
-### Environment
+### 環境
 
-The following additional environment variable will be set:
+以下の環境変数が追加でセットされます。:
 
 * `RAILS_ENV` => "production"
 * `RACK_ENV` => "production"
 
-### Add-ons
+### アドオン
 
-A shared database add-on will be provisioned. This populates the `DATABASE_URL` environment variable.
+シェアードデータベースのアドオンが供給されます。これは、`DATABASE_URL`の環境変数に格納されます。
 
-### Process types
+### プロセスタイプ
 
-A default `web` process type is added.  If the deployed application bundles the `thin` gem, then it's defined as follows:
+デフォルトの`web`プロセスタイプが追加されます。もし、ディプロイされたアプリケーションが`thin`のGemをバンドルしているのであれば、
+以下のように定義されます。:
 
     web: bundle exec thin start -e $RAILS_ENV -p $PORT
 
-Otherwise it's defined as:
+もしくは次のように定義されます。:
 
-	web: bundle exec ruby script/server -p $PORT
+    web: bundle exec ruby script/server -p $PORT
 
-Two additional process types are declared:
+追加で2つのプロセスタイプが宣言されます。:
 
 	worker: bundle exec rake jobs:work
 	console: bundle exec script/console
 
-### Other
+### その他
 
-A single plugin is automatically installed in all applications deployed:  [rails\_log\_stdout](https://github.com/ddollar/rails_log_stdout/blob/master/init.rb).  This plugin ensures that all logs are redirected to `stdout`, enabling [Logplex](logging) to capture events.
+ある一つのプラグインがディプロイされたアプリケーション全てにインストールされます。:
+[rails\_log\_stdout](https://github.com/ddollar/rails_log_stdout/blob/master/init.rb)です。
+このプラグインは、[Logplex](logging)がイベントをキャプチャすることを可能とし、
+全てのログが`stdout`にリダイレクトされることを保証します。
 
-## Rails 3.x applications
+## Rails 3.x アプリケーション
 
-Support for Rails 3.x apps is just like the support for Rails 2.x apps, with the following changes.
+Rails 3.xのアプリへのサポートは、Rails 2.xのアプリへのサポートと良く似ています。
+以下の違いがあるだけです。
 
-### Activation
+### アクティベーション
 
-Applications with a `config/application.rb` file containing the string `Rails::Application` will be treated as Rails 3.x web apps. Apps recognized as Rails 3.x apps are denoted with a `-----> Ruby/Rails app detected` at deploy-time.  
+`config/application.rb`ファイル内に、`Rails::Application`という文字列を含むアプリケーションは、
+Rails 3.xのwebアプリとして扱われます。Rails 3.x系として認識されたアプリは、
+ディプロイ時に、`-----> Ruby/Rails app detected`と明示されます。
 
     :::term
     $ git push heroku master
     -----> Ruby/Rails app detected
 
-### Add-ons
+### アドオン
 
-A shared database add-on will be provisioned. This populates the `DATABASE_URL` environment variable.
+シェアードデータベースのアドオンが供給されます。これは、`DATABASE_URL`の環境変数に格納されます。
 
-### Process types
+### プロセスタイプ
 
-A default `web` process type is added.  If the deployed application bundles the `thin` gem, then it's defined as follows:
+デフォルトの`web`プロセスタイプが追加されます。もし、ディプロイされたアプリケーションが`thin`のGemをバンドルしているのであれば、
+以下のように定義されます。:
 
     web: bundle exec thin start -R config.ru -e $RACK_ENV -p $PORT
 
-Otherwise it's defined as:
+もしくは次のように定義されます。:
 
-	web: bundle exec rails server -p $PORT
+    web: bundle exec rails server -p $PORT
 
-A `console` process type is defined:
+`console`のプロセスタイプが定義されます。:
 
     console: bundle exec rails console
 
-### Compile phase
+### コンパイルのフェーズ
 
-As a final task in the compilation phase, the `assets:precompile` Rake task is executed. This will compile all assets and put them in your public directory. For more information refer to [Rails 3.1+ Asset Pipeline on Heroku Cedar](http://devcenter.heroku.com/articles/rails3x-asset-pipeline-cedar).
+コンパイルフェーズの最終タスクとして、`assets:precompile`のRakeタスクが実行されます。
+これは、全てのアセットをコンパイルし、publicディレクトリへ格納します。
+より詳細な情報は、こちらを参照して下さい。
+[Rails 3.1+ Asset Pipeline on Heroku Cedar](rails3x-asset-pipeline-cedar)
 
-### Other
+### その他
 
-A static assets plugin is automatically installed:  [rails3\_serve\_static\_assets](https://github.com/pedro/rails3_serve_static_assets).  This plugin lets the web process serve static assets.
+静的アセットのプラグインが自動的にインストールされます。:
+[rails3\_serve\_static\_assets](https://github.com/pedro/rails3_serve_static_assets)です。
+このプラグインは、webプロセスが静的アセットを供給するようにさせます。
