@@ -1,4 +1,10 @@
-`Procfile` is a mechanism for declaring what commands are run by your application's dynos are run on the Heroku platform.  It follows the [process model](process-model) on the large scale of the Heroku dyno manifold.  You can use `Procfile` to declare any other process types, such as a multiple types of workers, or a singleton process like a [clock](scheduled-jobs-custom-clock-processes) or a consumer of the Twitter streaming API.
+`Procfile`は、Herokuのプラットフォーム上にあるアプリケーションのdynosにより実行されるコマンドが
+何であるかを宣言するためのメカニズムです。それは、多種多様なHeroku dynoのラージスケールにおける
+[process model](process-model)から生じています。
+マルチタイプのワーカーや、[clock](scheduled-jobs-custom-clock-processes)のような単体プロセス、
+TwitterのストリーミングAPIの使用者、と言ったいかなるプロセスタイプを宣言するために
+`Procfile`を使うことが可能となります。
+
 Process Types as Templates
 -----------------------
 
