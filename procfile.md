@@ -5,16 +5,19 @@
 TwitterのストリーミングAPIの使用者、と言ったいかなるプロセスタイプを宣言するために
 `Procfile`を使うことが可能となります。
 
-Process Types as Templates
+プロセスタイプのテンプレート
 -----------------------
 
-A Procfile is a list of process types in an application.  Each process type is a declaration of a command that is executed when a process of that process type is executed.
+Procfileとは、アプリケーションにおけるプロセスタイプのリストのことです。
+それぞれのプロセスタイプは、プロセスタイプに記述されたプロセスが実行される時に実行されるコマンドの宣言となります。
 
-All the language and frameworks on the [Cedar](cedar) stack declare a `web` process type, which starts the application server.  [Rails 3](rails3) has the following process type:
+[Cedar](cedar)スタック上では、全ての言語とフレームワークが、`web`プロセスタイプを宣言します。
+このプロセスタイプは、アプリケーションサーバを起動させます。
+[Rails 3](rails3)は、以下のプロセスタイプを管理しています。:
 
     web: bundle exec rails server -p $PORT
 
-[Clojure](clojure)'s `web` process type looks something like this:
+[Clojure](clojure)の`web`プロセスタイプは、このような感じとなります。:
 
     web: lein run -m demo.web $PORT
 
