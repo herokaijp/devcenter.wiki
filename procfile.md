@@ -21,13 +21,19 @@ Procfileとは、アプリケーションにおけるプロセスタイプのリ
 
     web: lein run -m demo.web $PORT
 
-<div class="callout" markdown="1">You can reference other environment variables populated by Heroku, most usefully the $PORT variable, in the command.</div>
+<div class="callout" markdown="1">
+Herokuにより事前設定されているその他の環境変数は、コマンド内で参照することが出来ます。
+最も有用なのは$PORT変数です。
+</div>
 
-A Maven-generated batch file executing the [Tomcat](create-a-java-web-application-using-embedded-tomcat) Java application server:
+Maven-generatedバッチファイルは、[Tomcat](create-a-java-web-application-using-embedded-tomcat)
+Javaアプリケーションサーバーを実行します。:
 
     web: sh target/bin/webapp
 
-For many apps, these defaults will be sufficient.  For more sophisticated apps, and to adhere to the recommended approach of more explicitly declaring of your application's required runtime processes, you may wish to define your process types.  For example, Rails applications are supplied with an additional process type of this sort:
+多くのアプリが、これらのデフォルト値で事足りるでしょう。より洗練されたアプリ、アプリが必要とするランタイムプロセスを
+より明確に宣言するのに推奨されるアプローチにこだわるのであれば、プロセスタイプを定義したいと思うかもしれません。
+例えば、Railsアプリケーションは、このような追加のプロセスタイプで提供されます。
 
     worker:  bundle exec rake jobs:work
 
