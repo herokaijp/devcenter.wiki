@@ -9,7 +9,7 @@ TwitterのストリーミングAPIの使用者、と言ったいかなるプロ�
 -----------------------
 
 Procfileとは、アプリケーションにおけるプロセスタイプのリストのことです。
-それぞれのプロセスタイプは、プロセスタイプに記述されたプロセスが実行される時に実行されるコマンドの宣言となります。
+それぞれのプロセスタイプは、Procfileに記述されたプロセスが実行される時に実行されるコマンドの宣言となります。
 
 [Cedar](cedar)スタック上では、全ての言語とフレームワークが、`web`プロセスタイプを宣言します。
 このプロセスタイプは、アプリケーションサーバを起動させます。
@@ -33,28 +33,36 @@ Javaアプリケーションサーバーを実行します。:
 
 多くのアプリが、これらのデフォルト値で事足りるでしょう。より洗練されたアプリ、アプリが必要とするランタイムプロセスを
 より明確に宣言するのに推奨されるアプローチにこだわるのであれば、プロセスタイプを定義したいと思うかもしれません。
-例えば、Railsアプリケーションは、このような追加のプロセスタイプで提供されます。
+例えば、Railsアプリケーションは、このような追加のプロセスタイプで供給されます。
 
     worker:  bundle exec rake jobs:work
 
-Declaring Process Types
+プロセスタイプの宣言
 ------------------------
 
-Process types are declared via a file named `Procfile` placed in the root of your app.  Its format is one process type per line, with each line containing:
+プロセスタイプは、アプリのルートに置かれた`Procfile`というファイルを経由して宣言されます。
+フォーマットは、１つのプロセスに対し１行となります。それぞれの行は、下記のようである必要があります。:
 
     <process type>: <command>
 
-The syntax is defined as:
+構文は次のように定義されます。:
 
-* *&lt;process type&gt;* -- an alphanumeric string, is a name for your process, such as `web`, `worker`, `urgentworker`, `clock`, etc. 
-* *&lt;command&gt;* -- a string of no more than 255 characters, is a command line to launch the process, such as `rake jobs:work`.
+* *&lt;process type&gt;* -- プロセス名として、英数値文字が使えます。　`web`, `worker`, `urgentworker`, `clock`等です。 
+* *&lt;command&gt;* -- ２５５文字以下の文字列が使えます。プロセスを起動するためのコマンドラインです。`rake jobs:work`等です。
 
-<p class="note" markdown="1">The `web` process type is special as it's the only process that will receive HTTP traffic from the Heroku routing mesh.  Other process types can be named arbitrarily.</p>
+<p class="note" markdown="1">
+`web`プロセスタイプは、HerokuのルーティングからHTTPトラフィックを受信する唯一のプロセスであるため、特別ですが、
+その他のプロセスタイプは、任意で名称をつけることが可能です。
+</p>
 
-Developing Locally with Foreman
+Foremanでのローカル開発
 -------------------------------
 
-It's important when developing and debugging an application that the local development environment is executed in the same manner as the remote environments. This ensures that incompatibilities and hard to find bugs are caught before deploying to production and treats the application as a holistic unit instead of a series of individual commands working independently.
+ローカルの開発環境で開発やデバックを行う際、リモートの環境と同じ状態で実行することは重要です。
+このことは、互換性が無いことや、発見の難しいバグを本番環境
+
+This ensures that incompatibilities and hard to find bugs are caught before deploying to production and treats the application as a holistic unit instead of a series of individual commands working independently.
+
 
 [Foreman](http://blog.daviddollar.org/2011/05/06/introducing-foreman.html) is a command-line tool for running `Procfile`-backed apps.  It's installed automatically by the Heroku Toolbelt, and also available as a Ruby gem.
 
