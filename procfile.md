@@ -1,7 +1,7 @@
 `Procfile`は、Herokuのプラットフォーム上にあるアプリケーションのdynosにより実行されるコマンドが
 何であるかを宣言するためのメカニズムです。それは、多種多様なHeroku dynoのラージスケールにおける
 [process model](process-model)から生じています。
-マルチタイプのワーカーや、[clock](scheduled-jobs-custom-clock-processes)のような単体プロセス、
+マルチタイプのworkerや、[clock](scheduled-jobs-custom-clock-processes)のような単体プロセス、
 TwitterのストリーミングAPIの使用者、と言ったいかなるプロセスタイプを宣言するために
 `Procfile`を使うことが可能となります。
 
@@ -9,7 +9,7 @@ TwitterのストリーミングAPIの使用者、と言ったいかなるプロ�
 -----------------------
 
 Procfileとは、アプリケーションにおけるプロセスタイプのリストのことです。
-それぞれのプロセスタイプは、Procfileに記述されたプロセスが実行される時に実行されるコマンドの宣言となります。
+それぞれのプロセスタイプは、Procfileに記述されたプロセスが実行される時に呼び出されるコマンドの宣言となります。
 
 [Cedar](cedar)スタック上では、全ての言語とフレームワークが、`web`プロセスタイプを宣言します。
 このプロセスタイプは、アプリケーションサーバを起動させます。
@@ -41,7 +41,7 @@ Javaアプリケーションサーバーを実行します。:
 ------------------------
 
 プロセスタイプは、アプリのルートに置かれた`Procfile`というファイルを経由して宣言されます。
-フォーマットは、１つのプロセスに対し１行となります。それぞれの行は、下記のようである必要があります。:
+フォーマットは、１つのプロセスに対し１行となります。それぞれの行は、下記の形式である必要があります。:
 
     <process type>: <command>
 
@@ -59,7 +59,7 @@ Foremanでのローカル開発
 -------------------------------
 
 ローカルの開発環境で開発やデバックを行う際、リモートの環境と同じ状態で実行することは重要です。
-このことは、互換性が無いことや、発見が難しいバグを本番環境へディプイする前にキャッチすることを保証します。
+このことは、互換性が無いことや、発見が難しいバグを本番環境へディプイする前に見つけ出すことを保証してくれます。
 また、個々のコマンドが独立して機能する一連の流れに代わり、１つの集合体としてアプリケーションを扱います。
 
 [Foreman](http://blog.daviddollar.org/2011/05/06/introducing-foreman.html)は、`Procfile`の後方で動作する
@@ -174,11 +174,10 @@ workerプロセスタイプからのメッセージを参照するために、`h
     2011-04-25T18:33:29-07:00 heroku[worker.1]: State changed from starting to up
     2011-04-26T01:33:29+00:00 app[worker.1]: (in /app)
 
-The output we see here matches our local output from Foreman, interleaved with system messages from the Heroku process manager about the state of the process.
 ここで参照するアウトプットは、Foremanからのアウトプットをローカルで参照するのと同じような結果となります。
-Herokuのプロセスマネージャーからプロセスの状態に関するシステムメッセージが割り込まれ
+Herokuのプロセスマネージャーからプロセスの状態に関するシステムメッセージが割り込まれます。
 
-You can scale up higher with the same command.  For example, two web processes and four worker processes:
+同様のコマンドで、スケールアップすることが可能です。例えば、２つのwebプロセスと４つのworkerプロセスをスケールしてみます。:
 
     :::term
     $ heroku ps:scale web=2 worker=4
@@ -196,24 +195,25 @@ You can scale up higher with the same command.  For example, two web processes a
     worker.3: up for 2s
     worker.4: up for 3s
 
-[Read more about scaling.](scaling)
+詳細は[scaling](scaling)を参照して下さい。
 
-More Process Type Examples
+プロセスタイプのその他事例
 --------------------------
 
-The `Procfile` model of running processes is extremely flexible.  You can run any number of processes with whatever arbitrary commands you want, and scale each independently.
+プロセスを実行する`Procfile`モデルは、非常に柔軟です。希望するどんな任意のコマンドでも、
+いかなるプロセス数であろうと、実行することが可能です。また、それぞれを独立させてスケールすることも可能です。
 
-For example, using Ruby you could run two types of queue workers, each consuming different queues:
+例えば、Rubyを使うことで、それぞれが異なるキューを消化する２種類のキューworkerを実行することが可能です。:
 
     worker:        env QUEUE=* bundle exec rake resque:work
     urgentworker:  env QUEUE=urgent bundle exec rake resque:work
 
-These can then be scaled independently.
+その後、これらは独立してスケールすることが可能です。
 
     :::term
     $ heroku ps:scale worker=1 urgentworker=5
 
-Further Reading
+これ以外の読み物
 ---------------
 
 * [Applying the Unix Process Model to Web Apps](http://adam.heroku.com/past/2011/5/9/applying_the_unix_process_model_to_web_apps/)
