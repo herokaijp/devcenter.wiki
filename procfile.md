@@ -59,16 +59,17 @@ Foremanでのローカル開発
 -------------------------------
 
 ローカルの開発環境で開発やデバックを行う際、リモートの環境と同じ状態で実行することは重要です。
-このことは、互換性が無いことや、発見の難しいバグを本番環境
+このことは、互換性が無いことや、発見が難しいバグを本番環境へディプイする前にキャッチすることを保証します。
+また、個々のコマンドが独立して機能する一連の流れに代わり、１つの集合体としてアプリケーションを扱います。
 
-This ensures that incompatibilities and hard to find bugs are caught before deploying to production and treats the application as a holistic unit instead of a series of individual commands working independently.
+[Foreman](http://blog.daviddollar.org/2011/05/06/introducing-foreman.html)は、`Procfile`の後方で動作する
+アプリを動かすためのコマンドラインツールです。Heroku Toolbeltにより自動的にインストールされ、
+Ruby Gemとしても利用可能です。
 
+Procfileに`web`と`worker`の両方を管理している場合、Foremanは、ターミナル上に割り込む形で、
+そのプロセスの内１つを開始させます。
 
-[Foreman](http://blog.daviddollar.org/2011/05/06/introducing-foreman.html) is a command-line tool for running `Procfile`-backed apps.  It's installed automatically by the Heroku Toolbelt, and also available as a Ruby gem.
-
-If you had a Procfile with both a `web` and `worker` processes, Foreman will start one of each process type, with the output interleaved on your terminal:
-
-Run your app with Foreman:
+Foremanでアプリを動かしてみて下さい。:
 
     :::term
     $ foreman start
@@ -77,14 +78,18 @@ Run your app with Foreman:
     18:06:25 worker.1  | (in /Users/adam/myapp)
     18:06:27 web.1     | => Awesome web application server output
 
-<div class="callout" markdown="1">Your web process loads on port 5000 because this is what Foreman provides as a default in the `$PORT` env var.  It's important that your web process respect this value, since it's used by the Heroku platform when you deploy.</div>
+<div class="callout" markdown="1">
+webプロセスは、5000番のポート上にロードします。なぜなら、Foremanが`$PORT`環境変数のデフォルト値として、この値を提供するからです。
+この値は、ディプロイ時にHerokuのプラットフォームで使われるため、webプロセスが、このポート番号を受け入れることは重要なことです。
+</div>
 
-You can now test the app locally.  Press Ctrl-C when done to shut it down.
+アプリをローカルでテストすることが出来ました。終了させるには、Ctrl-Cを押して下さい。
 
-Setting local environment variables
+ローカル環境変数のセッティング
 -----------------------------
 
-Variables saved in the `.env` file of a project directory will be added to the environment when run by Foreman. For example we can set the `RACK_ENV` to development in your environment. 
+プロジェクトディレクトリの`.env`ファイル内に保存される変数は、Foremanにより実行時、環境へ追加されます。
+例えば、開発環境へ`RACK_ENV`をセットすることが出来ます。
 
     :::term
     $ echo "RACK_ENV=development" >>.env
@@ -93,17 +98,18 @@ Variables saved in the `.env` file of a project directory will be added to the e
     > development
 
 
-Do not commit the `.env` file to source control it should only be used for local configuration.
+`.env`ファイルは、ソースコントロールへコミットしないで下さい。`.env`ファイルは、ローカル設定にのみ使われるべきです。
 
-
-Deploying to Heroku
+Herokuへのディプロイ
 -------------------
 
-A `Procfile` is not necessary to deploy apps written in most languages supported by Heroku.  The platform automatically detects the language, and creates a default `web` process type to boot the application server.  
+Herokuによりサポートされているほとんどの言語で書かれたアプリをディプロイするのに、`Procfile`は必要はありません。
+プラットフォームが使われている言語を自動的に検知し、アプリケーションサーバーを起動するために、デフォルトの`web`プロセスタイプを
+クリエートしてくれます。
 
-Creating an explicit `Procfile` is recommended for greater control and flexibility over your app.
+明確に`Procfile`をクリエートすることは、アプリケーションにおける、より上位のコントロールと柔軟性を保つために推奨されます。
 
-For Heroku to use your Procfile, add the `Procfile` to the root of your application push to Heroku:
+Herokuが、Procfileを使えるようするために、`Procfile`をアプリケーションのルートへ追加し、Herokuへプッシュして下さい。:
 
     :::term
     $ git add .
@@ -118,14 +124,15 @@ For Heroku to use your Procfile, add the `Procfile` to the root of your applicat
     To git@heroku.com:strong-stone-297.git
      * [new branch]      master -> master
 
-Use `heroku ps` to determine the number of processes that are executing.  The list indicates the process type in the left column, and the command corresponding to that process type in the right column:
+実行するプロセスの数を決定するために、`heroku ps`を使用して下さい。表示されるリストは、左側のカラムが
+プロセスタイプを指し、右側のカラムがプロセスタイプに対応するコマンドを指しています。:
 
     :::term
     $ heroku ps
     === web: `bundle exec rails server -p $PORT`
     web.1: up for 2m
 
-Use `heroku logs` to view an aggregated list of log messages from all process types.
+全てのプロセスタイプから収集されたログメッセージのリストを参照するために、`heroku logs`を使用して下さい。
 
     :::term
     $ heroku logs
@@ -138,16 +145,17 @@ Use `heroku logs` to view an aggregated list of log messages from all process ty
     2011-04-26T01:24:29+00:00 app[web.1]: => Call with -d to detach
     2011-04-26T01:24:29+00:00 app[web.1]: => Ctrl-C to shutdown server
 
-Scaling a Process Type
+プロセスタイプのスケーリング
 ----------------------
 
-Heroku runs one `web` process for you automatically, but other process types don't start by default.  To launch a worker, you need to scale it up to one dyno:
+Herokuは、１つの`web`プロセスを自動的に走らせますが、他のプロセスタイプはデフォルトでは開始されません。
+workerを起動させるために、１dynoだけスケールする必要があります。:
 
     :::term
     $ heroku ps:scale worker=1
     Scaling worker processes... done, now running 1
 
-Check `ps` to see the new process type running, for example:
+新たなプロセスタイプが走っていることを見るために、`ps`をチェックして下さい。例えば、以下のようになります。:
 
     :::term
     $ heroku ps
@@ -157,7 +165,7 @@ Check `ps` to see the new process type running, for example:
     === worker: `env QUEUE=* bundle exec rake resque:work`
     worker.1: up for 5s
 
-Use `heroku logs -ps worker` to view just the messages from the worker process type:
+workerプロセスタイプからのメッセージを参照するために、`heroku logs -ps worker`を使用して下さい。:
 
     :::term
     $ heroku logs -ps worker
@@ -167,6 +175,8 @@ Use `heroku logs -ps worker` to view just the messages from the worker process t
     2011-04-26T01:33:29+00:00 app[worker.1]: (in /app)
 
 The output we see here matches our local output from Foreman, interleaved with system messages from the Heroku process manager about the state of the process.
+ここで参照するアウトプットは、Foremanからのアウトプットをローカルで参照するのと同じような結果となります。
+Herokuのプロセスマネージャーからプロセスの状態に関するシステムメッセージが割り込まれ
 
 You can scale up higher with the same command.  For example, two web processes and four worker processes:
 
