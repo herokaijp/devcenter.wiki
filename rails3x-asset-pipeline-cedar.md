@@ -1,12 +1,19 @@
-Getting Started
+初めに
 ------------------
 
-While Rails 3.1 and 3.2 can run on the Bamboo stack without the asset pipeline, these versions of Rails runs best on Heroku's Cedar stack. For new users, we recommend reading [our tutorial for creating a Rails 3.x app on Cedar](/articles/rails3) before proceeding further.
+Bamboo stackでは、Rails 3.1と3.2は、アセットパイプライン無しで実行することが可能でありますが、
+これらのバージョンのRailsは、HerokuのCedar stack上で実行するのがベストと言えます。
+新規ユーザーの方は、これより先に進む前に、Cedar上にRails 3.xのアプリを作成する[チュートリアル](rails3)を
+読むことをオススメします。
 
-The Asset Pipeline
+アセットパイプライン
 ------------------
 
-The new Rails asset pipeline is supported on Heroku's Cedar stack. The new pipeline makes assets a first class citizen in the Rails stack. By default, Rails uses [CoffeeScript](http://jashkenas.github.com/coffee-script/) for JavaScript and [SCSS](http://sass-lang.com/) for CSS. DHH has a great introduction during his [keynote for RailsConf](http://www.youtube.com/watch?v=cGdCI2HhfAU).
+Railsの新機能であるアセットパイプラインは、HerokuのCedar stack上でサポートされています。
+この新たなパイプラインは、アセットをRailsのスタック内で最優先として扱います。
+デフォルトで、RailsはJavaScriptへ[CoffeeScript](http://jashkenas.github.com/coffee-script/)を
+CSSへ[SCSS](http://sass-lang.com/)を採用しています。
+アセットパイプラインに関しては、DHHが素晴らしい紹介をRailsConfでの[キーノート](http://www.youtube.com/watch?v=cGdCI2HhfAU)にて行っています。
 
 The Rails asset pipeline provides an `assets:precompile` rake task to allow assets to be compiled and cached up front rather than compiled every time the app boots.
 
