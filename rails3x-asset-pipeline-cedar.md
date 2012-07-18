@@ -13,23 +13,28 @@ Railsの新機能であるアセットパイプラインは、HerokuのCedar sta
 この新たなパイプラインは、アセットをRailsのスタック内で最優先として扱います。
 デフォルトで、RailsはJavaScriptへ[CoffeeScript](http://jashkenas.github.com/coffee-script/)を
 CSSへ[SCSS](http://sass-lang.com/)を採用しています。
-アセットパイプラインに関しては、DHHが素晴らしい紹介をRailsConfでの[キーノート](http://www.youtube.com/watch?v=cGdCI2HhfAU)にて行っています。
+アセットパイプラインに関しては、DHHが素晴らしい[キーノート](http://www.youtube.com/watch?v=cGdCI2HhfAU)を
+RailsConfで行っています。
 
-The Rails asset pipeline provides an `assets:precompile` rake task to allow assets to be compiled and cached up front rather than compiled every time the app boots.
+Railsのアセットパイプラインは、`assets:precompile`のRakeタスクを実行することで提供されます。
+このRakeタスクを実行することで、アセットがコンパイルされ、かつアプリが起動する度にコンパイルを実施するのではなく、
+その手前でキャッシュされるよう許可されます。
 
-There are three ways you can use the asset pipeline on Heroku. 
+Herokuでは、アセットパイプラインを使うには、３通りの方法があります。
 
-1. Compiling assets locally.
-2. Compiling assets during slug compilation.
-3. Compiling assets during runtime.
+1. アセットをローカルでコンパイルする。
+2. slug compilationでアセットをコンパイルする。
+3. ラインタイムでアセットをコンパイルする。
 
-### Compiling assets locally ###
+### アセットをローカルでコンパイルする ###
 
 <div class="callout" markdown="1">
-If a `public/assets/manifest.yml` is detected in your app, Heroku will assume you are handling asset compilation yourself and will not attempt to compile your assets.
+もし、アプリ中に`public/assets/manifest.yml`が検出された場合、Herokuは、アセットのコンパイルを
+独自に行おうとしていると判断し、アセットをコンパイルしようとしなくなります。
 </div>
 
-To compile your assets locally, run the `assets:precompile` task locally on your app. Make sure to use the `production` environment so that the production version of your assets are generated.
+アセットをローカルでコンパイルするために、アプリ上で`assets:precompile`タスクを実行して下さい。
+本番環境のアセットのバージョンが生成されるようにするために、`production`環境を使用していることを明確にして下さい。
 
     :::term
     RAILS_ENV=production bundle exec rake assets:precompile
