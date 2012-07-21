@@ -56,8 +56,8 @@ md5sumsを含んだ`manifest.yml`があります。`public/assets`をGitのリ�
 ### slug compilation中にアセットをコンパイルする ###
 
 <div class="callout" markdown="1">
-slug compilationのプロセス中の環境では、アプリの変数設定は利用出来ません。`assets:precompile`タスクを実行するために
-アプリはロードされている必要があるので、環境変数の存在を必要とするいかなる初期化コードも`nil`ケースを素直にハンドルします。
+slug compilationのプロセス中の環境では、アプリの設定変数は利用出来ません。`assets:precompile`タスクを実行するために
+アプリはロードされている必要があるので、設定変数の存在を必要とするいかなる初期化コードも`nil`ケースを素直にハンドルします。
 </div>
 
 もし、コンパイルされたアセットをローカルで管理していないのであれば、Herokuでは、slug compilation中に
@@ -104,9 +104,12 @@ Railsがアセットをコンパイルすることを必要とします。
 
 ### assets:precompileの失敗
 
-There's no fix or workaround at this time if assets:precompile is failing during slug compilation. Below we describe common issues you might run into and the reasons why it isn't working.
+slug compilation中にassets:precompileが失敗する場合、現在のところ、これに対する修正や回避策はありません。
+以下に、今後出くわすであろう共通の問題と機能しない理由について記述して行きます。
 
-The most common cause of failures in `assets:precompile` is an app that relies on having its environment present to boot. Your app's config vars are not present in the environment during slug compilation, so you should take steps to handle the `nil` case for config vars (and add-on resources) in your initializers.
+`assets:precompile`の失敗における最も共通の原因は、起動するのに環境を現在形にすることに頼っているアプリにあります。
+slug compilation中は、アプリの設定変数は環境内に存在しないので、イニシャライザの設定変数（それとアドオンのリソース）に対し、
+`nil`ケースをハンドルするために、段階を踏む必要があります。
 
 If you see something similar to the following:
 
