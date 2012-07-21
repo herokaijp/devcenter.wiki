@@ -23,8 +23,8 @@ Railsのアセットパイプラインは、`assets:precompile`のRakeタスク�
 Herokuでは、アセットパイプラインを使うには、３通りの方法があります。
 
 1. アセットをローカルでコンパイルする。
-2. slug compilationでアセットをコンパイルする。
-3. ラインタイムでアセットをコンパイルする。
+2. slug compilation中にアセットをコンパイルする。
+3. ラインタイム中にアセットをコンパイルする。
 
 ### アセットをローカルでコンパイルする ###
 
@@ -39,38 +39,46 @@ Herokuでは、アセットパイプラインを使うには、３通りの方�
     :::term
     RAILS_ENV=production bundle exec rake assets:precompile
 
-A `public/assets` directory will be created. Inside this directory you'll find a `manifest.yml` which includes the md5sums of the compiled assets. Adding `public/assets` to your git repository will make it available to Heroku.
+`public/assets`ディレクトリがクリエートされるでしょう。このディレクトリ内に、コンパイルされたアセットの
+md5sumsを含んだ`manifest.yml`があります。`public/assets`をGitのリポジトリへ追加することで、Herokuでも
+利用可能となります。
 
     :::term
     git add public/assets
     git commit -m "vendor compiled assets"
 
-Now when pushing, the output should show that your locally compiled assets were detected:
+プッシュ時、ローカルでコンパイルされたアセットが検出された旨、表示されます。
 
     :::term
     -----> Preparing Rails asset pipeline
            Detected manifest.yml, assuming assets were compiled locally
 
-### Compiling assets during slug compilation ###
+### slug compilation中にアセットをコンパイルする ###
 
 <div class="callout" markdown="1">
-The app's config vars are not available in the environment during the slug compilation process. Because the app must be loaded to run the `assets:precompile` task, any initialization code that requires existence of config vars should gracefully handle the `nil` case.
+slug compilationのプロセス中の環境では、アプリの変数設定は利用出来ません。`assets:precompile`タスクを実行するために
+アプリはロードされている必要があるので、環境変数の存在を必要とするいかなる初期化コードも`nil`ケースを素直にハンドルします。
 </div>
 
-If you have not compiled assets locally, we will attempt to run the `assets:precompile` task during slug compilation. Your push output will show:
+もし、コンパイルされたアセットをローカルで管理していないのであれば、Herokuでは、slug compilation中に
+`assets:precompile`のタスクを実行しようと試みます。プッシュの結果は以下のようになるでしょう。:
 
     :::term
     -----> Preparing Rails asset pipeline
            Running: rake assets:precompile
 
-Please see the Troubleshooting section below on explanations of how the rake task works during our slug compilation process.
+slug compilationのプロセス中、どのようにRakeタスクが機能するかに関する説明は、
+以下にあるトラブルシューティングのセクションを参照して下さい。
 
-### Compiling assets during runtime ###
+### ラインタイム中にアセットをコンパイルする ###
 
-If the `assets:precompile` task fails, the output will be displayed and runtime compilation of assets will be enabled:
+もし、`assets:precompile`タスクが失敗した場合、その結果が画面に表示され、アセットのruntime compilationが
+利用可能となります。
 
 <div class="callout" markdown="1">
-While runtime asset compilation will work, it should be used as a last resort. Using runtime compilation will require Rails to compile your assets each time a dyno boots up increasing the wait time for a new dyno to become available.
+アセットのruntime compilationが機能するようになるものの、これは最終手段として使われるべきです。
+runtime compilationを使うことは、新たなdynoが利用可能となる待ち時間を増やし、dynoが立ち上がる度に、
+Railsがアセットをコンパイルすることを必要とします。
 </div>
 
     :::term
@@ -80,16 +88,21 @@ While runtime asset compilation will work, it should be used as a last resort. U
            Precompiling assets failed, enabling runtime asset compilation
            Injecting rails31_enable_runtime_asset_compilation
 
-By default, Rails prevents assets from being compiled during runtime so we inject [this plugin](https://github.com/hone/rails31_enable_runtime_asset_compilation) to enable runtime asset compilation.
+デフォルトで、Railsは、ランタイム中にアセットがコンパイルされることを防ぎます。
+そこで、アセットのruntime compilationが使えるよう、
+我々は、この[プラグイン](https://github.com/hone/rails31_enable_runtime_asset_compilation)を導入しています。
 
-## Asset caching
+## アセットのキャッシュ
 
-Caching of static assets can be implemented in-application using the [Rack::Cache](rack-cache-memcached-static-assets-rails31) middleware or in a more distributed fashion with a [CDN](cdn-asset-host-rails31). Serving assets from your application does require dyno-resources so please consider an appropriate asset caching strategy for your needs.
+静的アセットのキャッシュには、[Rack::Cache](rack-cache-memcached-static-assets-rails31)のミドルウェアを使い
+アプリケーション内に実装する方法と、より流行している[CDN](cdn-asset-host-rails31)にて実装する方法があります。
+アプリケーションからアセットを配信することは、dynoのリソースを大幅に必要とします。
+そのため、ニーズに合わせて適切なアセットのキャッシュに関するストラテジーを立案して下さい。
 
-Troubleshooting
+トラブルシューティング
 ---------------
 
-### assets:precompile failures
+### assets:precompileの失敗
 
 There's no fix or workaround at this time if assets:precompile is failing during slug compilation. Below we describe common issues you might run into and the reasons why it isn't working.
 
