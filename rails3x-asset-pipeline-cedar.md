@@ -95,7 +95,7 @@ Railsがアセットをコンパイルすることを必要とします。
 ## アセットのキャッシュ
 
 静的アセットのキャッシュには、[Rack::Cache](rack-cache-memcached-static-assets-rails31)のミドルウェアを使い
-アプリケーション内に実装する方法と、より流行している[CDN](cdn-asset-host-rails31)にて実装する方法があります。
+アプリケーション内に実装する方法と、より普及している[CDN](cdn-asset-host-rails31)にて実装する方法があります。
 アプリケーションからアセットを配信することは、dynoのリソースを大幅に必要とします。
 そのため、ニーズに合わせて適切なアセットのキャッシュに関するストラテジーを立案して下さい。
 
@@ -107,43 +107,51 @@ Railsがアセットをコンパイルすることを必要とします。
 slug compilation中にassets:precompileが失敗する場合、現在のところ、これに対する修正や回避策はありません。
 以下に、今後出くわすであろう共通の問題と機能しない理由について記述して行きます。
 
-`assets:precompile`の失敗における最も共通の原因は、起動するのに環境を現在形にすることに頼っているアプリにあります。
-slug compilation中は、アプリの設定変数は環境内に存在しないので、イニシャライザの設定変数（それとアドオンのリソース）に対し、
+`assets:precompile`の失敗における最も共通の原因は、起動するのに環境を現在形にすることに頼っているアプリ側にあります。
+slug compilation中はアプリの設定変数は環境内に存在しないので、イニシャライザの設定変数（それとアドオンのリソース）に対し
 `nil`ケースをハンドルするために、段階を踏む必要があります。
 
-If you see something similar to the following:
+以下の文言と似たものを見るかもしれません。:
 
     :::term
     could not connect to server: Connection refused
     Is the server running on host "127.0.0.1" and accepting
     TCP/IP connections on port xxxx?
 
-This means that your app is attempting to connect to the database as part of `rake assets:precompile`. Because the config vars are not present in the environment, we use a placeholder `DATABASE_URL` to satisfy Rails. The full command run during slug compilation is:
+これは、アプリが`rake assets:precompile`の一環として、データベースへ接続しようと試みていることを意味しています。
+設定変数が環境内に存在しないことから、我々はRailsが満足するよう、`DATABASE_URL`を代替として使います。
+slug compilation中に実行されるフルコマンドは次の通りです。:
 
      env RAILS_ENV=production DATABASE_URL=scheme://user:pass@127.0.0.1/dbname bundle exec rake assets:precompile 2>&1
 
-* `scheme` will be replaced with an appropriate database adapter as detected from your `Gemfile`
+* `scheme`の箇所は、`Gemfile`から検出された適切なデータベースアダプターに置き換えられるでしょう。
 
-While precompiling assets, in Rails 3.1.1 and up, you can prevent initializing your application and connecting to the database by ensuring that the following line is in your `config/application.rb`:
+アセットをプリコンパイルする一方、Rails 3.1.1またはそれ以上のバージョンでは、`config/application.rb`内に
+以下の行を記すことにより、アプリケーションがイニシャライズされることと、データベースへ接続することを防ぐことが出来ます。:
 
     :::term
     config.assets.initialize_on_precompile = false
 
-If `rake assets:precompile` is still not working, you can debug this locally by configuring a nonexistent database in your local `config/database.yml` and attempting to run `rake assets:precompile`. Ideally you should be able to run this command without connecting to the database.
+もし、これでも`rake assets:precompile`が機能しないのであれば、ローカルの`config/database.yml`内に
+存在しないデータベースを設定し、`rake assets:precompile`を実行しようと試みることで、デバッグが可能となります。
+理想的には、データベースへ接続せずに、このコマンドを走らせることが可能となるべきでしょうが。
 
 ### therubyracer
 
-If you were previously using `therubyracer` or `therubyracer-heroku`, these gems are no longer required and strongly discouraged as these gems use a very large amount of memory.
+もし、以前`therubyracer`や`therubyracer-heroku`を使用していたのであれば、これらのGemは非常に大きなメモリを使うので、
+もはや必要とされず、使用しないことを強く推奨します。
 
-### Updating PATH
+### PATHの更新
 
-If you need to compile assets at runtime, you must add `bin` to your PATH to access the JavaScript runtime. Check your current configuration using `heroku config`:
+もし、ランタイムでアセットをコンパイルする必要があるのであれば、JavaScriptのランタイムにアクセスするために、
+PATHへ`bin`を追加する必要があります。
+`heroku config`を使い、現在の設定を確認して下さい。:
 
     :::term
     $ heroku config
     PATH => vendor/bundle/ruby/1.9.1/bin:/usr/local/bin:/usr/bin:/bin
 
-If your PATH variable does not include `bin` on its own, update it by running:
+もし、PATH変数が`bin`を含んでいないのであれば、以下を実行することで更新して下さい。:
 
     :::term
     $ heroku config:add PATH=bin:vendor/bundle/ruby/1.9.1/bin:/usr/local/bin:/usr/bin:/bin
