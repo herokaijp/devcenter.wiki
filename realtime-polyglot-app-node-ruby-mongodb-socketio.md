@@ -1,5 +1,11 @@
 Real-time apps, or evented apps that incorporate push-based interactivity, are the basis for a new generation of in-browser capabilities such as chat, large-scale games, collaborative editing and low-latency notifications. Though there are many technologies supporting the real-time movemement, four stand out in particular: [Ruby](http://www.ruby-lang.org/), [Node.js](http://nodejs.org/), [MongoDB](http://www.mongodb.org/) and [Socket.IO](http://socket.io/).
 
+リアルタイムのアプリ、または、プッシュベースのインタラクティビティを組み込んだイベント駆動型アプリは、
+チャット、ラージスケールのゲーム、共同編集作業、低待ち時間での通知といった、ブラウザ内での動作の可能性を高める
+新しい世代のベースとなります。たくさんのテクノロジーが、この流れをサポートしていますが、
+以下の4つのテクノロジーが突出しています。: [Ruby](http://www.ruby-lang.org/), [Node.js](http://nodejs.org/),
+[MongoDB](http://www.mongodb.org/) そして [Socket.IO](http://socket.io/)です。
+
 This article walks you through both the architecture and code for building a real-time app with these technologies.
 
 <p class="note" markdown="1">
