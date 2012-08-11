@@ -4,16 +4,21 @@
 以下の4つのテクノロジーが突出しています。: [Ruby](http://www.ruby-lang.org/), [Node.js](http://nodejs.org/),
 [MongoDB](http://www.mongodb.org/) そして [Socket.IO](http://socket.io/)です。
 
-This article walks you through both the architecture and code for building a real-time app with these technologies.
+この記事では、これらの技術を使用したリアルタイムのアプリを構築するためのアーキテクチャとコードの両方を知ることが出来ます。
 
 <p class="note" markdown="1">
-Sample code for this article's [Ruby data-writer component](https://github.com/mongolab/tractorpush-writer-ruby) and [Node.js web application](https://github.com/mongolab/tractorpush-server) is available on GitHub and can be seen running at [http://tractorpush.herokuapp.com/](http://tractorpush.herokuapp.com/)
+この記事の<a href="https://github.com/mongolab/tractorpush-writer-ruby">Ruby data-writer component</a>のサンプルコードと
+<a href="https://github.com/mongolab/tractorpush-server">Node.jsのWebアプリケーション</a>はGitHub上で利用可能で、
+動作に関しては、<a href="http://tractorpush.herokuapp.com/">http://tractorpush.herokuapp.com/</a>で確認可能です。
 </p>
 
-## Overview
+## 概要
 
-The TractorPush real-time application uses a Ruby-based data component to push messages into a queue in MongoDb that is then received by the Node.js web app and pushed to users' browsers via Socket.IO. In effect, the entire stack works in a push
-notification manner.
+サンプルのTractorPushリアルタイムアプリケーションは、MongoDbのキューにメッセージを格納するために
+Rubyベースのデータコンポーネントを使用し、次にそのキューがNode.jsのWebアプリに受信され、
+Socket.IOを経由してユーザーのブラウザへ表示されます。
+要するに全てのスタックは、プッシュにより動作します。
+
 
 ![Overview of TractorPush components](https://dl.dropbox.com/u/674401/devcenter/687474703a2f2f626c6f672e6d6f6e676f6c61622e636f6d2f77702d636f6e74656e742f75706c6f6164732f323031322f30332f5461696c61626c65437572736f724469616772616d2e706e67.png)
 
