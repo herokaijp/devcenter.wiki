@@ -17,19 +17,28 @@
 サンプルのTractorPushリアルタイムアプリケーションは、MongoDbのキューにメッセージを格納するために
 Rubyベースのデータコンポーネントを使用し、次にそのキューがNode.jsのWebアプリに受信され、
 Socket.IOを経由してユーザーのブラウザへ表示されます。
-要するに全てのスタックは、プッシュにより動作します。
+要するに全てのスタックは、プッシュ通知により動作します。
 
 
 ![Overview of TractorPush components](https://dl.dropbox.com/u/674401/devcenter/687474703a2f2f626c6f672e6d6f6e676f6c61622e636f6d2f77702d636f6e74656e742f75706c6f6164732f323031322f30332f5461696c61626c65437572736f724469616772616d2e706e67.png)
 
-The system shares a backing service (MongoDB) which acts as the glue that connects the independent apps that make up the whole.
+このシステムは、システム全体を作り上げるそれぞれの独立したアプリケーション同士を結びつける糊として動作する
+後方サービス(MongoDB)を共有します。　
 
-## MongoDB as a message queue
+## メッセージキューとしてのMongoDB
 
-Queues are a powerful mechanism for describing interoperating but independent processes. There are tens if not hundreds of commercially viable solutions, from the venerable and widely implemented [IBM WebSphere MQ](http://www-01.ibm.com/software/integration/wmq/#) to newer open-source and open-standards
-ones like [RabbitMQ](http://www.rabbitmq.com/) and [ZeroMQ](http://www.zeromq.org/).
+キューは、相互運用性があるものの独立したプロセスを記述するためにパワフルなメカニズムとなります。
+商用的に実行可能なソリューションとして何百はなくとも、何十も存在しています。
+古くから存在し、広く実装されている[IBM WebSphere MQ](http://www-01.ibm.com/software/integration/wmq/#)に始まり、
+より新しくオープンソースかつオープンスタンダードな[RabbitMQ](http://www.rabbitmq.com/) や
+[ZeroMQ](http://www.zeromq.org/)があります。
 
-MongoDB serves as a capable polyglot message-queue because of its flexible document storage capabilities, wide-variety of supported languages and [tailable cursor](http://www.mongodb.org/display/DOCS/Tailable+Cursors) "push" feature. Marshalling and unmarshalling of arbitrarily complex JSON messages is handled automatically. Safe-writes are enabled for improved message durability and reliability, and tailable cursors are used to "push" data from MongoDB to Node.js.
+MongoDBは、その柔軟なドキュメント保存の特性、多岐に渡る各言語へのサポート、
+そして[tailable cursor](http://www.mongodb.org/display/DOCS/Tailable+Cursors) の「プッシュ」の特徴により、
+有用な多言語のメッセージキューとして役立ちます。
+複雑で勝手気ままなJSONメッセージのマーシャリングとアンマーシャリングは自動的にハンドリングされます。
+Safe-writeは、改良されたメッセージの耐久性と信頼性に対し効果があり、
+tailable cursorは、MongoDBからNode.jsへの「プッシュ」を行うために使われます。
 
 ## Provision Ruby publisher app
 
