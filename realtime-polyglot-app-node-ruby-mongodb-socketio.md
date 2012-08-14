@@ -40,13 +40,14 @@ MongoDBは、その柔軟なドキュメント保存の特性、多岐に渡る�
 Safe-writeは、改良されたメッセージの耐久性と信頼性に対し効果があり、
 tailable cursorは、MongoDBからNode.jsへの「プッシュ」を行うために使われます。
 
-## Provision Ruby publisher app
+## Ruby製メッセージキュー発行アプリの提供
 
-Ruby's mature web frameworks (Rails, Sinatra) make it ideal for the user-facing portion of most web apps which is often the origin of queued messages. TractorPush simulates this with a [data-writer written in Ruby](https://github.com/mongolab/tractorpush-writer-ruby).
+Rubyの成熟したWebフレームワーク（Rails、 Sinatra）は、ユーザーが直面し、しばしばメッセージキューの源泉となる多くの
+Webアプリにとって理想的です。TractorPushは、これをRubyで書かれた[data-writer](https://github.com/mongolab/tractorpush-writer-ruby)にてシミュレートします。
 
-### Create application
+### アプリケーションのクリエート
 
-Clone the app from GitHub and create the app on Heroku.
+GitHubからアプリをクローンし、Heroku上にアプリをクリエートして下さい。
 
     :::term
     $ git clone https://github.com/mongolab/tractorpush-writer-ruby.git
@@ -60,26 +61,35 @@ Clone the app from GitHub and create the app on Heroku.
     http://tp-writer.herokuapp.com/ | git@heroku.com:tp-writer.git
     Git remote heroku added
 
-### Attach MongoDB
+### MongoDBのアタッチ
 
-Provision the MongoLab add-on to create the MongoDB instance that will contain the message queue.
+メッセージキューを含むことになるMongoDBのインスタンスを生成するため、MongoLabのアドオンを設定して下さい。
 
     :::term
     $ heroku addons:add mongolab
     ----> Adding mongolab to tp-writer... done, v2 (free)
           Welcome to MongoLab.
 
-## Configure MongoDB capped collection
+## MongoDBのCappedコレクションの設定
 
-A [MongoDB capped collection](http://www.mongodb.org/display/DOCS/Capped+Collections) supports tailable cursors which allows MongoDB to push data to the listeners.  If this type of cursor reaches the end of the result set, instead of returning with an exception, it blocks until new documents are inserted into the collection, returning the new document.
+MongoDBの[Cappedコレクション](http://www.mongodb.org/display/DOCS/Capped+Collections)は、
+tailable cursorをサポートしています。tailable cursorは、MongoDBがリスナーへデータをプッシュすることを許可します。
+もし、このタイプのカーソルが結果セットの終端に達した場合、例外を返す代わりに、新たなドキュメントを返却し続けながら、
+そのドキュメント群がコレクションにインサートされるまでブロックします。
 
-Also capped collections are extremely high performance.  In fact, MongoDB internally uses a capped collection for storing the operations log (or oplog).  As a trade-off, capped collections are fixed (i.e. “capped” in size) and not shardable. For many applications this is acceptable.
+また、Cappedコレクションは非常に高いパフォーマンスを発揮します。事実、MongoDBは、オペレーションlog (または、oplog)を
+保存するために、内部的にCappedコレクションを使っています。交換条件として、Cappedコレクションは固定となり
+（例えば、サイズが“capped”となる）、分割することが出来ません。多くのアプリケーションにとって、これは許容範囲です。
 
-The TractorPush application relies on a capped collection in MongoDB to store messages. Open the MongoLab add-on dashboard for the writer app with `heroku addons:open mongolab` and add a new collection using the "Add" button.
+TractorPushアプリケーションは、メッセージを保存する際、MongoDBのCappedコレクションに依存しています。
+`heroku addons:open mongolab`コマンドで、MongoLabアドオンのダッシュボードを開いて下さい。
+"Add"を押下し、新規コレクションを追加して下さい。
 
 ![Add MongoLab collection](https://dl.dropbox.com/u/674401/devcenter/Screen%20shot%202012-03-23%20at%2011.26.05%20AM.png)
 
-Name the collection `messages` and expand the advanced options to specify a capped collection of 8,000,000 bytes (ample space for the demo).
+この新規コレクションを`messages`と命名して下さい。また、詳細オプション画面を開け、
+Cappedコレクションのサイズを8,000,000バイトと指定して下さい。（デモには十分なスペースとなります。）
+
 
 ![Create capped collection](https://dl.dropbox.com/u/674401/devcenter/MongoLabCapped.png)
 
