@@ -93,9 +93,10 @@ Cappedコレクションのサイズを8,000,000バイトと指定して下さ�
 
 ![Create capped collection](https://dl.dropbox.com/u/674401/devcenter/MongoLabCapped.png)
 
-## Deploy publisher app
+## メッセージキュー発行アプリのディプロイ
 
-We have created the message writer app on Heroku and have configured the MongoLab add-on. Next, deploy the application to Heroku.
+我々は、Heroku上にメッセージ書き出しアプリを作成し、MongoLabのアドオンも設定済みの状態にしております。
+次にHerokuへアプリケーションをディプロイしてみましょう。
 
     :::term
     $ git push heroku master
@@ -107,24 +108,30 @@ We have created the message writer app on Heroku and have configured the MongoLa
     -----> Launching... done, v4
            http://tp-writer.herokuapp.com deployed to Heroku
 
-The TractorPush writer is a simple and headless Ruby program that writes a message to the MongoDB database. [Looking at the `Procfile` reveals](https://github.com/mongolab/tractorpush-writer-ruby/blob/master/Procfile) that the writer process type is labeled `worker`. Scale the `worker` process to a single dyno to begin queuing messages.
+TractorPushは、MongoDBのデータベースへメッセージを書き出すシンプルでヘッドレスなRubyプログラムです。
+[`Procfile`](https://github.com/mongolab/tractorpush-writer-ruby/blob/master/Procfile) を見てみましょう。
+書き出しのプロセスが、`worker`とラベルされています。メッセージキューを開始させるため、`worker`プロセスを1dyno、
+スケールして下さい。
 
     :::term
     $ heroku ps:scale worker=1
     Scaling worker processes... done, now running 1
 
-Verify that the worker process is running with `heroku ps`.
+`heroku ps`コマンドで、workerプロセスが実行されていることを確認して下さい。
 
     :::term
     $ heroku ps
     === worker: `ruby writer.rb`
     worker.1: up for 47s
 
-## Using Ruby to queue messages
+## メッセージキューにおけるRuby
 
-The TractorPush application uses three types of document-based messages to demonstrate the flexibility of MongoDB object marshalling/unmarshalling: simple (or name-value), array and complex (or nested document) messages.
+TractorPushアプリケーションは、MongoDBオブジェクトのマーシャリングとアンマーシャリングの柔軟性を
+デモンストレーションするために、3種類のドキュメントベースのメッセージを使います。:
+シンプル（または名前値と呼ばれる）、配列、そしてコンプレックス（またはネストされたドキュメントと呼ばれる）の3種類です。
 
-The [writer.rb](https://github.com/mongolab/tractorpush-writer-ruby/blob/master/writer.rb#L58) script writes one of the three document types to a MongoDB collection at a default rate of one per second.
+この[writer.rb](https://github.com/mongolab/tractorpush-writer-ruby/blob/master/writer.rb#L58) のスクリプトは、
+上記3種類のドキュメントタイプの中から1つ、デフォルトレートである1秒毎に、MongoDBのコレクションへ書き出しを行います。
 
     :::ruby
     while(true)
@@ -132,13 +139,14 @@ The [writer.rb](https://github.com/mongolab/tractorpush-writer-ruby/blob/master/
       sleep(rate)
     end
 
-The `:safe` write-option ensures that the database has received and acknowledged the message document without error.
+`:safe`の書き出しオプションは、データベースがエラー無しでメッセージドキュメントを受け取り、応答することを保証します。
 
 <p class="callout" markdown="1">
-You can also access the MongoLab add-on dashboard with `heroku addons:open mongolab` to view the increase in the collection's contents and document count.
+コレクションの中身とドキュメント数の増加を確認するために、`heroku addons:open mongolab`コマンドで、
+MongoLabアドオンのダッシュボードへアクセスすることも可能です。
 </p>
 
-Viewing the logs shows the message types as they're queued.
+メッセージキューのタイプを表示するログを確認します。
 
     :::term
     $ heroku logs -t --ps worker.1
@@ -148,12 +156,15 @@ Viewing the logs shows the message types as they're queued.
     2012-03-23T14:56:38+00:00 app[worker.1]: Inserting array message
 
 <p class="note" markdown="1">
-Because the `messages` collection is a capped collection old documents will be discarded if the collection size exceeds its limit.
+`messages`コレクションがCappedコレクションであるため、コレクションのサイズが制限値を越えた場合、
+古いドキュメントは破棄されます。
 </p>
 
-## Provision Node.js web app
+## Node.js webアプリの提供
 
-The consumer side of the system is a [Node.js web application](https://github.com/mongolab/tractorpush-server) that consumes messages from the capped collection. Clone the app locally and create the app on Heroku.
+このシステムの消費者側は、Cappedコレクションからのメッセージを消費する
+[Node.jsのwebアプリケーション](https://github.com/mongolab/tractorpush-server) となります。
+ローカルにアプリをクローンし、Heroku上にアプリをクリエートして下さい。
 
     :::term
     $ git clone https://github.com/mongolab/tractorpush-server.git
@@ -167,13 +178,16 @@ The consumer side of the system is a [Node.js web application](https://github.co
     http://tp-web.herokuapp.com/ | git@heroku.com:tp-web.git
     Git remote heroku added
 
-## Sharing application resources
+## アプリケーションリソースの共有
 
-In order to use two language environments (Node.js and
-Ruby) as a single system the two applications must share the message-store. Share the MongoDB instance between the writer and web apps by copying the `MONGOLAB_URI` [config var](config-vars) from the writer app and setting it on the Node.js web app.
+単一システムとして、2つの言語環境(Node.jsとRuby)を使用するために、この2つアプリケーションは、メッセージストアを
+共有する必要があります。書き出しアプリとwebアプリ間でMongoDBのインスタンスを共有して下さい。
+書き出しアプリから`MONGOLAB_URI` [環境変数](config-vars)をコピーし、Node.jsのwebアプリへセットすることで
+共有可能となります。
 
 <div class="callout" markdown="1">
-Note that the `MONGOLAB_URI` includes your connection username and password. Please keep it confidential
+`MONGOLAB_URI`環境変数は、データベースへの接続ユーザー名とパスワードを含んでいることに注意して下さい。
+内密に管理することをお願いします。
 </div>
 
     :::term
@@ -182,16 +196,18 @@ Note that the `MONGOLAB_URI` includes your connection username and password. Ple
       MONGOLAB_URI => mongodb://heroku...eroku_app123456
 
 <p class="warning" markdown="1">
-Removing the `mongolab` add-on from `tp-writer`, or destroying the app itself, will irreversibly de-provision the database even though it's still referenced from `tp-web`. Be careful of such situations when working with shared resources.
+`tp-writer`から`mongolab`のアドオンをリムーブする場合、または、アプリ自体を削除する場合、
+たとえ`tp-web`から参照されていたとしても、データベースを元のように供給し直すことが出来なくなります。
+リソースを共有しているような環境下では注意して下さい。
 </p>
 
-## Deploy web app
+## webアプリのディプロイ
 
 <div class="callout" markdown="1">
-Applications deployed with a `web` process type will automatically be scaled to one web dyno.
+プロセスのタイプが`web`としてディプロイされたアプリケーションは、自動的に1web dynoとしてスケールされます。
 </div>
 
-Deploy the Node.js app to Heroku and check the status of the web process with `heroku ps`.
+HerokuへNode.jsのアプリをディプロイし、`heroku ps`コマンドでwebプロセスの状態をチェックして下さい。
 
     :::term
     $ git push heroku master
@@ -207,13 +223,16 @@ Deploy the Node.js app to Heroku and check the status of the web process with `h
     === web: `node app.js`
     web.1: up for 40s
 
-Run `heroku open` to open the application in your browser to see the JSON form of each message type being pushed, in real-time, from the Ruby writer app to the Node.js web app and finally to your browser.
+ブラウザ上でアプリケーションを開くために、`heroku open`コマンドを実行して下さい。
+JSON形式のメッセージが、Rubyの書き出しアプリからNode.jsのwebアプリへ、そして最終的に開いているブラウザへ、
+リアルタイムにプッシュされていることを確認出来るでしょう。
 
 ![TractorPush screenshot](https://dl.dropbox.com/u/674401/devcenter/Screen%20shot%202012-03-23%20at%201.42.43%20PM.png)
 
-## Consuming messages in Node.js
+## Node.jsでメッセージを消費する
 
-The [`readAndSend` function in `app.js`](https://github.com/mongolab/tractorpush-server/blob/master/app.js#L117) of the Node.js web app is responsible for consuming the messages sent to the capped collection by the ruby data writer component.
+Node.jsのwebアプリにある[`app.js`内の`readAndSend`ファンクション](https://github.com/mongolab/tractorpush-server/blob/master/app.js#L117)は、Rubyのデータ書き出しコンポーネントにより、Cappedコレクションに送られたメッセージを
+消費することを担っています。
 
     :::javascript
     function readAndSend(socket, collection) {
@@ -227,9 +246,13 @@ The [`readAndSend` function in `app.js`](https://github.com/mongolab/tractorpush
       // ...
     };
 
-The call to `collection.find` returns a cursor that iterates over all documents in the `messages` collection. The `'tailable'` option specifies for the cursor to wait for additional data if it's reached the end of the result-set, thus mimicking real-time message receiving behavior.
+`collection.find`の呼び出しは、`messages`コレクション内の全ドキュメントに渡る繰り返し処理を行うカーソルを返します。
+`'tailable'`オプションは、このカーソルへ、もしデータの終端に達しても、追加データを待つよう明示します。
+このような仕組みにより、リアルタイムでメッセージを受信する挙動を実装しています。
 
-For demonstration of listening to multiple queues an [additional `collection.find`](https://github.com/mongolab/tractorpush-server/blob/master/app.js#L125) call does the same for only complex message types.
+多種多様なキューのリスニングをデモンストレーションします。
+追加の[`collection.find`](https://github.com/mongolab/tractorpush-server/blob/master/app.js#L125)の箇所は、
+コンプレックスのメッセージタイプのみ同じ呼び出しを行うことが出来ます。
 
     :::javascript
     collection.find({'messagetype':'complex'}, {'tailable': 1, 'sort': [['$natural', 1]]}, function(err, cursor) {
@@ -240,14 +263,15 @@ For demonstration of listening to multiple queues an [additional `collection.fin
       });
     });
 
-Notice that each iteration of the cursor emits the message document using `socket.emit`.
+`socket.emit`を使うことで、それぞれのカーソルの繰り返し処理が、メッセージドキュメントを放出していることに注目して下さい。
 
     :::javascript
     socket.emit('all', item);
     // and
     socket.emit('complex', item);
 
-This pushes the message document (a JSON object) from the server to any connected browser clients. The library that powers this client-push feature is called [Socket.IO](http://socket.io/).
+これは、サーバー側から接続された全クライアントのブラウザへ、メッセージドキュメント（JSONオブジェクト）をプッシュします。
+このクライアントプッシュ型の特徴を提供しているライブラリは、[Socket.IO](http://socket.io/)と呼ばれています。
 
 ## Pushing messages to the browser with Socket.IO
 
