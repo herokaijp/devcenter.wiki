@@ -1,10 +1,10 @@
 リアルタイムのアプリ、または、プッシュベースのインタラクティビティを組み込んだイベント駆動型アプリは、
 チャット、ラージスケールのゲーム、共同編集作業、低待ち時間での通知といった、ブラウザ内での動作の可能性を高める
-新しい世代のベースとなります。たくさんのテクノロジーが、この流れをサポートしていますが、
+新しい技術の基礎となります。たくさんのテクノロジーが、この流れをサポートしていますが、
 以下の4つのテクノロジーが突出しています。: [Ruby](http://www.ruby-lang.org/), [Node.js](http://nodejs.org/),
 [MongoDB](http://www.mongodb.org/) そして [Socket.IO](http://socket.io/)です。
 
-この記事では、これらの技術を使用したリアルタイムのアプリを構築するためのアーキテクチャとコードの両方を知ることが出来ます。
+この記事では、これらの技術を使用したリアルタイムのアプリを構築するためのアーキテクチャとコードの両方を学ぶことが可能です。
 
 <p class="note" markdown="1">
 この記事の<a href="https://github.com/mongolab/tractorpush-writer-ruby">Ruby data-writer component</a>のサンプルコードと
@@ -22,12 +22,12 @@ Socket.IOを経由してユーザーのブラウザへ表示されます。
 
 ![Overview of TractorPush components](https://dl.dropbox.com/u/674401/devcenter/687474703a2f2f626c6f672e6d6f6e676f6c61622e636f6d2f77702d636f6e74656e742f75706c6f6164732f323031322f30332f5461696c61626c65437572736f724469616772616d2e706e67.png)
 
-このシステムは、システム全体を作り上げるそれぞれの独立したアプリケーション同士を結びつける糊として動作する
-後方サービス(MongoDB)を共有します。　
+このシステムは、システム全体を作り上げるそれぞれの独立したアプリケーション同士を結びつける「糊」として動作する
+後方サービス(MongoDB)を共有し、実装されます。
 
 ## メッセージキューとしてのMongoDB
 
-キューは、相互運用性があるものの独立したプロセスを記述するためにパワフルなメカニズムとなります。
+キューは、相互運用性があるものの、独立したプロセスを記述するためにパワフルなメカニズムとなります。
 商用的に実行可能なソリューションとして何百はなくとも、何十も存在しています。
 古くから存在し、広く実装されている[IBM WebSphere MQ](http://www-01.ibm.com/software/integration/wmq/#)に始まり、
 より新しくオープンソースかつオープンスタンダードな[RabbitMQ](http://www.rabbitmq.com/) や
@@ -42,8 +42,8 @@ tailable cursorは、MongoDBからNode.jsへの「プッシュ」を行うため
 
 ## Ruby製メッセージキュー発行アプリの提供
 
-Rubyの成熟したWebフレームワーク（Rails、 Sinatra）は、ユーザーが直面し、しばしばメッセージキューの源泉となる多くの
-Webアプリにとって理想的です。TractorPushは、これをRubyで書かれた[data-writer](https://github.com/mongolab/tractorpush-writer-ruby)にてシミュレートします。
+Rubyの成熟したWebフレームワーク（Rails、 Sinatra）は、しばしばメッセージキューが源泉となる多くの
+Webアプリにとって理想的です。TractorPushは、このようなアプリをRubyで書かれた[data-writer](https://github.com/mongolab/tractorpush-writer-ruby)にてシミュレートします。
 
 ### アプリケーションのクリエート
 
@@ -63,7 +63,7 @@ GitHubからアプリをクローンし、Heroku上にアプリをクリエー�
 
 ### MongoDBのアタッチ
 
-メッセージキューを含むことになるMongoDBのインスタンスを生成するため、MongoLabのアドオンを設定して下さい。
+メッセージキューを管理することになるMongoDBのインスタンスを生成するため、MongoLabのアドオンを設定して下さい。
 
     :::term
     $ heroku addons:add mongolab
@@ -74,12 +74,12 @@ GitHubからアプリをクローンし、Heroku上にアプリをクリエー�
 
 MongoDBの[Cappedコレクション](http://www.mongodb.org/display/DOCS/Capped+Collections)は、
 tailable cursorをサポートしています。tailable cursorは、MongoDBがリスナーへデータをプッシュすることを許可します。
-もし、このタイプのカーソルが結果セットの終端に達した場合、例外を返す代わりに、新たなドキュメントを返却し続けながら、
+もし、このタイプのカーソルが結果セットの終端に達した場合、例外を返す代わりに、新たなドキュメントを返却し続け、
 そのドキュメント群がコレクションにインサートされるまでブロックします。
 
 また、Cappedコレクションは非常に高いパフォーマンスを発揮します。事実、MongoDBは、オペレーションlog (または、oplog)を
 保存するために、内部的にCappedコレクションを使っています。交換条件として、Cappedコレクションは固定となり
-（例えば、サイズが“capped”となる）、分割することが出来ません。多くのアプリケーションにとって、これは許容範囲です。
+（例えば、サイズが“capped”となる）、分割することが出来ません。但し、多くのアプリケーションにとって、これは許容範囲です。
 
 TractorPushアプリケーションは、メッセージを保存する際、MongoDBのCappedコレクションに依存しています。
 `heroku addons:open mongolab`コマンドで、MongoLabアドオンのダッシュボードを開いて下さい。
@@ -95,7 +95,7 @@ Cappedコレクションのサイズを8,000,000バイトと指定して下さ�
 
 ## メッセージキュー発行アプリのディプロイ
 
-我々は、Heroku上にメッセージ書き出しアプリを作成し、MongoLabのアドオンも設定済みの状態にしております。
+Heroku上にメッセージ書き出しアプリを作成し、MongoLabのアドオンも設定済みの状態にしました。
 次にHerokuへアプリケーションをディプロイしてみましょう。
 
     :::term
@@ -162,7 +162,7 @@ MongoLabアドオンのダッシュボードへアクセスすることも可能
 
 ## Node.js webアプリの提供
 
-このシステムの消費者側は、Cappedコレクションからのメッセージを消費する
+このシステムの利用者側は、Cappedコレクションからのメッセージを利用する
 [Node.jsのwebアプリケーション](https://github.com/mongolab/tractorpush-server) となります。
 ローカルにアプリをクローンし、Heroku上にアプリをクリエートして下さい。
 
@@ -229,10 +229,10 @@ JSON形式のメッセージが、Rubyの書き出しアプリからNode.jsのwe
 
 ![TractorPush screenshot](https://dl.dropbox.com/u/674401/devcenter/Screen%20shot%202012-03-23%20at%201.42.43%20PM.png)
 
-## Node.jsでメッセージを消費する
+## Node.jsでメッセージを利用する
 
 Node.jsのwebアプリにある[`app.js`内の`readAndSend`ファンクション](https://github.com/mongolab/tractorpush-server/blob/master/app.js#L117)は、Rubyのデータ書き出しコンポーネントにより、Cappedコレクションに送られたメッセージを
-消費することを担っています。
+利用する役割を担っています。
 
     :::javascript
     function readAndSend(socket, collection) {
@@ -270,12 +270,13 @@ Node.jsのwebアプリにある[`app.js`内の`readAndSend`ファンクション
     // and
     socket.emit('complex', item);
 
-これは、サーバー側から接続された全クライアントのブラウザへ、メッセージドキュメント（JSONオブジェクト）をプッシュします。
+これは、サーバー側から接続された全クライアントのブラウザへ、メッセージドキュメント（JSONオブジェクト）をプッシュしています。
 このクライアントプッシュ型の特徴を提供しているライブラリは、[Socket.IO](http://socket.io/)と呼ばれています。
 
-## Pushing messages to the browser with Socket.IO
+## Socket.IOでメッセージをブラウザにプッシュする
 
-The Node.js web application serves up a [single `index.html` page](https://github.com/mongolab/tractorpush-server/blob/master/index.html#L67) that uses Socket.IO to open a connection to the server and create a listener attached to message types ‘all’ and ‘complex’.
+Node.jsのwebアプリケーションは、[単一の`index.html`ページ](https://github.com/mongolab/tractorpush-server/blob/master/index.html#L67)を提供します。このページは、Socket.IOを使っており、サーバーへのコネクションを開き、
+メッセージタイプが‘all’と‘complex’であることを示したリスナーをクリエートします。
 
     :::javascript
     var socket = io.connect('/');
@@ -283,10 +284,12 @@ The Node.js web application serves up a [single `index.html` page](https://githu
     socket.on('complex', function (data) { … }
 
 <p class="callout" markdown="1">
-True bi-directional messaging with [WebSockets](http://en.wikipedia.org/wiki/WebSocket) is not yet available.
+<a href="http://en.wikipedia.org/wiki/WebSocket">WebSockets</a>を使った双方向通信は、現在利用することが出来ません。
 </p>
 
-In reality, the client is polling the server for more data as the [server-side Socket.IO configuration](https://github.com/mongolab/tractorpush-server/blob/master/app.js#L101) forces the connection to utilize XHR-polling with a 10-second timeout.
+実際には、[サーバーサイドのSocket.IO設定](https://github.com/mongolab/tractorpush-server/blob/master/app.js#L101)が
+10秒毎のタイムアウトでXHRのポーリングを利用するよう、コネクションに対し強要し、
+クライアント側は、追加データをポーリングするようサーバーへ要求します。
 
     :::javascript
     io.configure(function () { 
@@ -294,8 +297,14 @@ In reality, the client is polling the server for more data as the [server-side S
       io.set("polling duration", 10);
     });
 
-Once the browser has shown all available messages it will stop. As new messages are inserted into the database, the browser will be pushed the new messages and resume.
+一度、ブラウザが利用可能なメッセージを全て表示し切ると、一端停止します。新たなメッセージがデータベースへ追加されると、
+ブラウザへそれらのメッセージがプッシュされ、動作を再開します。
 
-## Conclusion
+## 結論
 
-The four technologies covered in this article are just one of many combinations that support a componentized real-time app. More fundamental is the role MongoDB's data-flexibility and Cedar's polyglot capabilities play in eschewing [monolithic applications](http://en.wikipedia.org/wiki/Monolithic_application) for a more modular system design.
+この記事で取り上げた4つのテクノロジーは、コンポーネント化されたリアルタイムアプリをサポートする
+多くの組み合わせの1つでしかありません。より重要なことは、MongoDBのデータ管理の柔軟性とCedarの多言語対応が、
+[モノリシック・アプリケーション](http://en.wikipedia.org/wiki/Monolithic_application)を避け、
+モジュール化されたシステムデザインを採用する役割を担っていることです。
+
+
