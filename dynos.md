@@ -1,8 +1,12 @@
 <div class="callout" markdown="1">
-See [How it Works](http://heroku.com/how), an illustrated tour of Heroku's architecture and how dynos fit into the platform.
+<a href="http://heroku.com/how">How it Works</a>を参照して下さい。 Herokuのアーキテクチャについて、
+また、dynoがどのようにプラットフォームにフィットするかを図で紹介しています。
 </div>
 
-A dyno, the basic unit of composition on Heroku, is a lightweight container running a single user-specified command. You can think of it as a virtualized unix container---it can run any command that makes sense given the default environment in that container (what we supply in the [Cedar stack](cedar)), and in your [slug](slug-compiler) (which will be based on your code and language run times).
+Herokuの構造における基本単位であるdynoとは、ユーザーが指定した単一コマンドを実行する軽量のコンテナのことです。
+dynoは、バーチャル化されたUnixのコンテナと考えることも出来ます。---そのコンテナ（我々は[Cedar stack](cedar)で
+提供しています）における初期環境があれば、意味をなす全てのコマンドを実行することが出来ます。
+また[slug](slug-compiler)（実装したコードとランタイム言語のベースとなる）においても同様です。
 
 The commands run within dynos include web processes, worker processes (such as timed jobs and queuing systems), and any process types declared in the app’s [Procfile](procfile).  [One-off admin processes](oneoff-admin-ps) are also run within dynos.
 
