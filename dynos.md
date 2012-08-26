@@ -4,17 +4,21 @@
 </div>
 
 Herokuの構造における基本単位であるdynoとは、ユーザーが指定した単一コマンドを実行する軽量のコンテナのことです。
-dynoは、バーチャル化されたUnixのコンテナと考えることも出来ます。---そのコンテナ（我々は[Cedar stack](cedar)で
-提供しています）における初期環境があれば、意味をなす全てのコマンドを実行することが出来ます。
+dynoは、バーチャル化されたUnixのコンテナと考えることも出来ます。---そのコンテナにおける初期環境があれば、
+意味をなす全てのコマンドを実行することが出来ます（我々は[Cedar stack](cedar)で、それを提供しています）。
 また[slug](slug-compiler)（実装したコードとランタイム言語のベースとなる）においても同様です。
 
-The commands run within dynos include web processes, worker processes (such as timed jobs and queuing systems), and any process types declared in the app’s [Procfile](procfile).  [One-off admin processes](oneoff-admin-ps) are also run within dynos.
+コマンドは、webプロセス、ワーカープロセス（定時のジョブと待ち行列システムのような）、そしてアプリの[Procfile](procfile)内で
+宣言されたいかなるプロセスタイプを含むdynoの範囲内で実行されます。
+[一度限りのアドミニプロセス](oneoff-admin-ps)も、同様にdynoの範囲内で実行されます。
 
-## Features
+## 特徴
 
-* **Elasticity & scale:** The number of dynos allocated for your app can be increased or decreased at any time. [Read more about scaling your dynos](scaling).
+* **柔軟性とスケール:** アプリに割り当てられたdynoは、いついかなる時でも、増やすこと、減らすことが可能です。
+[より詳しく知りたい場合は、dynoのスケーリングを読んで下さい。](scaling)
 
-* **Intelligent routing:** The [routing mesh](http-routing) tracks the location of all dynos running web processes (web dynos) and routes HTTP traffic to them accordingly.
+* **賢いルーティング:** [routing mesh](http-routing)は、webプロセス(web dynos)を実行する全てのdynoの場所を追跡し、
+それに応じて、HTTPのトラフィックをルーティングします。
 
 * **Process management:** Resident processes are monitored for responsiveness. Dynos with misbehaving processes are taken down and new dynos are launched in their place.
 
