@@ -15,12 +15,13 @@ dynoは、バーチャル化されたUnixのコンテナと考えることも出
 ## 特徴
 
 * **柔軟性とスケール:** アプリに割り当てられたdynoは、いついかなる時でも、増やすこと、減らすことが可能です。
-[より詳しく知りたい場合は、dynoのスケーリングを読んで下さい。](scaling)
+より詳しく知りたい場合は、[dynoのスケーリング](scaling)を読んで下さい。
 
 * **賢いルーティング:** [routing mesh](http-routing)は、webプロセス(web dynos)を実行する全てのdynoの場所を追跡し、
 それに応じて、HTTPのトラフィックをルーティングします。
 
-* **Process management:** Resident processes are monitored for responsiveness. Dynos with misbehaving processes are taken down and new dynos are launched in their place.
+* **プロセスの管理:** 常駐のプロセスは、レスポンスをモニターされます。おかしな動きをしているプロセスのdynoは取り払われ、
+新たなdynoがローンチされます。
 
 * **Distribution and redundancy:** Dynos are distributed across an elastic execution environment known as the dyno manifold. An app configured with two web dynos hosts two web processes, as you'd expect, but each process is running in a separate physical location. If underlying infrastructure fails your site stays up - even with only two dynos.
 
