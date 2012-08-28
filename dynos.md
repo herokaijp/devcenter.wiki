@@ -20,10 +20,14 @@ dynoは、バーチャル化されたUnixのコンテナと考えることも出
 * **賢いルーティング:** [routing mesh](http-routing)は、webプロセス(web dynos)を実行する全てのdynoの場所を追跡し、
 それに応じて、HTTPのトラフィックをルーティングします。
 
-* **プロセスの管理:** 常駐のプロセスは、レスポンスをモニターされます。おかしな動きをしているプロセスのdynoは取り払われ、
+* **プロセスの管理:** 常駐プロセスは、レスポンスをモニターされます。おかしな動きをしているプロセスのdynoは取り払われ、
 新たなdynoがローンチされます。
 
-* **Distribution and redundancy:** Dynos are distributed across an elastic execution environment known as the dyno manifold. An app configured with two web dynos hosts two web processes, as you'd expect, but each process is running in a separate physical location. If underlying infrastructure fails your site stays up - even with only two dynos.
+* **Distribution and redundancy:** Dynos are distributed across an elastic execution environment known as the dyno manifold. An app configured with two web dynos hosts two web processes, as you'd expect, but each process is running in a separate physical location. If underlying infrastructure fails your site stays up - even with only two dynes.
+
+* **ディストリビューションと冗長:** dynoは、dyno manifoldとして知られている柔軟な実行環境にディストリビュートされます。
+
+
 
 * **Isolation:** Every dyno is completely isolated in its own subvirtualized container with many benefits for security, resource guarantees, and overall robustness.
 
