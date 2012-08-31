@@ -42,7 +42,7 @@ auto-month プランは、７日間分はもちろん、さらに５週間分の
 
 <p class="warning">バックアップは圧縮されます。従って、バックアップのサイズは、実際のデータベースのサイズより小さくなります。</p>
 
-プライマリーデータベースのバックアップの取り方:
+プライマリーデータベースのバックアップの取り方を以下に示します:
 
     :::term
     $ heroku pgbackups:capture
@@ -53,7 +53,7 @@ auto-month プランは、７日間分はもちろん、さらに５週間分の
     Storing... done
 
 
-データベースを複数持っている場合は、バックアップ対象を選択できます:
+データベースを複数持っている場合は、バックアップ対象を選択できます。その方法を以下に示します:
 
     :::term
     $ heroku pgbackups:capture HEROKU_POSTGRESQL_PINK
@@ -63,7 +63,7 @@ auto-month プランは、７日間分はもちろん、さらに５週間分の
     Capturing... done
     Storing... done
 
-新しいキャプチャーを取ったときに古いバックアップを自動削除する場合:    
+新しいキャプチャーを取ったときに古いバックアップを自動削除する場合を以下に示します:
 
     :::term
      $ heroku pgbackups:capture --expire
@@ -100,7 +100,7 @@ auto-month プランは、７日間分はもちろん、さらに５週間分の
 バックアップからの復旧
 -------
 
-You can restore a backup into a database. This is a destructive operation: the restore operation will drop existing data and replace it with the contents of the backup. The contents of the database prior to a restore *will not be recoverable*. To restore backup b251 into the database at DATABASE_URL:
+バックアップからデータベースを復旧できます。これは破壊的な操作です: 復旧操作は、既存のデータを無くしてバックアップの内容に置き換えます。復旧する前のデータベースの内容は*回復できません*。バックアップ b251 を DATABASE_URL のデータベースへ復旧する方法を以下に示します:
 
     :::term
     $ heroku pgbackups:restore DATABASE b251                                                                                                                                      
@@ -110,7 +110,7 @@ You can restore a backup into a database. This is a destructive operation: the r
                                                             2012/02/24 16:08.02
                                                             5.3KB
 
-To restore that backup to the database at HEROKU_POSTGRESQL_PINK_URL instead, the operation would be:
+HEROKU_POSTGRESQL_PINK_URL のデータベースへバックアップを復旧する方法を以下に示します:
 
     :::term
     $ heroku pgbackups:restore HEROKU_POSTGRESQL_PINK b251                                                                                                                        
@@ -120,7 +120,7 @@ To restore that backup to the database at HEROKU_POSTGRESQL_PINK_URL instead, th
                                             2012/02/24 16:08.02
                                             5.3KB
 
-Importing from a backup
+バックアップからのインポート
 ------
 
 If you have an existing PostgreSQL database you'd like to export from elsewhere, dump it in compressed format using the open source <a href="http://www.postgresql.org/docs/8.4/interactive/backup-dump.html">pg_dump</a> tool:
