@@ -71,7 +71,8 @@ auto-month プランは、７日間分はもちろん、さらに５週間分の
 バックアップの管理
 -----------------
 
-You can get a summary list of all your backups. Manually taken backups start with a 'b', while automatically taken backups start with an 'a'.
+全バックアップのサマリーリストを取得できます。
+マニュアルで取ったバックアップの ID は 'b' から、自動でとったバックアップの ID は 'a' から始まります。
 
     :::term
     $ heroku pgbackups
@@ -82,7 +83,8 @@ You can get a summary list of all your backups. Manually taken backups start wit
     b251 | 2012/02/24 16:08.02 | 5.3KB | HEROKU_POSTGRESQL_BLACK
     b252 | 2012/02/24 16:08.53 | 5.3KB | HEROKU_POSTGRESQL_PINK 
 
-You can create a publicly accessible URL for backups, which is available for 10 minutes. This can be used for [migrating](migrating-data-between-plans) or [exporting](#exporting) your database:
+10 分間利用可能なバックアップへの公開アクセス URL を作成できます。
+この URL は[マイグレーション](migrating-data-between-plans)もしくは[エクスポート]に使えます。
 
     :::term
     $ heroku pgbackups:url b004
