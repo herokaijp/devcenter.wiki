@@ -37,12 +37,12 @@ auto-month プランは、７日間分はもちろん、さらに５週間分の
 
 自動でとったバックアップは破棄されません。
 
-Creating a backup
+バックアップを作る
 ------
 
-<p class="warning">Backups are compressed. The size of a backup will be less than the size of your database.</p>
+<p class="warning">バックアップは圧縮されます。従って、バックアップのサイズは、実際のデータベースのサイズより小さくなります。</p>
 
-Capture a backup of your primary database:
+プライマリーデータベースのバックアップの取り方:
 
     :::term
     $ heroku pgbackups:capture
@@ -52,8 +52,8 @@ Capture a backup of your primary database:
     Capturing... done
     Storing... done
 
-   
-If you have multiple databases on your application, you can choose which one to backup by specifying a database:
+
+データベースを複数持っている場合は、バックアップ対象を選択できます:
 
     :::term
     $ heroku pgbackups:capture HEROKU_POSTGRESQL_PINK
@@ -62,13 +62,13 @@ If you have multiple databases on your application, you can choose which one to 
 
     Capturing... done
     Storing... done
-    
-You can automatically delete your oldest backup when capturing a new one:
+
+新しいキャプチャーを取ったときに古いバックアップを自動削除する場合:    
 
     :::term
      $ heroku pgbackups:capture --expire
 
-Backup management
+バックアップの管理
 -----------------
 
 You can get a summary list of all your backups. Manually taken backups start with a 'b', while automatically taken backups start with an 'a'.
