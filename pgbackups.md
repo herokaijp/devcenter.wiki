@@ -1,3 +1,5 @@
+[原文](https://devcenter.heroku.com/articles/pgbackups)
+
 HerokuBackups アドオンを使うと Heroku の Postgres データベースのバックアップを簡単にキャプチャーし、管理できます。
 
 アドオンのインストール
