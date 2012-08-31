@@ -84,20 +84,20 @@ auto-month プランは、７日間分はもちろん、さらに５週間分の
     b252 | 2012/02/24 16:08.53 | 5.3KB | HEROKU_POSTGRESQL_PINK 
 
 10 分間利用可能なバックアップへの公開アクセス URL を作成できます。
-この URL は[マイグレーション](migrating-data-between-plans)もしくは[エクスポート]に使えます。
+この URL は[マイグレーション](migrating-data-between-plans)もしくは[エクスポート](#exporting)に使えます。
 
     :::term
     $ heroku pgbackups:url b004
     "http://s3.amazonaws.com/hkpgbackups/app1234567@heroku.com/b004.dump?AWSAccessKeyId=ABCD1234&Expires=1289261668&Signature=3mMBeKISewgEUDT%2FL5mRz4EYS4M%3D"
 
-You can delete a backup. Depending on your plan you will need to delete obsolete backups manually:
+バックアップの削除もできます。プランにもよりますが、マニュアルでバックアップを削除できます。
 
     :::term
     $ heroku pgbackups:destroy b003
     Backup b003 will be permanently deleted Are you sure (y/N)? y
     Backup b003 deleted.
 
-Restoring from a backup
+バックアップからの復旧
 -------
 
 You can restore a backup into a database. This is a destructive operation: the restore operation will drop existing data and replace it with the contents of the backup. The contents of the database prior to a restore *will not be recoverable*. To restore backup b251 into the database at DATABASE_URL:
