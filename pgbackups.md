@@ -123,7 +123,7 @@ HEROKU_POSTGRESQL_PINK_URL のデータベースへバックアップを復旧�
 バックアップからのインポート
 ------
 
-If you have an existing PostgreSQL database you'd like to export from elsewhere, dump it in compressed format using the open source <a href="http://www.postgresql.org/docs/8.4/interactive/backup-dump.html">pg_dump</a> tool:
+他でエクスポートした PostgreSQL データベースのデータがある場合、そのデータをオープンソースの <a href="http://www.postgresql.org/docs/8.4/interactive/backup-dump.html">pg_dump</a> ツールを使って圧縮してください:
 
     :::term
     $ PGPASSWORD=mypassword pg_dump -Fc --no-acl --no-owner -h myhost -U myuser mydb > mydb.dump
