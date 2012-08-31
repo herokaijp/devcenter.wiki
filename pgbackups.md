@@ -132,33 +132,33 @@ HEROKU_POSTGRESQL_PINK_URL のデータベースへバックアップを復旧�
 Be sure to use single quotes around the temporary S3 URL, as it contains ampersands and other characters that will confuse your shell otherwise.
 </div>
 
-Upload it somewhere with an HTTP accessible URL.  We recommend using Amazon S3 and <a href="http://www.s3fox.net/">S3Fox</a>.  Create the file with private access and create a temporary authorized URL for the Heroku import.  Then cut and paste that URL into your restore command:
+どこかの HTTP アクセス URL を使ってアップロードします。推奨は Amazon S3 もしくは <a href="http://www.s3fox.net/">S3Fox</a> です。
+プライベートアクセスでファイルを作って、Heroku インポート用のテンポラリー認証 URL を作ります。
+その URL をカット＆ペーストして以下のコマンドを使います:
 
     :::term
     $ heroku pgbackups:restore DATABASE 'http://s3.amazonaws.com/.....mydb.dump?authparameters'
 
-Exporting via a backup
+バックアップ経由のエクスポート
 ---------
 
-If you'd like to move your database out of the Heroku Postgres service, take a backup and then download it using a variety of tools such as `curl`, `wget`, or a web browser. For example:
+データベースを Heroku Postgres サービスから外に移動させたい場合、バックアップを取ってから、`curl` や `wget` もしくはブラウザなどのツールを使ってダウンロードします。例を以下に示します:
 
     :::term
     $ curl -o latest.dump `heroku pgbackups:url`
     
-Note that the backup URLs will expire 10 minutes after they are issued.
+後で書きますが、バックアップ URL は 10 分間で失効します。
 
 <div class="callout" markdown="1">
 This will usually generate some warnings, due to differences between your Heroku database and a local database, but they are generally safe to ignore.
 </div>
 
-
-
-You can then load this dump into your local database using the <a href="http://www.postgresql.org/docs/8.4/static/app-pgrestore.html">pg_restore</a> tool, just as Heroku does when you initiate a restore:
+取得したダンプは <a href="http://www.postgresql.org/docs/8.4/static/app-pgrestore.html">pg_restore</a> ツールを使って、ローカルデータベースに読み込めます。
 
     :::term
     $ pg_restore --verbose --clean --no-acl --no-owner -h myhost -U myuser -d mydb latest.dump
 
-Transfers
+変換
 ---------
 
 You can use pgbackups to transfer data from one app to another, say from your production app to your staging app. To do this, capture a backup on the primary app:
@@ -175,7 +175,7 @@ Note that the restore is going *into* the database at DATABASE_URL of myapp-stag
 Large backups
 -------------
 
-PGBackups splits very large backups into multiple files. When this happens, `heroku pgbackups:url` will display two or more separate files窶俳ne for each part. 
+PGBackups splits very large backups into multiple files. When this happens, `heroku pgbackups:url` will display two or more separate files—one for each part. 
 
     :::term
     $ heroku pgbackups:url                                                                                                                                                 
