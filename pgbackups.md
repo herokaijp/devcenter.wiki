@@ -14,13 +14,14 @@ HerokuBackups アドオンを使うと Heroku の Postgres データベースの
 ### アドオンのプラン
 
 PGBackups にはバックアップの自動化を含むなどのいくつかのプランがあります。
-プランのリストは [PGBackups Add-on page](http://addons.heroku.com/pgbackups) を参照してください。
+各種プランへの切り替えは [PGBackups Add-on page](http://addons.heroku.com/pgbackups) にある一覧を参照してください。
 
-#### basic and plus
+#### Plus プラン
 
-These plans allow you to manually capture and manage backups and restores. They differ in how many backups you can manage.
+このプランでは、マニュアルでのキャプチャー・バックアップの管理・リストアができます。
+違いは、管理できるバックアップの多さです。
 
-To install, run `heroku addons:add pgbackups:basic`
+インストールするには `heroku addons:add pgbackups:basic` を実行してください。
 
 #### auto-week and auto-month
 
