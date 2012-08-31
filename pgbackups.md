@@ -25,15 +25,17 @@ PGBackups にはバックアップの自動化を含むなどのいくつかの�
 
 インストールするには `heroku addons:add pgbackups:basic` を実行してください。
 
-#### auto-week and auto-month
+#### auto-week プランと auto-month プラン
 
-These plans also allow manual capture, but also take a backup each night of whichever database is pointed to in your application's `DATABASE_URL` config var. 
+これらのプランでもマニュアルでキャプチャーできます。さらにアプリケーションの DATABASE_URL コンフィグ変数が指し示すデータベースの夜間バックアップを行ってくれます。
 
-They differ in how long the auto backups are retained. The auto-week plan retains 7 days of backups. The auto-month plan also keeps 7 days, and then 5 weekly backups after. 
+auto-week プラントと auto-month プランの違いは自動でバックアップの保持期間です。
+auto-week プランは７日間分のバックアップを保持します。
+auto-month プランは、７日間分はもちろん、さらに５週間分のバックアップを保存します。
 
-To install, run `heroku addons:add pgbackups:auto-week`
+インストールするには `heroku addons:add pgbackups:auto-week` を実行してください。
 
-Automatic backups cannot be destroyed.
+自動でとったバックアップは破棄されません。
 
 Creating a backup
 ------
