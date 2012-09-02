@@ -28,27 +28,45 @@ dynoは、バーチャル化されたUnixのコンテナと考えることも出
 物理的に異なるロケーションで実行されています。基礎的なインフラが、あなたのサイトを正常動作させることに失敗した場合でも、
 たった2つのdynoを設定しておくことで、どちらかのdynoが同等の処理を行うため、冗長化を行えます。
 
-* **Isolation:** Every dyno is completely isolated in its own subvirtualized container with many benefits for security, resource guarantees, and overall robustness.
+* **分離:** 各dynoは、セキュリティ、リソースの保証、全体的な堅牢性といった多くの恩恵を受けたバーチャル化された
+コンテナ内で、完全に分離されています。
 
-## Memory behavior
+## メモリの動作
 
-Each dyno is allocated 512MB of memory to operate within.  Most applications will fit comfortably within this allowance, and as a developer you need not worry about memory at all.
+各dynoへは、オペレートするために512MBのメモリーが割り当てられています。多くのアプリケーションがこのサイズで快適にフィットする
+でしょう。ですので、開発者としてメモリーのことを心配する必要は全くありません。
 
-In some cases, the resident processes in your dyno may reach or exceed that 512MB amount.  Typically this is because of a [memory leak](http://www.ibm.com/developerworks/java/library/j-leaks/) in your application, in which case you may wish to use a memory profiling tool such as [Oink](https://github.com/noahd1/oink) for Ruby or [Heapy](http://guppy-pe.sourceforge.net/#Heapy) for Python to track down the leak and fix it.
+いくつかのケースでは、dynoの常駐プロセスが、512MBに達する、もしくは超過するかもしれません。原因として典型的なのが、
+アプリケーション内の[メモリリーク](http://www.ibm.com/developerworks/java/library/j-leaks/)です。
+このようなケースの場合、メモリのプロファイリングとして、Rubyであれば、[Oink](https://github.com/noahd1/oink)、
+Pythonであれば、[Heapy](http://guppy-pe.sourceforge.net/#Heapy)のようなツールを、
+原因の追求、フィックスするために使いたいと思うことでしょう。
 
-Dynos whose processes exceed 512MB of memory usage are identified by an [R14 error](http://devcenter.heroku.com/articles/error-codes#r14__memory_quota_exceeded) in the [logs](logging). Though this does not terminate the process it is a warning of deteriorating application conditions as memory used above 512MB will go into swap, which can substantially degrade dyno performance.
+512MBのメモリ使用を越えたプロセスを有するdynoは、[ログ](logging)内で、[R14のエラー](http://devcenter.heroku.com/articles/error-codes#r14__memory_quota_exceeded)として認識されます。
+このエラーは、プロセスを終わらせるようなことはしませんが、512MB以上使われるメモリが、実質的にdynoのパフォーマンスを
+劣化させるスワップへと移送され、悪化したアプリケーションの状態であることを警告します。
 
-If the memory size keeps growing until it reaches three times (512MB x 3 = 1.5GB) its quota, the dyno manifold will restart your dyno with an [R15 error](http://devcenter.heroku.com/articles/error-codes#r15__memory_quota_vastly_exceeded).
+もし、メモリの使用サイズが割当量の3倍(512MB x 3 = 1.5GB)に達するまで増大し続けたら、
+dyno manifoldは、[R15のエラー](http://devcenter.heroku.com/articles/error-codes#r15__memory_quota_vastly_exceeded)を返し、dynoを再起動させるでしょう。
 
-## The dyno manifold
+## dyno manifold
 
-The dyno manifold is a distributed, fault-tolerant and horizontally scalable execution environment for your application's dynos. It manages a nearly infinite number and diversity of programs via the [the process model](process-model) in a completely hands-off and maintenance free fashion.
+dyno manifoldとは、分散型で、フォールトトレラントで、かつ水平にスケール可能な実行環境を
+あたなのアプリケーションのdynoへ提供するもののことです。
+dyno manifoldは、[プロセスモデル](process-model)を経由し、完全に無干渉かつメンテナンスフリーな流儀で
+ほぼ無限に広がるプログラムの数と多様性を管理します。
 
-### Automatic restarts
+### 自動再起動
 
-The dyno manifold restarts all your app's dynos whenever you create a new [release](releases) by deploying new code, changing your [config vars](config-vars), or changing your [add-ons](managing-add-ons).  You can watch this happen in realtime via `watch heroku ps` in one terminal while pushing code or changing a config var in another.
+新たなコードをディプロイしたり、[設定変数](config-vars)を変更したり、もしくは[アドオン](managing-add-ons)を変更したり
+することで、新たな[リリース版](releases)をクリエートした時はいつでも、dyno manifoldが、アプリの全dynoを再起動させます。
+1つのターミナル内でコードをプッシュ中、または設定変数を変更中に、別のターミナル内で、`watch heroku ps`コマンドを実行することで、
+この再起動が起こるのをリアルタイムに確認することが出来ます。
 
-Dynos are cycled at least once per day, or whenever the dyno manifold detects a fault in the underlying hardware and needs to move your dyno to a new physical location.  Both of these things happen transparently and automatically on a regular basis and are logged to your [application logs](logging).
+dynoは少なくとも一日一回、または、dyno manifoldが基礎となるハードウェアに障害を見つけ、
+dynoを物理的に新たなロケーションへ移す必要が発生した時はいつでも、循環が行われます。
+これらの動作は両方とも、定期的に、透明な形で自動的に行われ、[アプリケーションログ](logging)へ追記されます。
+
 
 ### Dyno idling
 
