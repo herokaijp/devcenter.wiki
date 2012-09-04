@@ -68,23 +68,28 @@ dynoを物理的に新たなロケーションへ移す必要が発生した時�
 これらの動作は両方とも、定期的に、透明な形で自動的に行われ、[アプリケーションログ](logging)へ追記されます。
 
 
-### Dyno idling
+### Dynoのアイドリング
 
-<p class="callout" markdown="1">If your app has only a single web dyno running, it will idle out - irrespective of the number of worker dynos. You have to have more than one **web** dyno to prevent idling.</p>
+<p class="callout" markdown="1">もしあなたのアプリが、たった1つのweb dynoを実行しているのであれば、
+ワーカーのdynoの数に関わらず、アイドルすることになるでしょう。アイドリングを防ぐには、2つ以上の**web** dynoが必要となります。</p>
 
-Apps that have scaled the number of web dynos (dynos running the `web` [process type](process-model#process_types_vs_processes)) so that only a single web dyno is running, will have that web dyno idled out after one hour of inactivity.  When this happens, you'll see the following in your [logs](logging):
+web dyno (`web`[プロセスタイプ](process-model#process_types_vs_processes)を実行するdynoのこと)の数をスケールする
+アプリが、たった1つのweb dynoを実行している場合、アクティブでない時間が1時間を越えるとweb dynoをアイドルさせます。
+この状態が発生した場合、以下のような[logs](logging)を見ることになるでしょう。:
 
     2011-05-30T19:11:09+00:00 heroku[web.1]: Idling
     2011-05-30T19:11:17+00:00 heroku[web.1]: Stopping process with SIGTERM
 
-When you access the app in your web browser or by some other means of sending an HTTP request, the [routing mesh](http-routing) will signal the dyno manifold to unidle (or "wake up") your dyno to run the `web` process type:
+ブラウザからアプリへアクセスしたり、それ以外の方法でHTTPリクエストを送信することで、[routing mesh](http-routing)は、
+dyno manifoldへシグナルを送り、`web`プロセスタイプを実行するよう、dynoをアイドル状態から解放（"目を覚まさせる"）します。:
 
     2011-05-30T22:17:43+00:00 heroku[web.1]: Unidling
     2011-05-30T22:17:43+00:00 heroku[web.1]: State changed from created to starting
 
-This causes a few second delay for this first request.  Subsequent requests will perform normally.
+このことが初回のリクエスト時に数秒の遅延を発生させます。連続するリクエストは通常通りのパフォーマンスを保証するでしょう。
 
-Apps that have more than 1 web dyno running are never idled out. Workers dynos are never idled out.
+2つ以上のweb dynoが実行されているアプリであれば、アイドルすることは決してありません。
+ワーカーのdynoがアイドルすることは決してありません。
 
 ### Crashes
 
