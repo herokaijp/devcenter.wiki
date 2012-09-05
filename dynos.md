@@ -23,7 +23,7 @@ dynoは、バーチャル化されたUnixのコンテナと考えることも出
 * **プロセスの管理:** 常駐プロセスは、レスポンスをモニターされます。おかしな動きをしているプロセスのdynoは取り払われ、
 新たなdynoがローンチされます。
 
-* **ディストリビューションと冗長:** dynoは、dyno manifoldとして知られている柔軟な実行環境にディストリビュートされます。
+* **ディストリビューションと冗長性:** dynoは、dyno manifoldとして知られている柔軟な実行環境にディストリビュートされます。
 2つのweb dynoを設定したアプリでは、2つのwebプロセスをホストすると期待するかもしれませんが、それぞれのプロセスは、
 物理的に異なるロケーションで実行されています。基礎的なインフラが、あなたのサイトを正常動作させることに失敗した場合でも、
 たった2つのdynoを設定しておくことで、どちらかのdynoが同等の処理を行うため、冗長化を行えます。
@@ -91,17 +91,21 @@ dyno manifoldへシグナルを送り、`web`プロセスタイプを実行す�
 2つ以上のweb dynoが実行されているアプリであれば、アイドルすることは決してありません。
 ワーカーのdynoがアイドルすることは決してありません。
 
-### Crashes
+### クラッシュ
 
-If a dyno's resident process crashes, either during start-up or during regular operation, the dyno manifold will immediately attempt to restart the dyno.  If it crashes again, it will be subject to a ten-minute cooldown period until it restarts.  (You can always manually restart it with the `heroku restart` command.)
+もし、スタートアップ時、通常オペレーション時のいずれにおいて、dynoの常駐プロセスがクラッシュした場合、
+dyno manifoldは即時、dynoをリスタートしようと試みます。もし、再度クラッシュした場合、リスタートするまで
+10分間、クールダウンの期間に入ります。（`heroku restart`コマンドで、いつでも手動のリスタートが可能です。）
 
 <div class="note" markdown="1">
-Read more about the dyno manifold's crash [restart policy.](ps#process_restarts)
+dyno manifoldのクラッシュ時の[リスタートポリシー](ps#process_restarts)は、こちらを参照して下さい。
 </div>
 
-## Redundancy
+## 冗長性
 
-Applications with multiple running dynos will be more redundant against failure. If some dynos are lost, the application can continue to process requests while the missing dynos are replaced. Typically, lost dynos are replaced immediately, but in the case of a catastrophic failure, it can take some time.
+複数のdynoが実行されるアプリケーションは、障害に対して冗長性を高めます。もし仮に、アプリケーションが、
+いくつかのdynoを喪失しても、喪失したdynoを置き換えながら、リクエストを処理し続けます。
+通常は、喪失したdynoの置き換えは即時行われますが、致命的な障害の場合、多少時間を要します。
 
 ## Isolation and security
 
