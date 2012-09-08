@@ -75,16 +75,11 @@ postgres に接続する方法は、[サポートする言語](cedar#supported_l
 
 ## パフォーマンス
 
-※ この節が何を意図して書かれた内容なのか良くわかりません（訳者コメント）。
+※ この節が何を意図して書かれた内容なのか良くわからないので翻訳を放棄します。誰かわかる人居たら翻訳お願いします。
 
-Heroku のデータベースパフォーマンスは、コネクション・メモリ・CPU ユニットによって測定されます。
-コネクションは、プロセス（dynos + workers + external connections）によって同時に接続可能な数です。
-メモリは、データベースに利用可能な物理的な RAM の量です。
-メモリに全てのデータベースをロードすることで著しい性能向上を実現できます。
-CPU ユニットは、プロセッサーのスピードとマシンの IO パフォーマンス全体の尺度です。
+Database performance on Heroku is measured by connections, memory, and CPU Units. Connections are the number of processes (dynos + workers + external connections) which can connect to a database simultaneously. Memory is the amount of physical RAM available to your database; loading your entire database into memory offers significant performance advantages. CPU Units are a measure of the the processor speed and overall IO performance of the underlying machine. 
 
-Note that CPU units are only one measure of database performance.
-Regardless of which database you choose, each [dyno](dynos) is its own independent grid process. 
+Note that CPU units are only one measure of database performance. Regardless of which database you choose, each [dyno](dynos) is its own independent grid process. 
 
 ## リファレンス
 
