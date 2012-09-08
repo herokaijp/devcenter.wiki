@@ -11,31 +11,22 @@ Heroku はプランに関係なく冗長性とフェイルオーバーの機能�
 全てのデータベースは[継続的プロテクション](heroku-postgres-documentation#continuous_protection)という特徴を持っています。
 
 複数の Postgres データベースを１つの Heroku アプリケーションに割り当てられます。 
-しかし、共用データベースは１つだけです。 
 いずれのデータベースを選んでもデータベースは常に守られ、
 データはあなたのアプリケーションからのみアクセスできます。
 
-## 共用と開発用と製品用
+## 開発用と製品用
 
-開発用もしくは製品用のデータベースの選択を薦めます。
-
-### 共用データベース
-
-`shared-database` アドオンは、開発もしくはステージング環境に最適です。
-Postgres 8.3 が動いています。共用データベースの変わりに新しい開発プランを薦めます。
-
-Heroku のアプリケーション は、自動で共用データベースを持っています。
-もしもアプリケーションに `DATABASE_URL` が定義されていない場合は、
-[トラブルシューティング](#troubleshooting)を見てください。
+開発用もしくは製品用のデータベースを選択できます。
 
 ### Heroku 開発用データベース
 
-[Heroku Postgres](/categories/heroku-postgres) 開発用プランは現在ベータ版ですが、
-そのうち共用データベースに置き換わります。
+[Heroku Postgres](/categories/heroku-postgres) 開発用プランは旧式の共用データベースシステムから置き換わりました。
 開発用プランは、Postgres 9.1 で製品用プランと概ね同等の特徴を持っています。
 しかし、開発もしくはステージング環境を目的としたものです。
 
-詳細は [Heroku Postgres 開発用プラン](heroku-postgres-dev-plan)の記事を参照してください。
+新しいアプリケーションを作るときは自動で開発用データベースがインストールされます。
+もし、アプリケーションに DATABASE_URL が定義されていない場合は、
+[トラブルシューティング](#troubleshooting)を読んでください。
 
 ### Heroku 製品用データベース
 
@@ -56,7 +47,7 @@ Heroku アプリケーションにインストールしたデータベースは�
 データベースの URL は `postgres://username:password@host:port/database_name` という形式です。
 
 URL は [config vars](config-vars) で見れます。
-標準の共用データベースの config var 名は、`SHARED_DATABASE_URL` です。
+標準の共用データベースの config var 名は、`HEROKU_POSTGRESQL_COLOR_URL` です。
 
 さらにアプリケーションは DATABASE_URL という config var を持っています。
 これはあなたの標準のデータベースの URL です。
@@ -64,7 +55,7 @@ URL は [config vars](config-vars) で見れます。
 
 ### 言語仕様リファレンス
 
-Connecting to postgres varies between each of Heroku's [supported languages](cedar#supported_languages_and_frameworks):
+postgres に接続する方法は、[サポートする言語](cedar#supported_languages_and_frameworks)ごとに異なるため以下を参照のこと:
 
 * **Ruby:** [Rails](rails3)
 * **Python:** [Django](django#database_settings)
@@ -75,8 +66,6 @@ Connecting to postgres varies between each of Heroku's [supported languages](ced
 ## バックアップ
 
 [PG Backups](pgbackups) アドオンは、データベースバックアップの保存と管理を簡単にしてくれます。
-基本プランは、１つだけバックアップを保存できます。
-製品データベースは、自動でデイリーバックアップの機能を有しています。
 
 ## インポートとエクスポート
 
