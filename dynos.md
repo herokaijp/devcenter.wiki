@@ -33,14 +33,14 @@ dynoは、バーチャル化されたUnixのコンテナと考えることも出
 
 ## メモリの動作
 
-各dynoへは、オペレートするために512MBのメモリーが割り当てられています。多くのアプリケーションがこのサイズで快適にフィットする
+オペレートするために各dynoへ512MBのメモリーが割り当てられています。多くのアプリケーションがこのサイズで快適にフィットする
 でしょう。ですので、開発者としてメモリーのことを心配する必要は全くありません。
 
 いくつかのケースでは、dynoの常駐プロセスが、512MBに達する、もしくは超過するかもしれません。原因として典型的なのが、
 アプリケーション内の[メモリリーク](http://www.ibm.com/developerworks/java/library/j-leaks/)です。
 このようなケースの場合、メモリのプロファイリングとして、Rubyであれば、[Oink](https://github.com/noahd1/oink)、
-Pythonであれば、[Heapy](http://guppy-pe.sourceforge.net/#Heapy)のようなツールを、
-原因の追求、フィックスするために使いたいと思うことでしょう。
+Pythonであれば、[Heapy](http://guppy-pe.sourceforge.net/#Heapy)のようなツールを
+原因の追求・フィックスするために使いたいと思うことでしょう。
 
 512MBのメモリ使用を越えたプロセスを有するdynoは、[ログ](logging)内で、[R14のエラー](http://devcenter.heroku.com/articles/error-codes#r14__memory_quota_exceeded)として認識されます。
 このエラーは、プロセスを終わらせるようなことはしませんが、512MB以上使われるメモリが、実質的にdynoのパフォーマンスを
@@ -65,7 +65,7 @@ dyno manifoldは、[プロセスモデル](process-model)を経由し、完全�
 
 dynoは少なくとも一日一回、または、dyno manifoldが基礎となるハードウェアに障害を見つけ、
 dynoを物理的に新たなロケーションへ移す必要が発生した時はいつでも、循環が行われます。
-これらの動作は両方とも、定期的に、透明な形で自動的に行われ、[アプリケーションログ](logging)へ追記されます。
+これらの動作は両方とも、定期的に、目に見えない形で自動的に行われ、[アプリケーションログ](logging)へ追記されます。
 
 
 ### Dynoのアイドリング
@@ -75,7 +75,7 @@ dynoを物理的に新たなロケーションへ移す必要が発生した時�
 
 web dyno (`web`[プロセスタイプ](process-model#process_types_vs_processes)を実行するdynoのこと)の数をスケールする
 アプリが、たった1つのweb dynoを実行している場合、アクティブでない時間が1時間を越えるとweb dynoをアイドルさせます。
-この状態が発生した場合、以下のような[logs](logging)を見ることになるでしょう。:
+この状態が発生した場合、以下のような[ログ](logging)を見ることになるでしょう。:
 
     2011-05-30T19:11:09+00:00 heroku[web.1]: Idling
     2011-05-30T19:11:17+00:00 heroku[web.1]: Stopping process with SIGTERM
@@ -98,7 +98,7 @@ dyno manifoldは即時、dynoをリスタートしようと試みます。もし
 10分間、クールダウンの期間に入ります。（`heroku restart`コマンドで、いつでも手動のリスタートが可能です。）
 
 <div class="note" markdown="1">
-dyno manifoldのクラッシュ時の[リスタートポリシー](ps#process_restarts)は、こちらを参照して下さい。
+dyno manifoldのクラッシュ時の<a href="https://github.com/herokaijp/devcenter/wiki/ps#process_restarts">リスタートポリシー</a>は、こちらを参照して下さい。
 </div>
 
 ## 冗長性
@@ -107,20 +107,36 @@ dyno manifoldのクラッシュ時の[リスタートポリシー](ps#process_re
 いくつかのdynoを喪失しても、喪失したdynoを置き換えながら、リクエストを処理し続けます。
 通常は、喪失したdynoの置き換えは即時行われますが、致命的な障害の場合、多少時間を要します。
 
-## Isolation and security
+## 分離とセキュリティ
 
-Dynos execute in complete isolation from one another, even when on the same physical infrastructure. This includes both dynos in the [process formation](http://devcenter.heroku.com/articles/scaling#process_formation) and dynos run as [one-off admin processes](http://devcenter.heroku.com/articles/process-model#oneoff_admin_processes) with `heroku run`. This provides complete protection from other application processes, or even system-level processes, consuming all available resources and rednering your application un-manageable.
+dynoは、互いに完全に分離した状態で実行されます。たとえ物理的に同一のインフラに存在したとしてもです。
+このことは、[プロセスの構成](scaling#process_formation)におけるdynoと
+`heroku run`コマンドで実行される[一度限りのアドミニプロセス](process-model#oneoff_admin_processes)におけるdynoの両方が含まれることを意味します。
+また、このことは、全ての利用可能なリソースを食いつぶし、あなたのアプリケーションへ処理不能を返すような
+その他アプリケーションのプロセスから完全に保護されることも意味します。
+システムレベルのプロセスからさえも保護されます。
 
-### Technologies
+### テクノロジー
 
-The dyno manifold uses a variety of technologies to enforce strict dyno isolation, most notably [LXC](http://lxc.sourceforge.net/) for subvirtualized resource and process table isolation, independent filesystem namespaces, and the `pivot_root` syscall for filesystem isolation.  These technologies ensure security and guarantee resources such as CPU and memory in Heroku's multi-tenant environment.
+dyno manifoldは、厳重なdynoの分離を強制するために、様々なテクノロジーを駆使しています。最も顕著なものとして、
+バーチャル環境のリソースとプロセステーブルの分離のために使う[LXC](http://lxc.sourceforge.net/)、
+独立したファイルシステムのネームスペース、ファイルシステム分離のための`pivot_root`システムコールがあります。
+これらのテクノロジーは、セキュリティを確保し、Herokuのマルチテナントな環境におけるCPUとメモリと言ったリソースの確保を保証します。
 
-### Ephemeral filesystem
+### 短命なファイルシステム
 
-Each dyno gets its own ephemeral filesystem, with a fresh copy of the most recently deployed code.  During the dyno's lifetime its running processes can use the filesystem as a temporary scratchpad, but no files that are written are visible to processes in any other dyno and any files written will be discarded the moment the dyno is stopped or restarted.
+それぞれのdynoは、最も最近ディプロイされたコードのフレッシュコピーだけの、短命なファイルシステム管理となります。
+dynoの生存期間中、実行プロセスはファイルシステムを一時的なメモ帳として使います。
+但し、書き込まれたファイルは、他のdynoにおけるプロセスには見えることがありません。
+書き込まれたファイルは、dynoが停止、または再起動するとすぐに破棄されます。
 
-### IP addresses
+### IPアドレス
 
-When running multiple dynos, apps are distributed across several nodes in the dyno manifold.  Access and routing to individual dynos is always controlled by the [routing mesh](http-routing), and goes through Heroku's [public IPs](what-ip-addresses-should-i-use-to-point-my-custom-domain-to-heroku).
+複数のdynoを実行する場合、アプリはdyno manifoldにおけるいくつかのノードを経由してディストリビュートされます。
+それぞれのdynoへのアクセスとルーティングは、常に[routing mesh](http-routing)によりコントロールされ、
+Herokuの[public IPs](what-ip-addresses-should-i-use-to-point-my-custom-domain-to-heroku)を通過します。
 
-As a result, dynos don't have static IP addresses.  While you can never access a dyno directly by IP, it is possible to originate outgoing requests directly from a dyno. However, do not count on the dyno's IP being static. We actively monitor our grid, and frequently move dynos around to ensure optimal reliability and performance.
+結果として、dynoは静的なIPアドレスを持つことはありません。IPを使ってdynoへ直接アクセスすることは出来ませんが、
+dynoから直に出力のリクエストを創出することは可能です。しかしながら、静的になっているdynoのIPに頼らないで下さい。
+我々は積極的にグリッドをモニターしており、最も好ましい信頼性とパフォーマンスを確保するために、しばしばdynoの配置換えをしています。
+
