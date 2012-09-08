@@ -172,17 +172,18 @@ Now retrieve the URL of the backup, and import from that backup into the seconda
 
 Note that the restore is going *into* the database at DATABASE_URL of myapp-staging, but using the URL of the latest backup from myapp.
 
-Large backups
+大きなサイズのバックアップ
 -------------
 
-PGBackups splits very large backups into multiple files. When this happens, `heroku pgbackups:url` will display two or more separate files—one for each part. 
+PGBackups は、とても大きなサイズのバックアップを複数のファイルに分けます。
+その場合、`heroku pgbackups:url` は２つもしくはそれ以上のファイルを表示します。
 
     :::term
     $ heroku pgbackups:url                                                                                                                                                 
     "https://s3.amazonaws.com/hkpgbackups/app1234567@heroku.com/a292.dump.aa?AWSAccessKeyId=ABCetc
     https://s3.amazonaws.com/hkpgbackups/app1234567@heroku.com/a292.dump.ab?AWSAccessKeyId=ABCetc"
-    
-These files were created with the unix `split` utility, and must be joined together before use.
+
+これらのファイルは unix の `split` ユーティリティで作られているので、使う前につなげて利用します。
     
     :::term
     $ cat a292.dump.aa a292.dump.ab > a292.dump
