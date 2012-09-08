@@ -90,23 +90,24 @@ Note that CPU units are only one measure of database performance. Regardless of 
 
 ## トラブルシューティング
 
-### No Shared Database or no DATABASE_URL
+### 開発用データベースもしくは DATABASE_URL が無い場合
 
-Not all buildpacks provision a shared database by default. However, you can still add one at any time.
+全てのビルドパックで開発用データベースが標準提供されるわけではありません。
+しかし、いつでも追加できます。
 
-If your shared database is missing, it will not be listed by `heroku addons`.
+もし開発用データベースが無かった場合、`heroku addons` を実行してもリストに出てきません。
 
     :::term
     $ heroku addons                                                                                                                                               
     ssl:piggyback
 
-Adding the shared-database add-on is done with `addons:add`
+`addons:add` を使い heroku-postgresql add-on を追加します。
 
     :::term
-    $ heroku addons:add shared-database                                                                                                                          
-    ----> Adding shared-database to sushi... done, v3 (free)
+    $ heroku addons:add heroku-postgresql                                                                                                                          
+    ----> Adding heroku-postgresql to sushi... done, v3 (free)
     $ heroku addons --app high-moon-8678                                                                                                                                               
-    shared-database:5mb
+    heroku-postgresql:dev
     ssl:piggyback
 
 ### Invalid operator
