@@ -1,26 +1,33 @@
 Herokuのプラットフォームは、自動的にロードバランスを実行し、アプリのホスト名へ送信されるHTTPリクエストを
-web dynoへルートします。[Cedar](cedar) stack上にある全てのアプリケーションのエントリポイントは、
-`herokuapp.com`ドメインとなります。これがweb dynoへダイレクトルーティングパスを提供してくれます。
+web dynoへルーティングします。[Cedar](cedar) stack上にある全てのアプリケーションのエントリポイントは、
+`herokuapp.com`ドメインとなります。これがweb dynoへダイレクトなルーティングパスを提供してくれます。
 
 ## Routing mesh
 
 インバウンドリクエストは、HTTPターミネーションとSSLターミネーションを提供するロードバランサにより受信されます。
-ここからインバウンドリクエストがrouting meshへとダイレクトに渡されます。
+インバウンドリクエストは、ここからrouting meshへとダイレクトに渡されます。
 
-routing meshは、[dyno manifold](dynos#the_dyno_manifold)内で、アプリケーションのweb [dynos](dynos)の
+routing meshは、[dyno manifold](dynos#the_dyno_manifold)内でアプリケーションのweb [dynos](dynos)の
 ロケーションを決定し、これらのdynoの1つへ、HTTPリクエストを転送する責任を負います。
 dynoの選択は、ランダム選択のアルゴリズムを使い、動作します。
 
 Herokuのインフラを経由する末端のクライアントからアプリケーションへの明瞭なパスのリクエストは、
 HTTP 1.1の仕様をフルサポートしています。
 chunkedレスポンスや、ロングポーリング、単一のwebプロセスから複数のレスポンスをハンドルするために
-非同期webサーバの使用と言ったものをサポートしています。
+非同期webサーバの使用する、と言ったことをサポートしています。
 
 ## タイムアウト
 
-Requests on the `herokuapp.com` HTTP stack have an initial 30 second window in which the web process must return response data (either the completed response or some amount of response data to indicate that the process is active). Processes that do not send response data within the initial 30-second window will see an [H12](error-codes#h12__request_timeout) error in their [logs](logging).
+`herokuapp.com`のHTTPスタックにおけるリクエストは、webプロセスがレスポンスデータ
+（プロセスがアクティブであることを示す完了したレスポンス、もしくは若干のレスポンスデータ）
+を返さなければならない初期値30秒の制限があります。
+初期値30秒の制限内にレスポンスデータを返さないプロセスは、[H12](error-codes#h12__request_timeout)のエラーを
+[logs](logging)に残すこととなります。
 
-After the initial response, each byte sent (either from the client or from your app process) resets a rolling 55 second window. If no data is sent during this 55 second window then the connection is terminated and a [H15](error-codes#h15__idle_connection) error is logged.
+この初期レスポンスの後、今度は（クライアント、もしくはアプリのプロセスから）送信された各バイトへ、55秒の制限が設けられます。
+もし、55秒の制限内でデータが何も送られなければ、コネクションは切られ、
+[H15](error-codes#h15__idle_connection)のエラーがログとして残ります。
+
 
 ## Simultaneous connections
 
