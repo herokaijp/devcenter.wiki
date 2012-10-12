@@ -1,14 +1,22 @@
-The Heroku platform automatically load-balances and routes HTTP requests sent to your app's hostname(s) to your web dynos. The entry point for all applications on the [Cedar](cedar) stack is the `herokuapp.com` domain which offers a direct routing path to your web dynos.
+Herokuのプラットフォームは、自動的にロードバランスを実行し、アプリのホスト名へ送信されるHTTPリクエストを
+web dynoへルートします。[Cedar](cedar) stack上にある全てのアプリケーションのエントリポイントは、
+`herokuapp.com`ドメインとなります。これがweb dynoへダイレクトルーティングパスを提供してくれます。
 
 ## Routing mesh
 
-Inbound requests are received by a load balancer that offers HTTP and SSL termination. From here they are passed directly to the routing mesh.
+インバウンドリクエストは、HTTPターミネーションとSSLターミネーションを提供するロードバランサにより受信されます。
+ここからインバウンドリクエストがrouting meshへとダイレクトに渡されます。
 
-The routing mesh is responsible for determining the location of your application's web [dynos](dynos) within the [dyno manifold](dynos#the_dyno_manifold) and forwarding the HTTP request to one of these dynos. Dyno selection is performed using a random selection algorithm.
+routing meshは、[dyno manifold](dynos#the_dyno_manifold)内で、アプリケーションのweb [dynos](dynos)の
+ロケーションを決定し、これらのdynoの1つへ、HTTPリクエストを転送する責任を負います。
+dynoの選択は、ランダム選択のアルゴリズムを使い、動作します。
 
-A request's unobfuscated path from the end-client through the Heroku infrastructure to your application allows for full support of HTTP 1.1 features such as chunked responses, long polling, and using an async webserver to handle multiple responses from a single web process.
+Herokuのインフラを経由する末端のクライアントからアプリケーションへの明瞭なパスのリクエストは、
+HTTP 1.1の仕様をフルサポートしています。
+chunkedレスポンスや、ロングポーリング、単一のwebプロセスから複数のレスポンスをハンドルするために
+非同期webサーバの使用と言ったものをサポートしています。
 
-## Timeouts
+## タイムアウト
 
 Requests on the `herokuapp.com` HTTP stack have an initial 30 second window in which the web process must return response data (either the completed response or some amount of response data to indicate that the process is active). Processes that do not send response data within the initial 30-second window will see an [H12](error-codes#h12__request_timeout) error in their [logs](logging).
 
