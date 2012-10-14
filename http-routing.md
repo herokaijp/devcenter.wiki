@@ -1,4 +1,4 @@
-Herokuのプラットフォームは、自動的にロードバランスを実行し、アプリのホスト名へ送信されるHTTPリクエストを
+Herokuのプラットフォームは、自動的にロードバランスを実行し、アプリケーションのホスト名へ送信されるHTTPリクエストを
 web dynoへルーティングします。[Cedar](cedar) stack上にある全てのアプリケーションのエントリポイントは、
 `herokuapp.com`ドメインとなります。これがweb dynoへダイレクトなルーティングパスを提供してくれます。
 
@@ -29,32 +29,40 @@ chunkedレスポンスや、ロングポーリング、単一のwebプロセス�
 [H15](error-codes#h15__idle_connection)のエラーがログとして残ります。
 
 
-## Simultaneous connections
+## 同時接続
 
-The `herokuapp.com` routing stack can be used for async or multi-threaded apps that wish to handle more than one connection simultaneously.
+`herokuapp.com`のルーティングスタックは、同時に1つ以上の接続をハンドルしたいと期待する
+非同期、またはマルチスレッドのアプリに使用されます。
 
-Ruby webservers such as [Goliath](http://www.igvita.com/2011/03/08/goliath-non-blocking-ruby-19-web-server/), [Thin (with a suitable web framework such as Async Sinatra)](http://macournoyer.com/blog/2009/06/04/pusher-and-async-with-thin/), or your own custom [EventMachine](http://rubyeventmachine.com/) web process are some examples.
+[Goliath](http://www.igvita.com/2011/03/08/goliath-non-blocking-ruby-19-web-server/)、
+[Thin](http://macournoyer.com/blog/2009/06/04/pusher-and-async-with-thin/) （Async Sinatraのようなwebフレームワークに最適）のようなRubyのwebサーバ、または独自にカスタム可能な[EventMachine](http://rubyeventmachine.com/)のwebプロセスが例としてあげられます。
 
-[Node.js](nodejs) web apps (such as those built with [Express](http://expressjs.com/)) can almost always handle multiple connections in a single process, as can most Python, Java, Scala, and Clojure apps.
+[Node.js](nodejs)のwebアプリ（[Express](http://expressjs.com/)で開発されるような）は、Python、Java、Scala、そしてClojureのアプリでも可能なように、ほぼ常にシングルプロセスにおいて複数のコネクションをハンドル可能です。
 
-## Heroku headers
+## Herokuのヘッダー
 
-* `X-Request-Start`: unix timestamp (milliseconds) when the request was received by the router
-* `X-Heroku-Queue-Depth`: depth of request queue
-* `X-Heroku-Queue-Wait-Time`: time (milliseconds) the request spent in the router
+* `X-Request-Start`: リクエストがルーターによって受信された時のUnixタイムスタンプ（ミリ秒単位）
+* `X-Heroku-Queue-Depth`: リクエストキューの深さ
+* `X-Heroku-Queue-Wait-Time`: リクエストがルーター内で使用した時間（ミリ秒単位）
 
-## Caching
+## キャッシュ
 
-A reverse proxy cache, such as [Varnish](https://www.varnish-cache.org/), is not included as it is not compatible with the advanced HTTP features described above.
+[Varnish](https://www.varnish-cache.org/)のようなリバースプロキシのキャッシュは、
+上記したような高度なHTTPの仕様と互換性が無いので、含まれておりません。
 
-Pairing one of the memcache [add-ons](https://addons.heroku.com/) with proper HTTP headers offer features and performance comparable to Varnish but with the additional benefit of giving you complete control over authentication and page expiration.
+memcache系の[アドオン](https://addons.heroku.com/)の1つと適切なHTTPヘッダーを組み合わせることで、
+Varnishに匹敵する仕様とパフォーマンスを提供し、さらに認証とページ有効期限を完全にコントロールすることが出来る恩恵を受けれます。
 
-Additionally, [storing assets on S3](s3) or using a CDN like [AWS CloudFront](http://aws.amazon.com/cloudfront/) is an option for those applications requiring more robust cache capabilities.
+加えて、[S3](s3)上にアセットを保管すること、または[AWS CloudFront](http://aws.amazon.com/cloudfront/)のような
+CDNを使うことは、より強固なキャッシュ性能を必要とするアプリケーションとっては、1つのオプションとなります。
 
 ## Websockets
 
-WebSockets are not yet supported.
+WebSocketsは現在、未サポートです。
 
-## Gzipped responses
+## gzipされたレスポンス
 
-Since requests to Cedar apps are made directly to the application server -- not proxied through an HTTP server like nginx -- any compression of responses must be done within your application.
+Cedar上のアプリへのリクエストは、アプリケーションサーバーへ直接生成されるので、
+レスポンスの圧縮に関しては、ご自身のアプリケーション内にて行う必要があります。
+-- nginxのようなHTTPサーバーを経由してプロキシされません --
+
