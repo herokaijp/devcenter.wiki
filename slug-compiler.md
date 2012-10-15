@@ -1,13 +1,19 @@
-Slugs are compressed and pre-packaged copies of your application optimized for lightning-fast distribution across the [dyno manifold](dynos#the_dyno_manifold). When you `git push` to Heroku, your code is received by the slug compiler which transforms your repository into a slug. Scaling an application then downloads and expands the slug to a dyno for execution.
+slugとは、圧縮され、事前にパッケージされたアプリケーションのコピーのことです。
+アプリケーションは、[dyno manifold](dynos#the_dyno_manifold)を経由し、高速なディストリビューションを可能とするために
+最適化されています。Herokuへ`git push`する際、slug compilerがコードを受け取り、リポジトリをslugへ変換します。
+その後で、アプリケーションのスケーリングが行われ、実行のためにslugをダウンロードし、dynoへと展開します。
 
-## Compilation
+## コンパイル
 
-The slug compiler is invoked by a [git pre-receive hook](http://progit.org/book/ch7-3.html#prereceive_and_postreceive), which follows these steps:
+slug compilerは、[git pre-receive hook](http://progit.org/book/ch7-3.html#prereceive_and_postreceive)により呼び出され、以下のステップで実行されます。:
 
-1. Create a fresh checkout of HEAD from the master branch.
-2. Remove unused files, including the `.git` directory, anything in `log` and `tmp`, and anything specified in a top-level `.slugignore` file.
-3. Download, build, and install local dependencies as specified in your build file (for example,  [Gemfile](bundler), `package.json`, `requirements.txt`,  `pom.xml`, etc.) with the dependency management tool supported by the language (e.g. Bundler, npm, pip, Maven).
-4. Package the final slug archive.
+1. マスターブランチから新規のHEADのチェックアウトを作成します。
+
+2. `.git`ディレクトリ、`log`と`tmp`にある全ファイル、最上位の`.slugignore`に指定された全ファイルを含む未使用のファイルをリムーブします。
+
+3. ダウンロード後、ビルドし、さらにビルドファイル（例えば、[Gemfile](bundler)、 `package.json`、 `requirements.txt`、  `pom.xml`等）に指定されたローカルの依存関係をインストールします。その際、プログラミング言語毎にサポートされている依存関係のマネージメントツール（例：Bundler、 npm、 pip、 Maven）を使用します。
+
+4. 最終的なslugのアーカイブをパッケージ化します。
 
 ## Ignoring files with `.slugignore`
 
