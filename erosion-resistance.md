@@ -1,16 +1,17 @@
-Software-as-a-service apps deployed in traditional server-based environments require ongoing maintenance to keep them running, whether or not the app is under active development.  The Heroku platform is erosion-resistant.
+これまで、SaaS（Software-as-a-service）のアプリは稼働し続けるために、アプリがアクティブな開発環境にあろうとなかろうと、常時メンテナスが必要な昔ながらのサーバーベース環境へディプロイされて来ました。ですが、Herokuのプラットフォームは、耐摩耗性です。
 
-Erosion is a problem for apps
+
+摩耗はアプリにとって問題です
 -------------------------
 
-Anyone who has built an application, set it up to run on a server somewhere, and come back months later to discover it down is familiar with this problem.  Forces of entropy that affect every running application include:
+アプリケーションを構築し、稼働させるためにどこかのサーバー上でセットアップを行った後、数ヶ月経過してから確認するとダウンしていることに気付いたことがある方なら誰でも、この摩耗の問題には慣れたものでしょう。エントロピー（無秩序）の力により、以下のような稼働中のアプリケーションが影響を受けます。:
 
-* Operating system upgrades, kernel patches, and infrastructure software (e.g. Apache, MySQL, ssh, OpenSSL) updates to fix security vulnerabilities.
-* The server's disk filling up with logfiles.
-* One or more of the app's processes crashing or getting stuck, requiring someone to log in and restart them.
-* Failure of the underlying hardware causing one or more entire servers to go down, taking the application with it.
+* OSのアップグレード、kernelのパッチ、セキュリティに関する脆弱性を修正したインフラ用ソフトウェア（例：Apache, MySQL, ssh, OpenSSL）のアップデート
+* ログファイルにより一杯になったサーバーのディスク
+* 誰かがログインし、再起動する必要のある、クラッシュまたはスタックした1つ以上のプロセス
+* 基礎となるハードウェアの故障で、1つ以上のサーバーがダウンする原因となり、アプリケーションもそれに引っ張られるような場合
 
-The effect of these and other such forces is often known as "bit rot" or "[software erosion](http://en.wikipedia.org/wiki/Software_erosion)".
+このような影響度とエントロピー（無秩序）の力のようなものは、"bit rot"、または、"[software erosion](http://en.wikipedia.org/wiki/Software_erosion)"として知られています。
 
 Heroku is erosion-resistant
 ---------------------------
