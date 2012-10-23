@@ -1,12 +1,16 @@
-Logs are a stream of time-ordered events aggregated from the output streams of all your app's running processes, system components, and backing services.  Heroku's [Logplex](http://www.heroku.com/how/observe) routes log streams from all of these diverse sources into a single channel, providing the foundation for truly comprehensive logging.
+Herokuにおけるログとは、アプリケーションが実行中のプロセス、システムコンポーネント、後方で実行されるサービスの各アウトプットから収集された時系列イベントのストリームのことです。Herokuの[Logplex](http://www.heroku.com/how/observe)は、このような多種多様なソースからのログのストリームを単一のチャンネルへルーティングし、実に理解し易いログを収集するための基礎を提供します。
 
-Types of logs
+ログのタイプ
 -------------
 
-Heroku aggregates three categories of logs for your app:
+Herokuは、アプリケーションから3つのカテゴリのログを収集します。:
 
-* App logs - Output from your application.  This will include logs generated from within your application, application server and libraries.  (Filter: `--source app`)
+* App logs - アプリケーションからのアウトプットです。アプリケーション、アプリケーションサーバー、ライブラリ内から生成されるログを含むこととなります。（`--source app`でフィルターして下さい: ）
+
 * System logs - Messages about actions taken by the Heroku platform infrastructure on behalf of your app, such as: restarting a crashed process, idling or unidling a web dyno, or serving an error page due to a problem in your app.  (Filter: `--source heroku`)
+
+* System logs - アプリケーションに代わって、Herokuのインフラが実行するアクションに関するメッセージ群です。以下のようなアクションがあります。: クラッシュしたプロセスの再起動、web dynoをアイドリングさせる、またはアイドリングから復帰させる、アプリケーションの問題によりエラーページを提供すると言ったアクションがあります。
+
 * API logs - Messages about administrative actions taken by you and other developers working on your app, such as: deploying new code, scaling the process formation, or toggling maintenance mode.  (Filter: `--source heroku --ps api`)
 
 Writing to your log
