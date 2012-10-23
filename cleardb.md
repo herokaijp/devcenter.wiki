@@ -30,13 +30,16 @@ CLEARDB_DATABASE_URL の設定値をコピーしてください。
 
 ## 完全なチュートリアル
 
-### Prerequisites
+### 前提
 
 This tutorial assumes that you or someone on your team has adequate knowledge of MySQL's SQL database software as well as how to configure and use it in a supported language or framework of your choice in the Heroku cloud. It also presumes that you are familiar with basic Heroku command line functions, such as provisioning add-ons and using basic environment variables from within your application's programming language and Heroku to configure your applications to use MySQL.
 
-### Getting started
+### はじめに
 
-During your development process, you will most likely be using a local MySQL instance to power your application. ClearDB uses native MySQL to power your MySQL applications, so you don't have to worry about any special data handling or transformation when working on your app. Using the ClearDB Heroku Add-On, ClearDB becomes part of your application stack once your application has been pushed into Heroku. The goal here is to ensure that moving into Heroku and ClearDB is a seamless transition from working in your local environment.
+開発中、ローカルの MySQL インスタンスでアプリケーションを動かしていることと思います。
+ClearDB はネイティブの MySQL を使ってアプリケーションを動かすので、ClearDB で動かすとき、特別なデータハンドリングや変換を気にする必要はありません。
+ClearDB Heroku アドオンを使うと、ClearDB はあなたの Heroku アプリケーションスタックの一部になります。
+ここでの目標は、ローカル環境での作業から Heroku／ClearDB 環境での作業へとシームレスな移行を確実にすることです。
 
 ### ClearDB base topology: dual masters
 
