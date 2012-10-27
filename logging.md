@@ -5,36 +5,36 @@ Herokuにおけるログとは、アプリケーションが実行中のプロ�
 
 Herokuは、アプリケーションから3つのカテゴリのログを収集します。:
 
-* App logs - アプリケーションからのアウトプットです。アプリケーション、アプリケーションサーバー、ライブラリ内から生成されるログを含むこととなります。（`--source app`でフィルターして下さい: ）
+* App logs - アプリケーションからのアウトプットです。アプリケーション、アプリケーションサーバー、ライブラリ内から生成されるログを含むこととなります。（ログのフィルターが可能です: `--source app`）
 
-* System logs - Messages about actions taken by the Heroku platform infrastructure on behalf of your app, such as: restarting a crashed process, idling or unidling a web dyno, or serving an error page due to a problem in your app.  (Filter: `--source heroku`)
+* System logs - アプリケーションに代わって、Herokuのインフラが実行するアクションに関するメッセージ群です。以下のようなアクションがあります。: クラッシュしたプロセスの再起動、web dynoをアイドリングさせる、またはアイドリングから復帰させる、アプリケーションの問題によりエラーページを提供すると言ったアクションです。（ログのフィルターが可能です: `--source heroku`）
 
-* System logs - アプリケーションに代わって、Herokuのインフラが実行するアクションに関するメッセージ群です。以下のようなアクションがあります。: クラッシュしたプロセスの再起動、web dynoをアイドリングさせる、またはアイドリングから復帰させる、アプリケーションの問題によりエラーページを提供すると言ったアクションがあります。
+* API logs - あなたとその他開発者による管理者権限のアクションに関するメッセージ群です。以下のようなアクションがあります。: 新たなコードのディプロイ、プロセス形式のスケーリング、メンテナンスモードのOn・Offと言ったアクションです。（ログのフィルターが可能です: `--source heroku --ps api`）
 
-* API logs - Messages about administrative actions taken by you and other developers working on your app, such as: deploying new code, scaling the process formation, or toggling maintenance mode.  (Filter: `--source heroku --ps api`)
-
-Writing to your log
+ログへの書き込み
 -------------------
 
 Anything written to standard out (`stdout`) or standard error (`stderr`) is captured into your logs.  This means that you can log from anywhere in your application code with a simple output statement.  
 
-In Ruby, you could use something like:
+標準出力（`stdout`）、または標準エラー出力（`stderr`）に書き込まれるものは全てログに保存されます。このことは、シンプルな出力文を追加すれば、アプリケーションコードのどこからでもログを取れることを意味します。
+
+Rubyでは、このような感じです。:
 
     :::ruby
     puts "Hello, logs!"
 
-In Java:
+Javaでは、このような感じです。:
 
     :::java
     System.err.println("Hello, logs!");
     System.out.println("Hello, logs!");
 
-The same holds true for all other languages supported by Cedar.
+Cedarによりサポートされるその他言語も同じように可能です。
 
-Log retrieval
+ログの検索
 -------------
 
-To fetch your logs:
+ログをフェッチするには:
 
     :::term
     $ heroku logs
@@ -46,24 +46,25 @@ To fetch your logs:
     2010-09-16T15:13:46-07:00 heroku[router]: GET myapp.heroku.com/posts queue=0 wait=0ms service=1ms bytes=975
     2010-09-16T15:13:47-07:00 app[worker.1]: 2 jobs processed at 16.6761 j/s, 0 failed ...
 
-In this example, the output includes log lines from one of the app's web dynos, the Heroku HTTP router, and one of the app's workers. 
+この例では、アプリのweb dynoの1つからのログ、HerokuのHTTPルーターからのログ、アプリのワーカーの1つからのログを含んだ出力となっています。
 
-The logs command retrieves 100 log lines by default.  You can fetch up to 1500 lines using the `--num` (or `-n`) option:
+
+logsコマンドは、デフォルトで100行のログを検索します。`--num`（または、`-n`オプション）を使うことで、1500行までのログをフェッチすることが可能です。:
 
     :::term
     $ heroku logs -n 200
 
-Log format
+ログのフォーマット
 ----------
 
-Each line is formatted as follows:
+ログの各行は、以下のような形式でフォーマットされています。:
 
-    timestamp source[process]: message
+    タイムスタンプ　ソース[プロセス]: メッセージ
 
-* **Timestamp** - The date and time recorded at the time the log line was produced by the process or component.
-* **Source** - All of your app's processes (web processes, background workers, cron) have a source of `app`.  All of Heroku's system components (HTTP router, process manager) have a source of `heroku`.
-* **Process** - The name of the process or component that wrote this log line.  For example, worker #3 appears as `worker.3`, and the Heroku HTTP router appears as `router`.
-* **Message** - The content of the log line.
+* **タイムスタンプ** -　プロセス及びコンポーネントにより、ログが生成された日付と時間
+* **ソース** - アプリケーションの全プロセス（webプロセス、バックグラウンドワーカー、cron）は、`app`と表示されます。Herokuの全システムコンポーネント（HTTPルーター、プロセスマネージャー）は、`heroku`と表示されます。
+* **プロセス** - ログへ書き込みを行うプロセス、またはコンポーネントの名称のことです。例えば、worker #3は、`worker.3`と表示され、HerokuのHTTPルーターは、`router`と表示されます。
+* **メッセージ** - ログの各行の中身のことです。
 
 Realtime tail
 -------------
@@ -77,10 +78,10 @@ You may tail your logs using `--tail` (or `-t`).
 
 When you are done, press Ctrl-C to close the session.
 
-Filtering
+フィルタリング
 ---------
 
-If you only want to fetch logs with a certain source, a certain process, or both, you can use the `--source` (or `-s`) and `--ps` (or `-p`) filtering arguments:
+特定のソース、特定のプロセス、またはその両方からログをフェッチしたい場合、`--source`（または、`-s`）と`--ps`（または、`-p`）のフィルタリング引数を使うことが可能です。:
 
     :::term
     $ heroku logs --ps router
@@ -97,9 +98,9 @@ If you only want to fetch logs with a certain source, a certain process, or both
 	2012-02-07T09:47:59+00:00 app[worker.1]: [Worker(host:260cf64e-61c8-46d3-b480-362bfd4ecff9 pid:1)] Article#record_view_without_delay completed after 0.0221
 	2012-02-07T09:47:59+00:00 app[worker.1]: [Worker(host:260cf64e-61c8-46d3-b480-362bfd4ecff9 pid:1)] 5 jobs processed at 31.6842 j/s, 0 failed ...
 
-When filtering by process, either the base name, `--ps web`, or the full name, `--ps web.1`, may be used.
+プロセスによるフィルタリングの場合、基本名称の`--ps web`、完全一致名称の`--ps web.1`のどちらも使用可能です。
 
-You can also combine the filtering switches with `--tail` to get a realtime stream of filtered output.
+フィルターされたアウトプットのリアルタイムストリームを取得するために、`--tail`を使い、フィルタリングの切替を組み合わせることも可能です。
 
     :::term
     $ heroku logs --source app --tail
