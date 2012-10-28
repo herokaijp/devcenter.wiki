@@ -1,15 +1,14 @@
 webアプリケーションへキャッシュを追加することにより、劇的にパフォーマンスを改善することが出来ます。
-複雑なDBへの問い合わせ結果や、高度な計算処理、外部リソースへの時間の要するコール、これらの結果は、
-高速にO(1)のルックアップでアクセス可能となるシンプルなキー値へアーカイブすることが出来ます。
+複雑なDBへの問い合わせ結果や、高度な計算処理、外部リソースへの時間の要するコール、これらの結果はシンプルなキー値へアーカイブすることが可能です。キー値へは高速なO(1)探索を経由してアクセス可能です。
 
 <div class="callout" markdown="1">
 Rails 3.1でStatic asset caching　＋　Rack::Cacheを使う場合の概要は、<a href="/herokaijp/devcenter/wiki/rack-cache-memcached-static-assets-rails31">[こちらの記事]</a>にあります。
 </div>
 
-このチュートリアルでは、シンプルなRails 3.2アプリケーションをクリエートし、Herokuへディプロイ、そして高度なクエリーの結果をキャッシュするために[Memcache Add-on](/herokaijp/devcenter/wiki/memcache)を使用することで学んで行きます。
+このチュートリアルでは、シンプルなRails 3.2アプリケーションをクリエートし、Herokuへデプロイ、そして高度なクエリーの結果をキャッシュするために[Memcache Add-on](memcache)を使用することで学んで行きます。
 
 <p class="note" markdown="1">
-勉強用のシンプルなコードは、GitHubに上がっています。[demo Rails application](https://github.com/mattmanning/memcache-example)
+サンプルコードは、GitHubに上がっています。[demo Rails application](https://github.com/mattmanning/memcache-example)
 </p>
 
 ## アプリケーションのクリエート
@@ -20,7 +19,7 @@ Rails 3.1でStatic asset caching　＋　Rack::Cacheを使う場合の概要は�
     $ rails new memcache-example
     $ cd memcache-example/
 
-[Gemfile](http://devcenter.heroku.com/articles/bundler)内の下記個所を変更して下さい:
+[Gemfile](bundler)内の下記個所を変更して下さい:
 
     :::ruby
     gem 'sqlite3'
@@ -55,22 +54,21 @@ Rails 3.1でStatic asset caching　＋　Rack::Cacheを使う場合の概要は�
     $ git add .
     $ git commit -m "first commit"
 
-## Herokuへのディプロイ
+## Herokuへのデプロイ
 
-Use the `heroku` command to provision a new Heroku app:
-Heroku側に新しいアプリ作成するために、`heroku`コマンドを使用して下さい:
+Heroku上に新しいアプリケーションを作成するために、`heroku`コマンドを使用して下さい:
 
     :::term
     $ heroku create --stack cedar
 
-その後で、Herokuへディプロイして下さい。:
+その後で、Herokuへデプロイして下さい。:
 
     :::term
     $ git push heroku master
 
 ## Memcacheアドオンをインストールし、キャッシュを設定して下さい。
 
-[Memcache](http://devcenter.heroku.com/articles/memcache#deploying_to_heroku)この記事にある通り、
+[Memcache](memcache#deploying_to_heroku)この記事にある通り、
 Memcacheアドオン以外に、`dalli`というgemもインストールが必要です。:
 
 ターミナルで以下を実行します。:
@@ -137,7 +135,7 @@ contactsのリストを確認するため、`heroku open`コマンドを使用�
 クエリーが走ります。
     
 テーブルが小規模で、リクエストされる量も少ない場合、あまり問題にはなりませんが、
-データ量が増え、ユーザー数も増えた場合、アプリのパーフォーマンスへ与えるインパクトは大きくなります。
+データ量が増え、ユーザー数も増えた場合、アプリケーションのパーフォーマンスへ与えるインパクトは大きくなります。
 `Contact.all`の結果をキャッシュしてみましょう。こうすることで、同一のページを訪問する度に、データベースへの
 問い合わせが走ることはありません。
 
