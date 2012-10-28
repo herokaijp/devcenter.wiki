@@ -1,4 +1,4 @@
-Apps using the [process model](process-model) (via [Procfile](procfile)) can scale up or down instantly from the command line or API.  Each app has a set of running processes on the [dyno manifold](dynos#the_dyno_manifold) which are known as its process formation.
+[プロセスモデル](process-model)（[Procfile](procfile)を経由する）を使用するアプリケーションは、コマンドライン、またはAPIから即座にスケールアップ・スケールダウンすることが可能です。それぞれのアプリケーションは、プロセスを構成する機能として知られている[dyno manifold](dynos#the_dyno_manifold)上で実行される1組のプロセス群を所有しています。
 
 Scaling
 -------
