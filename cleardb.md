@@ -32,7 +32,8 @@ CLEARDB_DATABASE_URL の設定値をコピーしてください。
 
 ### 前提
 
-This tutorial assumes that you or someone on your team has adequate knowledge of MySQL's SQL database software as well as how to configure and use it in a supported language or framework of your choice in the Heroku cloud. It also presumes that you are familiar with basic Heroku command line functions, such as provisioning add-ons and using basic environment variables from within your application's programming language and Heroku to configure your applications to use MySQL.
+このチュートリアルは、あなたもしくはあなたのチームの誰かが MySQL の知識および Heroku クラウド上で選択した言語もしくはフレームワークで MySQL を設定し、利用する知識を十分に持っていると仮定しています。
+また、アドオンの準備やアプリケーションで MySQL を利用するための環境変数の使い方など Heroku コマンドラインの基本的な機能に通じていることも仮定しています。
 
 ### はじめに
 
