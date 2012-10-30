@@ -1,43 +1,43 @@
-[プロセスモデル](process-model)（[Procfile](procfile)を経由する）を使用するアプリケーションは、コマンドライン、またはAPIから即座にスケールアップ・スケールダウンすることが可能です。それぞれのアプリケーションは、プロセスを構成する機能として知られている[dyno manifold](dynos#the_dyno_manifold)上で実行される1組のプロセス群を所有しています。
+[プロセスモデル](process-model)（[Procfile](procfile)を経由する）を使用するアプリケーションは、コマンドライン、またはAPIから即座にスケールアップ・スケールダウンすることが可能です。それぞれのアプリケーションは、[dyno manifold](dynos#the_dyno_manifold)上で実行されている1組のプロセス群を所有しています。dyno manifoldは、プロセスを編成する機能として知られています。
 
-Scaling
+スケーリング
 -------
 
 <p class="callout" markdown="1">
-Dynos are [prorated to the second](how-much-does-a-dyno-cost), so if you want to experiment with different configurations, you can do so and only be billed for actual seconds set. 
-
-Remember, it's your responsibility to set the correct number of dynos and workers for your app.
+dynoは、<a href=how-much-does-a-dyno-cost>時間に比例した決済</a>が行われます。
+そのため、異なる設定を試してみたいのであれば、そうすることは可能ですが、実際の使用時間により請求されることとなります。
+覚えておいて下さい。正しい数のdynoとworkerをアプリケーションに割り当てるのは、あなた自身の責任です。
 </p>
 
-A web app typically has at least web and worker process types.  You can set the concurrency level for either one by adjusting the number of [dynos](dynos) running each process type with the `ps:scale` command:
+一般的に、webアプリケーションは、少なくともwebとworkerのプロセスタイプを使うことでしょう。それぞれのプロセスを実行する[dyno](dynos)の数を調整することで、どちらか一方の同時実行レベルを調整することが可能となります。`ps:scale`コマンドを使用します。:
 
     :::term
     $ heroku ps:scale web=2
     Scaling web processes... done, now running 2
 
-Or both at once:
+もしくは、一度に両方設定することも可能です。:
 
     :::term
     $ heroku ps:scale web=2 worker=1
     Scaling web processes... done, now running 2
     Scaling worker processes... done, now running 1
 
-Scaling dynos quantities can be specified as an absolute number or an increment from the current number of dynos.
+dynoの量をスケールするには、実際の数を入力することでも可能ですし、現在のdynoの量からインクリメントすることも可能です。
 
     :::term
     $ heroku ps:scale web+2
     Scaling web processes... done, now running 4
 
-If you want to stop running a particular process type entirely, simply scale it to&nbsp;`0`:
+もし、特定のプロセスタイプを観世に停止したい場合は、シンプルに&nbsp;`0`までスケールして下さい。:
 
     :::term
     $ heroku ps:scale worker=0
     Scaling worker processes... done, now running 0
 
-Process formation
+プロセスの編成
 -----------------
 
-The term *process formation* refers to the layout of your app's processes at a given time.  The default formation for simple apps will be a single web process whereas more demanding applications may consiste of web, worker, clock etc... process types.  In the examples above, the formation was first changed to two web processes, then two web processes and a worker.
+*プロセスの編成*という言葉は、ある期間におけるアプリケーションのプロセスのレイアウトを指しています。シンプルなアプリケーションのデフォルト編成は、単一のwebプロセスのみとなるでしょう。一方、より多くを要求するアプリケーションは、web、worker、clock等のプロセスタイプから構成されるでしょう。上記の例の場合、編成は、初回時に2つのwebプロセスへと変更され、その後、2つのwebプロセスと1つのworkerへと変更されています。
 
 <div class="callout" markdown="1">The scale command affects only process types named in the command.  For example, if the app already has a process formation of two web processes, and you run `heroku ps:scale worker=2`, you will now have a total of four processes (two web, two worker).</div>
 
