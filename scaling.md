@@ -39,20 +39,21 @@ dynoの量をスケールするには、実際の数を入力することでも�
 
 *プロセスの編成*という言葉は、ある期間におけるアプリケーションのプロセスのレイアウトを指しています。シンプルなアプリケーションのデフォルト編成は、単一のwebプロセスのみとなるでしょう。一方、より多くを要求するアプリケーションは、web、worker、clock等のプロセスタイプから構成されるでしょう。上記の例の場合、編成は、初回時に2つのwebプロセスへと変更され、その後、2つのwebプロセスと1つのworkerへと変更されています。
 
-<div class="callout" markdown="1">The scale command affects only process types named in the command.  For example, if the app already has a process formation of two web processes, and you run `heroku ps:scale worker=2`, you will now have a total of four processes (two web, two worker).</div>
+<div class="callout" markdown="1">scaleコマンドは、コマンドライン内で指定したプロセスタイプにのみ影響します。例えば、アプリケーションが既に2つのwebプロセスで構成されている状態で、`heroku ps:scale worker=2`を実行した場合、トータルで4つのプロセス（2つのwebプロセス、2つのworkerプロセス）を有する結果となります。</div>
 
-Introspection
+
+内省
 -------------
 
-Any changes to the process formation are logged:
+プロセスの編成に対するいかなる変更は、ログ管理されます。:
 
     :::term
     $ heroku logs | grep Scale
     2011-05-30T22:19:43+00:00 heroku[api]: Scale to web=2, worker=1 by adam@example.com
 
-Note that the logged message includes the full process formation, not just processes mentioned in the scale command.
+ログには、プロセスの編成全体が含まれて出力されるのに注意して下さい。scaleコマンドで指定したプロセスだけが出力されるわけではありません。
 
-The current process formation can always been seen via the [ps](ps) command:
+現在のプロセスの編成を確認するには、[ps](ps)コマンドにて常時参照可能となります。:
 
     :::term
     $ heroku ps
@@ -62,7 +63,7 @@ The current process formation can always been seen via the [ps](ps) command:
 
     === worker: `bundle exec stalk worker.rb`
 
-Understanding concurrency
+並列処理の理解
 -------------------------
 
 <div class="callout" markdown="1">Singleton process types, such as [clock/scheduler process](scheduled-jobs-custom-clock-processes) type or a process type to consume the Twitter streaming API, should never be scaled beyond a single process.  They can't benefit from additional concurrency and in fact they will create duplicate records or events in your system as they both try to do the same work.</div>
