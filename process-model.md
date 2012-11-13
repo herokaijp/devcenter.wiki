@@ -1,5 +1,8 @@
 The unix process model is a simple and powerful abstraction for running server-side programs.  Applied to web apps, the process model gives us a unique way to think about dividing our workloads and scaling up over time.  The Heroku [Cedar](cedar) stack uses the process model for web, worker and all other types of processes.
 
+Unixのプロセスモデルは、サーバーサイドのプログラムを実行するためのシンプルでパワフルな抽象化されたものです。プロセスモデルは、webアプリケーションにも適用され、ワークロードを分散し、規定以上に時間の掛かる処理をスケールアップすることを考えるのに、ユニークな方法を提供してくれます。Herokuの[Cedar](cedar) stackにおいても、web、worker、その他全てのプロセスタイプへプロセスモデルを使用しています。
+
+
 Basics
 --------------------
 
