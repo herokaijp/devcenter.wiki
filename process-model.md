@@ -4,11 +4,16 @@ Unixのプロセスモデルは、サーバーサイドのプログラムを実�
 
 
 Basics
+基礎
 --------------------
 
 Let's begin with a simple illustration of the basics of the process model, using a well-known unix daemon: memcached.
 
+プロセスモデルの基礎を学ぶのに、シンプルな実例を使って始めてみましょう。Unix界隈で良く知られたmemcachedというデーモンを使ってみます。
+
+
 Download and compile it:
+ダウンロードし、コンパイルして下さい。:
 
     :::term
     $ wget http://memcached.googlecode.com/files/memcached-1.4.5.tar.gz
@@ -18,6 +23,7 @@ Download and compile it:
     $ make
 
 Run the program:
+プログラムを実行して下さい。:
 
     :::term
     $ ./memcached -vv
@@ -26,8 +32,11 @@ Run the program:
     <18 send buffer was 9216, now 3728270
 
 This running program is called a **process**.
+この実行されたプログラムが**プロセス**と呼ばれます。
 
 Running manually in a terminal is fine for local development, but in a production deployment we want memcached to be a **managed** process.  A managed process should run automatically when the operating system starts up, and should be restarted if the process crashes or dies for any reason.
+
+ローカルの開発環境では、ターミナル上での手動実行で問題無しですが、本番環境のデプロイ時、Herokuでは、memcachedが**managed**プロセスとなっていることを要望します。managedプロセスは、OSの起動時、自動的に実行されるべきです。また、いかなる理由にせよ、プロセスがクラッシュしたり、強制終了した場合は、再起動されるべきです。
 
 In traditional server-based deployments, the OS provides a **process manager**.  On OS X, [launchd](http://launchd.macosforge.org/) is the built-in process manager; on Ubuntu, [Upstart](http://upstart.ubuntu.com/) the built-in process manager.  On Heroku, the [dyno manifold](dynos#the_dyno_manifold) provides a distributed process manager.
 
