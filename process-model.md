@@ -44,8 +44,7 @@ In traditional server-based deployments, the OS provides a **process manager**. 
 
 Now that we've established a baseline for the process model, we can put its principles to work in more novel way: running a web app.
 
-Herokuでは、プロセスモデルへの
-
+ここまでで、プロセスモデルのベースラインを築くことが出来ました。この仕組みをより新しいやり方へ動作するよう投入してみましょう。：webアプリケーションへの実装です。
 
 Mapping the Unix process model to web apps
 Unixのプロセスモデルをwebアプリケーションへマッピングする
@@ -120,18 +119,31 @@ For example, some apps have two types of workers, one for urgent jobs and anothe
 例えば、あるアプリケーションが2つのworkerを管理していた場合、1つは緊急を要するジョブで、もう1つは長時間の実行を要するジョブだったとします。ジョブを専門のworkerへ細分化することにより、緊急を要するジョブには、より早いレスポンスを得ることが出来ますし、計算で使用するリソースをどのように使うかをより細かくコントロールすることが可能となります。[キューイング](background-jobs-queueing)システムは、workerプロセスへジョブを分配するのに使われます。
 
 Scheduling processes
+プロセスのスケジュール化
 --------------------
 
 Scheduling work at a certain time of day, or time intervals, much like `cron` does, can be achieved with a tool like the [Heroku Scheduler](scheduler) add-on or by using a [specialized job-scheduling process type](scheduled-jobs-custom-clock-processes).
 
+スケジュール化されたworkは、ある特定の日付や、時間間隔、`cron`が実行するのに非常に似たもの、[Heroku Scheduler](scheduler)アドオンのようなツール、または[特別なジョブスケジューリングのプロセスタイプ](scheduled-jobs-custom-clock-processes)を使うことで実現させることが出来ます。
+
+
 One-off admin processes
+1度限りのアドミンプロセス
 -----------------------
 
 The set of processes run on the [dyno manifold](dynos#the_dyno_manifold) via `heroku ps:scale` are known as the [process formation](scaling) - for example, web=2 worker=4 clock=1.  In addition to these processes, which run continually, the process model also allows for one-off processes to handle administrative tasks, such as database migrations and console sessions.
 
+プロセス群は、`heroku ps:scale`コマンドを経由して[dyno manifold](dynos#the_dyno_manifold)上で実行されます。は、[process formation](scaling)として知られています。- 例：web=2 worker=4 clock=1
+継続的に実行されるこれらのプロセスに加えて、プロセスモデルは、データベースのマイグレーションやコンソールのセッションと言った管理者権限のタスクをハンドルするために、1度限りのプロセスを実行することも許可しています。
+
 [Read more about one-off admin processes.](oneoff-admin-ps)
+1度限りのアドミンプロセスに関しては、[こちら](oneoff-admin-ps)をお読み下さい。
 
 Output streams as logs
+ストリームをログとしてアウトプットする
 ----------------------
 
 All processes run under the process model should send their logs to `STDOUT`.  Locally, output streams from your processes are displayed by Foreman in your terminal.  On Heroku, output streams from your processes running across the dyno manifold are collected together by [Logplex](logging) for easy viewing with the `heroku logs` command.
+
+プロセスモデル配下で実行される全てのプロセスは、ログを`STDOUT`へ送るべきです。ローカル上では、プロセスのアウトプットストリームは、Foremanによりターミナルの画面に表示されます。Herokuでは、`heroku logs`コマンドで簡単に参照可能な[Logplex](logging)を使い、dyno manifoldを経由して実行されるプロセスからのアウトプットストリームを収集します。
+
