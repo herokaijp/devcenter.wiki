@@ -1,8 +1,13 @@
 Heroku runs and manages your application's web, worker, and other types of processes, within [dynos](dynos) distributed across the [dyno manifold](dynos#the_dyno_manifold).
 
+Herokuは、アプリケーションのweb、worker、その他のプロセスを実行し、管理しています。 [dyno manifold](dynos#the_dyno_manifold)を経由し配信される[dyno](dynos)の範囲内で。
+
 For information on starting and stopping dynos, and scaling up and down, see [Scaling Your Process Formation](/articles/scaling).
 
+dynoを起動する、停止する、スケールアップとダウンに関する情報は、[プロセスの編成をスケーリングする](scaling)を参照下さい。
+
 Listing processes
+プロセスのリスト化
 -----------------
 
 Get a list of processes on a given app:
