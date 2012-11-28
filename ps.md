@@ -11,6 +11,7 @@ Listing processes
 -----------------
 
 Get a list of processes on a given app:
+アプリケーションにおけるプロセスのリストを取得して下さい。:
 
     :::term
     $ heroku ps
@@ -23,12 +24,21 @@ Get a list of processes on a given app:
 
 The unix [watch utility](http://www.thegeekstuff.com/2010/05/watch-command-examples/) can be very handy in combination with the `ps` command.  Run `watch heroku ps` in one terminal while you add or remove dynos, deploy, or restart your app.
 
+Unixの[watch utility](http://www.thegeekstuff.com/2010/05/watch-command-examples/)が、`ps`コマンドとの組み合わせで、とても使い勝手が良いでしょう。dynoを追加したり、リムーブしたり、アプリケーションをデプロイしたり、再起動させる場合に、1つのターミナル上で、`watch heroku ps`コマンドを実行して下さい。
+
 Process restarts
+プロセスの再起動
 ----------------
 
 In normal operation, dynos never exit on their own; they are restarted when you deploy new code, change config vars, or run `heroku restart`.  The cases when the processes running in a dyno can exit are as follows:
 
+通常のオペレーションでは、dynoはdyno自身では、終了することはあり得ません。新たなコードをデプロイしたり、変数設定を変更したり、`heroku restart`を実行した時に、dynoは、終了することとなります。dyno内で実行されているプロセスが終了するケースとして、下記のものがあります。:
+
 * Defect in startup code - If your app is missing a critical dependency, or has any other problem during startup, it will exit immediately with a stack trace.
+
+起動時のコードにおける欠陥 - もしアプリケーションが、クリティカルな依存性をミスしていたり、あるいは、起動時にその他の問題を抱えていた場合、スタックトレースを伴い、すぐに終了が実行されます。
+
+
 * Transient error on a resource used during startup - If your app accesses a resource during startup, and that resource is offline, it may exit.  For example, if you're using Amazon RDS as your database and didn't create a security group ingress for your Heroku app, your app will generate an error or time out trying to boot.
 * Segfault in a binary library - If your app uses a binary library (for example, an XML parser), and that library crashes, then it may take your entire application with it.  Exception handling can't trap it, so your process will die.
 * Interpreter or compiler bug - The rare case of a bug in an interpreter (Ruby, Python) or in the results of compilation (Java, Scala) can take down your process.
