@@ -52,16 +52,29 @@ In normal operation, dynos never exit on their own; they are restarted when you 
 
 As app developers, we tend to see the first two errors as "boot crashes" and the second two as "runtime crashes."  However, Heroku has [no way](http://en.wikipedia.org/wiki/Halting_problem) to distinguish these.  From the platform's perspective, all process crashes are alike.
 
+アプリケーションの開発者として、2つのエラーを見る傾向があります。1つ目は、"boot crashes"で、2つ目は、"runtime crashes"です。しかしながら、Herokuでは、これらを区別する[方法](http://en.wikipedia.org/wiki/Halting_problem)がありません。プラットフォームの観点からは、プロセスがクラッシュすることは、全て同じようなもので区別がつかないのです。
+
 Heroku's process restart policy is to try to restart crashed processes by spawning new dynos once every ten minutes.  This means that if you push bad code that prevents your app from booting, your app dynos will be started once, then restarted, then get a cool-off of ten minutes.  In the normal case of a long-running web or worker process getting an occasional crash, it will be restarted instantly without any intervention on your part.  If your process crashes twice in a row, it will stay down for ten minutes before the system retries.
 
+
+Herokuにおけるプロセスの再起動ポリシーは、10分に1回新しいdynoを産み出すことで、クラッシュしたプロセスを再起動しようと試みます。このことは、もし起動を妨げるような悪いコードをプッシュした場合、アプリケーションのdynoは一度開始された後、再起動され、それから10分間の停止期間取ることとなります。時々クラッシュが発生するような長期間実行のwebやworkerのプロセスの一般的なケースとして、いかなる介入無しに、再起動が実施されることとなります。もし、プロセスが2回連続でクラッシュした場合、システムがリトライする前に、10分間のシステムダウンを取ることになります。
+
+
 Graceful shutdown with SIGTERM
+SIGTERMでのきれいなシャットダウン
 ------------------------------
 
 The dyno manifold needs to stop or restart processes frequently - when you create a new [release](releases), when the dyno manifold needs to relocate your dyno, or when you request a manual restart with `heroku restart`.  In all cases, the dyno manifold will request that your processes shut down gracefully by sending them [`SIGTERM`](http://en.wikipedia.org/wiki/SIGTERM).
 
+dyno manifoldは、しばしばプロセスを停止したり、再起動したりする必要あります。- 新たな[リリース](releases)を作成した場合や、dyno manifoldがdynoを再配置する必要が発生した場合、または、`heroku restart`コマンドで手動での再起動を要求した場合等です。全てのケースにおいて、dyno manifoldは、プロセスへ[`SIGTERM`](http://en.wikipedia.org/wiki/SIGTERM)を送信することで、プロセスをきれいにシャットダウンすることを要求します。
+
 The application processes have ten seconds to shut down cleanly (ideally, they will do so more quickly than that).  During this time they should stop accepting new requests or jobs and attempt to finish their current requests, or put jobs back on the queue for other worker processes to handle.  If any processes remain after ten seconds, the dyno manifold will terminate them forcefully with `SIGKILL`.
 
+アプリケーションのプロセスは、シャットダウンしきるのに、10秒を要します。（実際には、もう少し早くシャットダウンします。）この間、新たなリクエストやジョブを受け付けることはせず、現在のリクエストを全て終わらせようと試みるか、または他のworkerプロセスのキューへジョブを追加します。もし、10秒後に、何かしらのプロセスが残っていた場合、dyno manifoldは、`SIGKILL`を使い、それらの強制終了を行います。
+
 We can see how this works in practice with a sample worker process.  We'll use Ruby here as an illustrative language - the mechanism is identical in other languages.  Imagine a process that does nothing but loop and print out a message periodically:
+
+これらが実際にどのように動作するかを、サンプルのworkerプロセスで確認することが可能です。ここでは、説明としてRubyを使いますが、メカニズムはどの言語でも一緒です。ループとメッセージを継続的にプリントアウトすること以外は何もしない、プロセスをイメージして下さい。
 
     :::ruby
     STDOUT.sync = true
