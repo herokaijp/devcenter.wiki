@@ -1,17 +1,11 @@
-Heroku runs and manages your application's web, worker, and other types of processes, within [dynos](dynos) distributed across the [dyno manifold](dynos#the_dyno_manifold).
-
-Herokuは、アプリケーションのweb、worker、その他のプロセスを実行し、管理しています。 [dyno manifold](dynos#the_dyno_manifold)を経由し配信される[dyno](dynos)の範囲内で。
-
-For information on starting and stopping dynos, and scaling up and down, see [Scaling Your Process Formation](/articles/scaling).
+Herokuは、アプリケーションのweb、worker、その他のプロセスを[dyno manifold](dynos#the_dyno_manifold)を経由し配信される[dyno](dynos)の範囲内で、実行し、管理しています。
 
 dynoを起動する、停止する、スケールアップとダウンに関する情報は、[プロセスの編成をスケーリングする](scaling)を参照下さい。
 
-Listing processes
 プロセスのリスト化
 -----------------
 
-Get a list of processes on a given app:
-アプリケーションにおけるプロセスのリストを取得して下さい。:
+アプリケーションのプロセスのリストを取得することが出来ます。:
 
     :::term
     $ heroku ps
@@ -21,8 +15,6 @@ Get a list of processes on a given app:
 
     === worker: `bundle exec stalk worker.rb`
     worker.1: up for 1m
-
-The unix [watch utility](http://www.thegeekstuff.com/2010/05/watch-command-examples/) can be very handy in combination with the `ps` command.  Run `watch heroku ps` in one terminal while you add or remove dynos, deploy, or restart your app.
 
 Unixの[watch utility](http://www.thegeekstuff.com/2010/05/watch-command-examples/)が、`ps`コマンドとの組み合わせで、とても使い勝手が良いでしょう。dynoを追加したり、リムーブしたり、アプリケーションをデプロイしたり、再起動させる場合に、1つのターミナル上で、`watch heroku ps`コマンドを実行して下さい。
 
@@ -45,7 +37,7 @@ In normal operation, dynos never exit on their own; they are restarted when you 
 
 * Segfault in a binary library - If your app uses a binary library (for example, an XML parser), and that library crashes, then it may take your entire application with it.  Exception handling can't trap it, so your process will die.
 
-* バイナリのライブラリにおけるSegfault - アプリケーションがバイナリのライブラリを使用していて（例えば、XMLのパーサーのような）、そのライブラリがクラッシュした場合、
+* バイナリのライブラリにおけるSegfault - アプリケーションがバイナリのライブラリを使用していて（例えば、XMLのパーサーのような）、そのライブラリがクラッシュした場合、それに伴ってアプリケーション全体が影響します。例外ハンドリングは、それをトラップすることが出来ません。そのため、プロセスが終了することとなります。
 
 
 * Interpreter or compiler bug - The rare case of a bug in an interpreter (Ruby, Python) or in the results of compilation (Java, Scala) can take down your process.
