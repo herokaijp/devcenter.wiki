@@ -45,6 +45,8 @@ In normal operation, dynos never exit on their own; they are restarted when you 
 
 * Segfault in a binary library - If your app uses a binary library (for example, an XML parser), and that library crashes, then it may take your entire application with it.  Exception handling can't trap it, so your process will die.
 
+* バイナリのライブラリにおけるSegfault - アプリケーションがバイナリのライブラリを使用していて（例えば、XMLのパーサーのような）、そのライブラリがクラッシュした場合、
+
 
 * Interpreter or compiler bug - The rare case of a bug in an interpreter (Ruby, Python) or in the results of compilation (Java, Scala) can take down your process.
 * インタープリター、またはコンパイラーのバグ - レアケースではありますが、インタープリター（Ruby、 Python）のバグ、または、コンパイル（Java、 Scala）のバグは、プロセスを壊すこととなります。
@@ -61,7 +63,7 @@ Herokuにおけるプロセスの再起動ポリシーは、10分に1回新し�
 
 
 Graceful shutdown with SIGTERM
-SIGTERMでのきれいなシャットダウン
+SIGTERMでのきれいなシャットダウン（Graceful shutdown）
 ------------------------------
 
 The dyno manifold needs to stop or restart processes frequently - when you create a new [release](releases), when the dyno manifold needs to relocate your dyno, or when you request a manual restart with `heroku restart`.  In all cases, the dyno manifold will request that your processes shut down gracefully by sending them [`SIGTERM`](http://en.wikipedia.org/wiki/SIGTERM).
@@ -90,7 +92,10 @@ We can see how this works in practice with a sample worker process.  We'll use R
       sleep 3
     end
 
-If we deploy this (along with [the appropriate `Gemfile` and `Procfile`](https://github.com/adamwiggins/sigterm)) and `heroku ps:scale worker=1`, we'll see the process in its loop:
+If we deploy this (along with [the appropriate `Gemfile` and `Procfile`]
+(https://github.com/adamwiggins/sigterm)) and `heroku ps:scale worker=1`, we'll see the process in its loop:
+
+もし、これをデプロイしたとし（[適切な`Gemfile`と`Procfile`](https://github.com/adamwiggins/sigterm)で）、`heroku ps:scale worker=1`コマンドを実行すると、ループ内にプロセスを見れます。:
 
     :::term
     $ heroku logs
@@ -102,6 +107,7 @@ If we deploy this (along with [the appropriate `Gemfile` and `Procfile`](https:/
     2011-05-31T23:31:23+00:00 app[worker.1]: Pretending to do work
 
 Restart the dyno, which causes the dyno to receive `SIGTERM`:
+dynoを再起動して下さい。dynoが`SIGTERM`を受信します。:
 
     :::term
     $ heroku restart worker.1
@@ -116,7 +122,10 @@ Restart the dyno, which causes the dyno to receive `SIGTERM`:
 
 Note that `app[worker.1]` logged "Graceful shutdown" (as we expect from our code); all the dyno manifold messages log as `heroku[worker.1]`.
 
+`app[worker.1]`が"きれいなシャットダウン（Graceful shutdown）"とログ出力していることに注目して下さい。（記述したコードから期待される通り）dyno manifoldの全メッセージは、`heroku[worker.1]`としてログ出力されます。
+
 If we modify `worker.rb` to ignore the `TERM` signal, like so:
+`TERM`シグナルを無視するために`worker.rb`を修正するのであれば、以下のようになります。:
 
     :::ruby
     STDOUT.sync = true
@@ -132,6 +141,7 @@ If we modify `worker.rb` to ignore the `TERM` signal, like so:
     end
 
 Now we see the behavior is changed:
+挙動に変化があったことを見ることが出来ます。:
 
     :::term
     $ heroku restart worker.1
@@ -148,3 +158,5 @@ Now we see the behavior is changed:
     2011-05-31T23:41:08+00:00 heroku[worker.1]: Process exited
 
 Our process ignores `SIGTERM` and blindly continues on processing.  After ten seconds, the dyno manifold gives up on waiting for the process to shut down gracefully, and kills it with `SIGKILL`.  It logs [Error R12](error-codes) to indicate that the process is not behaving correctly.
+我々のプロセスは、`SIGTERM`を無視します。そして盲目的に処理を続けます。10秒後、dyno manifoldは、きれいにシャットダウンされるのを待つのを止めます。そして、`SIGKILL`でプロセスを強制終了します。プロセスが正常に動作していないことを伝える[Error R12](error-codes)のログが出力されます。
+
