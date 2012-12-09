@@ -1,11 +1,11 @@
-Herokuは、アプリケーションのweb、worker、その他のプロセスを[dyno manifold](dynos#the_dyno_manifold)を経由し配信される[dyno](dynos)の範囲内で、実行し、管理しています。
+Herokuは、[dyno manifold](dynos#the_dyno_manifold)を経由して配信される[dyno](dynos)の範囲内で、アプリケーションのweb、worker、その他プロセスを実行し、管理しています。
 
 dynoを起動する、停止する、スケールアップとダウンに関する情報は、[プロセスの編成をスケーリングする](scaling)を参照下さい。
 
 プロセスのリスト化
 -----------------
 
-アプリケーションのプロセスのリストを取得することが出来ます。:
+アプリケーションのプロセスをリスト化することが出来ます。:
 
     :::term
     $ heroku ps
@@ -16,43 +16,25 @@ dynoを起動する、停止する、スケールアップとダウンに関す�
     === worker: `bundle exec stalk worker.rb`
     worker.1: up for 1m
 
-Unixの[watch utility](http://www.thegeekstuff.com/2010/05/watch-command-examples/)が、`ps`コマンドとの組み合わせで、とても使い勝手が良いでしょう。dynoを追加したり、リムーブしたり、アプリケーションをデプロイしたり、再起動させる場合に、1つのターミナル上で、`watch heroku ps`コマンドを実行して下さい。
+Unixの[watch utility](http://www.thegeekstuff.com/2010/05/watch-command-examples/)が、`ps`コマンドとの組み合わせで、とても使い勝手が良いでしょう。dynoを追加したり、リムーブしたり、アプリケーションをデプロイしたり、再起動させる場合と同じターミナル上で、`watch heroku ps`コマンドを実行してみて下さい。
 
-Process restarts
 プロセスの再起動
 ----------------
 
-In normal operation, dynos never exit on their own; they are restarted when you deploy new code, change config vars, or run `heroku restart`.  The cases when the processes running in a dyno can exit are as follows:
+通常のオペレーションでは、dynoがdyno自身を終了させるようなことは起こり得ません。新たなコードをデプロイしたり、変数設定を変更したり、`heroku restart`を実行した時に、dynoは再起動されることとなります。dyno内で実行されているプロセスが、dynoを終了させるケースとして、下記のものがあります。:
 
-通常のオペレーションでは、dynoはdyno自身では、終了することはあり得ません。新たなコードをデプロイしたり、変数設定を変更したり、`heroku restart`を実行した時に、dynoは、終了することとなります。dyno内で実行されているプロセスが終了するケースとして、下記のものがあります。:
-
-* Defect in startup code - If your app is missing a critical dependency, or has any other problem during startup, it will exit immediately with a stack trace.
-
-起動時のコードにおける欠陥 - もしアプリケーションが、クリティカルな依存性をミスしていたり、あるいは、起動時にその他の問題を抱えていた場合、スタックトレースを伴い、すぐに終了が実行されます。
-
+* 起動時のコードにおける欠陥 - もしアプリケーションが、クリティカルな依存性を欠いていた場合、あるいは、起動時にその他の問題を抱えていた場合、スタックトレースを伴い、すぐに終了が実行されます。
 
 * Transient error on a resource used during startup - If your app accesses a resource during startup, and that resource is offline, it may exit.  For example, if you're using Amazon RDS as your database and didn't create a security group ingress for your Heroku app, your app will generate an error or time out trying to boot.
 
+* バイナリのライブラリにおけるセグメンテーション違反 - アプリケーションがバイナリのライブラリを使用していて（例えば、XMLのパーサーのような）、そのライブラリがクラッシュした場合、それに伴ってアプリケーション全体が影響します。例外ハンドリングは、この事象をトラップすることが出来ません。そのため、プロセスが終了することとなります。
 
-
-* Segfault in a binary library - If your app uses a binary library (for example, an XML parser), and that library crashes, then it may take your entire application with it.  Exception handling can't trap it, so your process will die.
-
-* バイナリのライブラリにおけるSegfault - アプリケーションがバイナリのライブラリを使用していて（例えば、XMLのパーサーのような）、そのライブラリがクラッシュした場合、それに伴ってアプリケーション全体が影響します。例外ハンドリングは、それをトラップすることが出来ません。そのため、プロセスが終了することとなります。
-
-
-* Interpreter or compiler bug - The rare case of a bug in an interpreter (Ruby, Python) or in the results of compilation (Java, Scala) can take down your process.
 * インタープリター、またはコンパイラーのバグ - レアケースではありますが、インタープリター（Ruby、 Python）のバグ、または、コンパイル（Java、 Scala）のバグは、プロセスを壊すこととなります。
 
 
-As app developers, we tend to see the first two errors as "boot crashes" and the second two as "runtime crashes."  However, Heroku has [no way](http://en.wikipedia.org/wiki/Halting_problem) to distinguish these.  From the platform's perspective, all process crashes are alike.
+アプリケーションの開発者として、次の2つのエラーを見ることが度々あります。1つ目は、"boot crashes"で、2つ目は、"runtime crashes"です。しかしながら、Herokuでは、これらを区別する[方法](http://en.wikipedia.org/wiki/Halting_problem)がありません。プラットフォームの観点からは、プロセスがクラッシュすることは、全て同じようなもので区別がつかないのです。
 
-アプリケーションの開発者として、2つのエラーを見る傾向があります。1つ目は、"boot crashes"で、2つ目は、"runtime crashes"です。しかしながら、Herokuでは、これらを区別する[方法](http://en.wikipedia.org/wiki/Halting_problem)がありません。プラットフォームの観点からは、プロセスがクラッシュすることは、全て同じようなもので区別がつかないのです。
-
-Heroku's process restart policy is to try to restart crashed processes by spawning new dynos once every ten minutes.  This means that if you push bad code that prevents your app from booting, your app dynos will be started once, then restarted, then get a cool-off of ten minutes.  In the normal case of a long-running web or worker process getting an occasional crash, it will be restarted instantly without any intervention on your part.  If your process crashes twice in a row, it will stay down for ten minutes before the system retries.
-
-
-Herokuにおけるプロセスの再起動ポリシーは、10分に1回新しいdynoを産み出すことで、クラッシュしたプロセスを再起動しようと試みます。このことは、もし起動を妨げるような悪いコードをプッシュした場合、アプリケーションのdynoは一度開始された後、再起動され、それから10分間の停止期間取ることとなります。時々クラッシュが発生するような長期間実行のwebやworkerのプロセスの一般的なケースとして、いかなる介入無しに、再起動が実施されることとなります。もし、プロセスが2回連続でクラッシュした場合、システムがリトライする前に、10分間のシステムダウンを取ることになります。
-
+Herokuにおけるプロセスの再起動ポリシーは、10分に1回新しいdynoを産み出すことによって、クラッシュしたプロセスを再起動しようと試みることです。このことは、もし起動を妨げるような悪いコードをプッシュした場合、アプリケーションのdynoは一度開始された後、再起動され、それから10分間の停止期間を取ることを意味します。時々クラッシュが発生するような長期間実行のwebやworkerプロセスの一般的なケースでは、開発サイドへのいかなる介入無しに、即、再起動が実施されることとなります。もし、プロセスが2回連続でクラッシュした場合、システムがリトライする前に、10分間の停止期間を取ることになります。
 
 Graceful shutdown with SIGTERM
 SIGTERMでのきれいなシャットダウン（Graceful shutdown）
@@ -151,4 +133,3 @@ Now we see the behavior is changed:
 
 Our process ignores `SIGTERM` and blindly continues on processing.  After ten seconds, the dyno manifold gives up on waiting for the process to shut down gracefully, and kills it with `SIGKILL`.  It logs [Error R12](error-codes) to indicate that the process is not behaving correctly.
 我々のプロセスは、`SIGTERM`を無視します。そして盲目的に処理を続けます。10秒後、dyno manifoldは、きれいにシャットダウンされるのを待つのを止めます。そして、`SIGKILL`でプロセスを強制終了します。プロセスが正常に動作していないことを伝える[Error R12](error-codes)のログが出力されます。
-
