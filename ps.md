@@ -1,11 +1,11 @@
 Herokuは、[dyno manifold](dynos#the_dyno_manifold)を経由して配信される[dyno](dynos)の範囲内で、アプリケーションのweb、worker、その他プロセスを実行し、管理しています。
 
-dynoを起動する、停止する、スケールアップとダウンに関する情報は、[プロセスの編成をスケーリングする](scaling)を参照下さい。
+dynoを起動・停止する、スケールアップ・ダウンに関する情報は、[プロセスの編成をスケーリングする](scaling)を参照下さい。
 
 プロセスのリスト化
 -----------------
 
-アプリケーションのプロセスをリスト化することが出来ます。:
+アプリケーションのプロセスをリスト化することが可能です。:
 
     :::term
     $ heroku ps
@@ -21,36 +21,28 @@ Unixの[watch utility](http://www.thegeekstuff.com/2010/05/watch-command-example
 プロセスの再起動
 ----------------
 
-通常のオペレーションでは、dynoがdyno自身を終了させるようなことは起こり得ません。新たなコードをデプロイしたり、変数設定を変更したり、`heroku restart`を実行した時に、dynoは再起動されることとなります。dyno内で実行されているプロセスが、dynoを終了させるケースとして、下記のものがあります。:
+通常のオペレーションでは、dynoがdyno自身を終了させるようなことは起こり得ません。新たなコードをデプロイしたり、変数設定を変更したり、`heroku restart`を実行した時に、dynoは再起動されることとなります。dyno内で実行されているプロセスが、dynoを終了させるケースとして、以下のものがあります。:
 
 * 起動時のコードにおける欠陥 - もしアプリケーションが、クリティカルな依存性を欠いていた場合、あるいは、起動時にその他の問題を抱えていた場合、スタックトレースを伴い、すぐに終了が実行されます。
 
-* Transient error on a resource used during startup - If your app accesses a resource during startup, and that resource is offline, it may exit.  For example, if you're using Amazon RDS as your database and didn't create a security group ingress for your Heroku app, your app will generate an error or time out trying to boot.
+* 起動時に使われるリソースの一時的エラー - 起動時にアプリケーションがあるリソースへアクセスし、そのリソースがオフラインであった場合、終了が実行されます。例えば、データベースにAmazonのRDSを使用していて、Heroku側のアプリケーションにRDSのセキュリティグループに対するイングレスを作成していなかった場合、アプリケーションを起動しようとする際に、エラー、またはタイムアウトを生成することとなります。
 
 * バイナリのライブラリにおけるセグメンテーション違反 - アプリケーションがバイナリのライブラリを使用していて（例えば、XMLのパーサーのような）、そのライブラリがクラッシュした場合、それに伴ってアプリケーション全体が影響します。例外ハンドリングは、この事象をトラップすることが出来ません。そのため、プロセスが終了することとなります。
 
 * インタープリター、またはコンパイラーのバグ - レアケースではありますが、インタープリター（Ruby、 Python）のバグ、または、コンパイル（Java、 Scala）のバグは、プロセスを壊すこととなります。
 
-
 アプリケーションの開発者として、次の2つのエラーを見ることが度々あります。1つ目は、"boot crashes"で、2つ目は、"runtime crashes"です。しかしながら、Herokuでは、これらを区別する[方法](http://en.wikipedia.org/wiki/Halting_problem)がありません。プラットフォームの観点からは、プロセスがクラッシュすることは、全て同じようなもので区別がつかないのです。
 
-Herokuにおけるプロセスの再起動ポリシーは、10分に1回新しいdynoを産み出すことによって、クラッシュしたプロセスを再起動しようと試みることです。このことは、もし起動を妨げるような悪いコードをプッシュした場合、アプリケーションのdynoは一度開始された後、再起動され、それから10分間の停止期間を取ることを意味します。時々クラッシュが発生するような長期間実行のwebやworkerプロセスの一般的なケースでは、開発サイドへのいかなる介入無しに、即、再起動が実施されることとなります。もし、プロセスが2回連続でクラッシュした場合、システムがリトライする前に、10分間の停止期間を取ることになります。
+Herokuにおけるプロセスの再起動ポリシーは、10分に1回新しいdynoを産み出すことによって、クラッシュしたプロセスを再起動しようと試みることです。このことは、もし起動を妨げるような悪いコードをプッシュした場合、アプリケーションのdynoは一度開始された後、再起動され、それから10分間の停止期間を取ることを意味します。時々クラッシュが発生する長期間実行のwebやworkerプロセスの一般的なケースでは、開発者側へのいかなる介入無しに、即、再起動が実施されることとなります。もし、プロセスが2回連続でクラッシュした場合、Herokuがリトライする前に、10分間の停止期間を取ることになります。
 
-Graceful shutdown with SIGTERM
 SIGTERMでのきれいなシャットダウン（Graceful shutdown）
 ------------------------------
 
-The dyno manifold needs to stop or restart processes frequently - when you create a new [release](releases), when the dyno manifold needs to relocate your dyno, or when you request a manual restart with `heroku restart`.  In all cases, the dyno manifold will request that your processes shut down gracefully by sending them [`SIGTERM`](http://en.wikipedia.org/wiki/SIGTERM).
+dyno manifoldは、しばしばプロセスを停止したり、再起動したりする必要があります。- 新たな[リリース](releases)を作成した場合や、dyno manifoldがdynoを再配置する必要が発生した場合、または、`heroku restart`コマンドで手動での再起動を要求した場合等です。全てのケースにおいて、dyno manifoldは、プロセスへ[`SIGTERM`](http://en.wikipedia.org/wiki/SIGTERM)を送信することで、プロセスをきれいにシャットダウンすることを要求します。
 
-dyno manifoldは、しばしばプロセスを停止したり、再起動したりする必要あります。- 新たな[リリース](releases)を作成した場合や、dyno manifoldがdynoを再配置する必要が発生した場合、または、`heroku restart`コマンドで手動での再起動を要求した場合等です。全てのケースにおいて、dyno manifoldは、プロセスへ[`SIGTERM`](http://en.wikipedia.org/wiki/SIGTERM)を送信することで、プロセスをきれいにシャットダウンすることを要求します。
+アプリケーションのプロセスは、シャットダウンしきるのに、10秒を要します。（実際には、もう少し早くシャットダウンします。）この間、新たなリクエストやジョブを受け付けることはせず、現在のリクエストを全て終わらせようと試みたり、または他のworkerプロセスのキューへジョブを追加しようとしたりします。もし、10秒後に、何かしらのプロセスが残っていた場合、dyno manifoldは、`SIGKILL`を使い、これらのプロセスを強制終了します。
 
-The application processes have ten seconds to shut down cleanly (ideally, they will do so more quickly than that).  During this time they should stop accepting new requests or jobs and attempt to finish their current requests, or put jobs back on the queue for other worker processes to handle.  If any processes remain after ten seconds, the dyno manifold will terminate them forcefully with `SIGKILL`.
-
-アプリケーションのプロセスは、シャットダウンしきるのに、10秒を要します。（実際には、もう少し早くシャットダウンします。）この間、新たなリクエストやジョブを受け付けることはせず、現在のリクエストを全て終わらせようと試みるか、または他のworkerプロセスのキューへジョブを追加します。もし、10秒後に、何かしらのプロセスが残っていた場合、dyno manifoldは、`SIGKILL`を使い、それらの強制終了を行います。
-
-We can see how this works in practice with a sample worker process.  We'll use Ruby here as an illustrative language - the mechanism is identical in other languages.  Imagine a process that does nothing but loop and print out a message periodically:
-
-これらが実際にどのように動作するかを、サンプルのworkerプロセスで確認することが可能です。ここでは、説明としてRubyを使いますが、メカニズムはどの言語でも一緒です。ループとメッセージを継続的にプリントアウトすること以外は何もしない、プロセスをイメージして下さい。
+これらが実際にどのように動作するかを、サンプルのworkerプロセスで確認することが可能です。ここでは、説明としてRubyを使いますが、メカニズムはどの言語でも一緒です。ループし、メッセージを継続的にプリントアウトすること以外は何もしないプロセスをイメージして下さい。:
 
     :::ruby
     STDOUT.sync = true
@@ -66,10 +58,7 @@ We can see how this works in practice with a sample worker process.  We'll use R
       sleep 3
     end
 
-If we deploy this (along with [the appropriate `Gemfile` and `Procfile`]
-(https://github.com/adamwiggins/sigterm)) and `heroku ps:scale worker=1`, we'll see the process in its loop:
-
-もし、これをデプロイしたとし（[適切な`Gemfile`と`Procfile`](https://github.com/adamwiggins/sigterm)で）、`heroku ps:scale worker=1`コマンドを実行すると、ループ内にプロセスを見れます。:
+このコードをデプロイし（[適切な`Gemfile`と`Procfile`](https://github.com/adamwiggins/sigterm)で）、`heroku ps:scale worker=1`コマンドを実行すると、ループ内にプロセスを見ることが出来ます。:
 
     :::term
     $ heroku logs
@@ -80,7 +69,6 @@ If we deploy this (along with [the appropriate `Gemfile` and `Procfile`]
     2011-05-31T23:31:20+00:00 app[worker.1]: Pretending to do work
     2011-05-31T23:31:23+00:00 app[worker.1]: Pretending to do work
 
-Restart the dyno, which causes the dyno to receive `SIGTERM`:
 dynoを再起動して下さい。dynoが`SIGTERM`を受信します。:
 
     :::term
@@ -94,11 +82,8 @@ dynoを再起動して下さい。dynoが`SIGTERM`を受信します。:
     2011-05-31T23:31:29+00:00 app[worker.1]: Graceful shutdown
     2011-05-31T23:31:29+00:00 heroku[worker.1]: Process exited
 
-Note that `app[worker.1]` logged "Graceful shutdown" (as we expect from our code); all the dyno manifold messages log as `heroku[worker.1]`.
+`app[worker.1]`が"きれいなシャットダウン（Graceful shutdown）"とログを出力していることに注目して下さい。（記述したコードから期待される通りです）dyno manifoldの全メッセージは、`heroku[worker.1]`としてログ出力されます。
 
-`app[worker.1]`が"きれいなシャットダウン（Graceful shutdown）"とログ出力していることに注目して下さい。（記述したコードから期待される通り）dyno manifoldの全メッセージは、`heroku[worker.1]`としてログ出力されます。
-
-If we modify `worker.rb` to ignore the `TERM` signal, like so:
 `TERM`シグナルを無視するために`worker.rb`を修正するのであれば、以下のようになります。:
 
     :::ruby
@@ -114,8 +99,7 @@ If we modify `worker.rb` to ignore the `TERM` signal, like so:
       sleep 3
     end
 
-Now we see the behavior is changed:
-挙動に変化があったことを見ることが出来ます。:
+挙動の変化を確認出来ます。:
 
     :::term
     $ heroku restart worker.1
@@ -131,5 +115,5 @@ Now we see the behavior is changed:
     2011-05-31T23:41:07+00:00 heroku[worker.1]: Stopping all processes with SIGKILL
     2011-05-31T23:41:08+00:00 heroku[worker.1]: Process exited
 
-Our process ignores `SIGTERM` and blindly continues on processing.  After ten seconds, the dyno manifold gives up on waiting for the process to shut down gracefully, and kills it with `SIGKILL`.  It logs [Error R12](error-codes) to indicate that the process is not behaving correctly.
-我々のプロセスは、`SIGTERM`を無視します。そして盲目的に処理を続けます。10秒後、dyno manifoldは、きれいにシャットダウンされるのを待つのを止めます。そして、`SIGKILL`でプロセスを強制終了します。プロセスが正常に動作していないことを伝える[Error R12](error-codes)のログが出力されます。
+プロセスは、`SIGTERM`を無視します。そして盲目的に処理を続けます。10秒後、dyno manifoldは、プロセスがきれいにシャットダウンされるのを諦めます。そして、`SIGKILL`でプロセスを強制終了します。プロセスが正常に動作していないことを伝える[Error R12](error-codes)のログが出力されます。
+
