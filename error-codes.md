@@ -1,9 +1,13 @@
 Whenever your app experiences an error, Heroku will return a standard error page with the HTTP status code 503. To help you debug the underlying error, however, the platform will also add custom error information to your logs. Each type of error gets its own error code, with all HTTP errors starting with the letter H and all runtime errors starting with R. Logging errors start with L.
 
+アプリケーションでエラーが発生した場合、いつでも、Herokuは503のHTTPエラーページを表示させます。しかしながら、裏に潜むエラーをデバッグするのに、Herokuは、ログへカスタムエラーの情報を追記します。エラー毎にエラーコードが存在し、HTTPのエラーはH、ランタイムのエラーはR、ログ取得に関するエラーはLから始まります。
+
+
 H10 - App crashed
 -----------------
 
 A crashed web process or a boot timeout on the web process will present this error.
+クラッシュしたwebプロセス、またはwebプロセスの起動時タイムアウトは、このエラーを返します。
 
     2010-10-06T21:51:04-07:00 heroku[web.1]: State changed from down to starting
     2010-10-06T21:51:07-07:00 app[web.1]: Starting process with command: `thin -p 22020 -e production -R /home/heroku_rack/heroku.ru start`
