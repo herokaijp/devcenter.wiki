@@ -3,7 +3,7 @@ Whenever your app experiences an error, Heroku will return a standard error page
 アプリケーションでエラーが発生した場合、いつでも、Herokuは503のHTTPエラーページを表示させます。しかしながら、裏に潜むエラーをデバッグするのに、Herokuは、ログへカスタムエラーの情報を追記します。エラー毎にエラーコードが存在し、HTTPのエラーはH、ランタイムのエラーはR、ログ取得に関するエラーはLから始まります。
 
 
-H10 - App crashed
+H10 - App crashed（アプリケーションのクラッシュ）
 -----------------
 
 A crashed web process or a boot timeout on the web process will present this error.
@@ -17,26 +17,31 @@ A crashed web process or a boot timeout on the web process will present this err
     2010-10-06T21:51:12-07:00 heroku[router]: Error H10 (App crashed) -> GET myapp.heroku.com/ web=web.1 queue=0 wait=0ms service=0ms bytes=0
     2010-10-06T21:51:12-07:00 heroku[nginx]: GET / HTTP/1.1 | 75.36.147.245 | 8132 | http | 503
 
-H11 - Backlog too deep
+H11 - Backlog too deep（未処理が溜まり過ぎている）
 ----------------------
 
 <div class="callout" markdown="1">
 You can read about the Backlog Too Deep error in more depth in [the article devoted to it](backlog-too-deep).
+「Backlog Too Deep」のエラーに関しては、[これに特化した記事](backlog-too-deep)があり、より詳しく読むことが出来ます。
 </div>
 
 There are too many HTTP requests in your backlog.  Increasing your dynos is the usual solution.
+未処理のHTTPリクエストがたくさんあることを示しています。dynoを増やすことが通常の解決方法となります。
+
 
     2010-10-06T21:51:07-07:00 heroku[router]: Error H11 (Backlog too deep) -> GET myapp.heroku.com/ web=web.1 queue=51 wait=0ms service=0ms bytes=0
     2010-10-06T21:51:07-07:00 heroku[nginx]: GET / HTTP/1.1 | 75.36.147.245 | 8132 | http | 503
 
-H12 - Request timeout
+H12 - Request timeout（リクエストタイムアウト）
 ---------------------
 
 <div class="callout" markdown="1">
 For more information on request timeouts (including recommendations for resolving them), take a look at [our article on the topic](request-timeout).
+リクエストタイムアウトについてのより詳しい情報（推奨の解決策を含む）は、[このトピックに関する記事](request-timeout)を参照して下さい。
 </div>
 
 An HTTP request took longer than 30 seconds to complete.  In the example below, a Rails app takes 37 seconds to render the page; the HTTP router returns a 503 prior to Rails completing its request cycle, but the Rails process continues and the completion message shows after the router message. 
+HTTPリクエストが、完了するのに30秒以上掛かっています。下記の例では、Railsのアプリケーションがページをレンダーするのに37秒要しています。Railsがリクエストのサイクルを完了させるより前に、HTTPルーターが503のエラーを返しています。ですが、Railsのプロセスは流れ続けているので、ルーターがエラーメッセージを返した後で、完了のメッセージが表示されています。
 
     2010-10-06T21:51:07-07:00 app[web.2]: Processing PostController#list (for 75.36.147.245 at 2010-10-06 21:51:07) [GET]
     2010-10-06T21:51:08-07:00 app[web.2]: Rendering template within layouts/application
@@ -45,10 +50,12 @@ An HTTP request took longer than 30 seconds to complete.  In the example below, 
     2010-10-06T21:51:37-07:00 heroku[nginx]: GET / HTTP/1.1 | 75.36.147.245 | 8132 | http | 503
     2010-10-06T21:51:42-07:00 app[web.2]: Completed in 37400ms (View: 27, DB: 21) | 200 OK [http://myapp.heroku.com/]
 
-H13 - Connection closed without response
+H13 - Connection closed without response（レスポンス無しでコネクションがクローズ）
 ----------------------------------------
 
 This is an edge case that appears far more rarely than the other errors. There are certain malfunctioning binary gems and other cases where your web process accepts the connection, but then closes the socket without writing anything to it.
+
+このエラーは、他のエラーよりも発生する機会がレアなエッジケースです。Gemに何かしらの機能不全があるケースと、webプロセスがコネクションを受け入れるものの、何も書き込みを行わずにソケットをクローズさせるような他のケースが存在します。
 
     2010-10-06T21:51:37-07:00 heroku[router]: Error H13 (Connection closed without response) -> GET myapp.heroku.com/ web=web.2 queue=0 wait=0ms service=173ms bytes=0
     2010-10-06T21:51:37-07:00 heroku[nginx]: GET / HTTP/1.1 | 75.36.147.245 | 8132 | http | 503
