@@ -60,29 +60,34 @@ This is an edge case that appears far more rarely than the other errors. There a
     2010-10-06T21:51:37-07:00 heroku[router]: Error H13 (Connection closed without response) -> GET myapp.heroku.com/ web=web.2 queue=0 wait=0ms service=173ms bytes=0
     2010-10-06T21:51:37-07:00 heroku[nginx]: GET / HTTP/1.1 | 75.36.147.245 | 8132 | http | 503
 
-H14 - No web processes running
+H14 - No web processes running（webプロセスが実行されていない）
 -----------------------------
 
-This is most likely the result of scaling your web processes down to zero dynos. To fix it, scale your web process to 1 or more dynos: 
+This is most likely the result of scaling your web processes down to zero dynos. To fix it, scale your web process to 1 or more dynos:
+これは、ほとんどの場合、webプロセスをゼロdynoまで落としてしまった結果によります。このエラーを回避するには、webプロセスを1、または以上のdynoへ増やすことです。 
 
     $ heroku ps:scale web=1
 
 Use the `heroku ps` command to determine the state of your web processes.
+`heroku ps`コマンドを使い、webプロセスの状態を決定して下さい。
 
-H15 - Idle connection
+H15 - Idle connection（使用されていないコネクション）
 --------------------
 
 The idle connection error is logged when a request is [terminated due to 55 seconds of inactivity](request-timeout).
+Idle connectionのエラーは、リクエストが [55秒の活動無しにより終了された時に](request-timeout)、ログに書かれます。
 
-H16 - Redirect to herokuapp.com
+H16 - Redirect to herokuapp.com（herokuapp.comへのリダイレクト）
 -----------------------------
 
 Apps on Cedar's [HTTP routing stack](http-routing#the_herokuappcom_http_stack) use the herokuapp.com domain.  Requests made to a Cedar app at its deprecated heroku.com domain will be redirected to the correct herokuapp.com address and this redirect message will be inserted into the app's logs.
+Cdear上のアプリケーションは、
 
-H17 - Poorly formatted HTTP response
+H17 - Poorly formatted HTTP response（貧相にフォーマットされたHTTPレスポンス）
 ----------------------------------
 
 This error message is logged when the routing mesh detects a malformed HTTP response coming from a dyno.
+このエラーメッセージは、routing meshが不正なHTTPレスポンスをdynoから検出した場合に、ログに書き込まれます。
 
 H18 - Request Interrupted
 -----------------------
