@@ -62,8 +62,7 @@ H14 - No web processes running（webプロセスが実行されていない）
 H15 - Idle connection（使用されていないコネクション）
 --------------------
 
-The idle connection error is logged when a request is [terminated due to 55 seconds of inactivity](request-timeout).
-Idle connectionのエラーは、リクエストが [55秒の活動無しにより終了された時に](request-timeout)、ログに書かれます。
+Idle connectionのエラーは、リクエストが [アクティブでは無い状態が55秒間続き、終了された時に](request-timeout)、ログに書かれます。
 
 H16 - Redirect to herokuapp.com（herokuapp.comへのリダイレクト）
 -----------------------------
@@ -71,17 +70,18 @@ H16 - Redirect to herokuapp.com（herokuapp.comへのリダイレクト）
 Apps on Cedar's [HTTP routing stack](http-routing#the_herokuappcom_http_stack) use the herokuapp.com domain.  Requests made to a Cedar app at its deprecated heroku.com domain will be redirected to the correct herokuapp.com address and this redirect message will be inserted into the app's logs.
 Cdear上のアプリケーションは、
 
-H17 - Poorly formatted HTTP response（貧相にフォーマットされたHTTPレスポンス）
+
+
+
+H17 - Poorly formatted HTTP response（不正にフォーマットされたHTTPレスポンス）
 ----------------------------------
 
-This error message is logged when the routing mesh detects a malformed HTTP response coming from a dyno.
 このエラーメッセージは、routing meshが不正なHTTPレスポンスをdynoから検出した場合に、ログに書き込まれます。
 
 H18 - Request Interrupted（リクエストの中断）
 -----------------------
 
-Either the client socket or backend (your app's web process) socket was closed before the backend returned an HTTP response.  The `sock` field in the log has the value `client` or `backend` depending on which socket was closed.
-バックエンドがHTTPレスポンスを返すより前に、クライアントのソケット、またはバックエンド（アプリケーションのwebプロセス）のソケットが、クローズされました。ログの中の`sock`フィールドが、どちらのソケットがクローズしたかにより`client`、または`backend`の値を出力していた場合
+バックエンドがHTTPレスポンスを返すより前に、クライアントのソケット、またはバックエンド（アプリケーションのwebプロセス）のソケットが、クローズされました。ログの中の`sock`フィールドに、どちらのソケットがクローズしたかにより`client`、または`backend`の値が出力されます。
 
 
 H19 - Backend connection timeout（バックエンドコネクションのタイムアウト）
