@@ -81,35 +81,29 @@ H17 - Poorly formatted HTTP response（不正にフォーマットされたHTTP�
 H18 - Request Interrupted（リクエストの中断）
 -----------------------
 
-バックエンドがHTTPレスポンスを返すより前に、クライアントのソケット、またはバックエンド（アプリケーションのwebプロセス）のソケットが、クローズされました。ログの中の`sock`フィールドに、どちらのソケットがクローズしたかにより`client`、または`backend`の値が出力されます。
+バックエンドがHTTPレスポンスを返すより前に、クライアントのソケット、またはバックエンド（アプリケーションのwebプロセス）のソケットがクローズされています。ログの中の`sock`フィールドに、どちらのソケットがクローズしたかにより`client`、または`backend`の値が出力されます。
 
 
 H19 - Backend connection timeout（バックエンドコネクションのタイムアウト）
 ------------------------------
 
-The routing mesh received a connection timeout error after 5 seconds attempting to open a socket to your web process.  This is usually a symptom of your app being overwhelmed and failing to accept new connections in a timely manner.  If you have multiple dynos, the routing mesh will retry multiple dynos before logging H19 and serving a standard error page.
-
-routing meshが、ソケットをwebプロセスへオープンしようと試みた後、５秒経過すると、コネクションタイムアウトのエラーを受信します。これは、たいていアプリケーションが度を超え、新たなコネクションをタイムリーに取得することが失敗している兆候となります。もし、複数のdynoを管理しているのであれば、routing meshは、H19のエラーをログに書き込み、標準のエラーページを返すより前に複数のdynoをリトライしようとします。
+routing meshが、ソケットをwebプロセスへオープンしようと試みたものの、５秒経過してしまうと、コネクションタイムアウトのエラーを受信します。これは、たいていアプリケーションが度を越えてしまい、新たなコネクションをタイムリーに取得することに失敗している兆候となります。もし、複数のdynoを使用しているのであれば、routing meshは、H19のエラーをログに書き込み、標準のエラーページを返すより前に複数のdynoへリトライしようとします。
 
     2010-10-06T21:51:07-07:00 heroku[router]: Error H19 (Backend connection timeout) -> GET myapp.heroku.com/ dyno=web.1 queue= wait= service= status=503 bytes=
 
 H20 - App boot timeout（アプリケーション起動のタイムアウト）
 ---------------------
 
-The router will enqueue requests for 75 seconds while waiting for starting processes to reach an "up" state. If after 75 seconds, no web processes have reached an "up" state, the router logs H20 and serves a standard error page.
-ルーターは、"up"の状態に達するまでプロセスを開始するのを待つ一方、75秒間、リクエストをキューに追加して行きます。もし75秒後、webプロセスが"up"の状態に達しなければ、ルータはH20のエラーをログに書き込み、標準のエラーページをを返します。
+ルーターは、"up"状態に達するためにプロセスが開始されるのを待つ一方、75秒間、リクエストをキューに追加して行きます。もし75秒後、webプロセスが"up"状態に達しなければ、ルータはH20のエラーをログに書き込み、標準のエラーページをを返します。
 
     2010-10-06T21:51:07-07:00 heroku[router]: Error H20 (App boot timeout) -> GET myapp.heroku.com/ dyno= queue= wait=75000ms service= status=503 bytes=
 
-<div class="note" markdown="1">The Ruby on Rails [asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html) can sometimes fail to run during [git push](git), and will instead attempt to run when your app’s [dynos](dynos) boot. Since the Rails asset pipeline is a slow process, this can cause H20 boot timeout errors.</div>
-
-<div class="note" markdown="1">Ruby on Railsの[アセットパイプライン](http://guides.rubyonrails.org/asset_pipeline.html)は、時々[git push](git)の際に実行に失敗します。アプリケーションの[dyno](dynos)が起動している時に代わりに実行しようと試みます。Railsのアセットパイプラインはスローなプロセスなので、H20の起動のタイムアウトエラーの原因となることがあります。</div>
+<div class="note" markdown="1">Ruby on Railsの[アセットパイプライン](http://guides.rubyonrails.org/asset_pipeline.html)は、時々[git push](git)の際に実行に失敗し、代わりにアプリケーションの[dyno](dynos)が起動する時に実行しようと試みます。Railsのアセットパイプラインはスローなプロセスなので、H20の起動のタイムアウトエラーの原因となることがあります。</div>
 
 H80 - Maintenance mode（メンテナンスモード）
 ----------------------
 
-This is not an error, but we give it a code for the sake of completeness.  Note the log formatting is the same but without the word "Error".
-これは、エラーではありませんが、完全性を保つために、エラーコードを返します。ログの出力フォーマットは同じですが、"Error"という単語が含まれていません。
+これはエラーではありませんが、完全性を保つために、エラーコードを返します。ログの出力フォーマットは同じですが、"Error"という単語が含まれていないことに気がついて下さい。
 
     2010-10-06T21:51:07-07:00 heroku[router]: H80 (Maintenance mode) -> GET myapp.heroku.com/ web=none queue=0 wait=0ms service=0ms bytes=0
     2010-10-06T21:51:07-07:00 heroku[nginx]: GET / HTTP/1.1 | 75.36.147.245 | 8132 | http | 503
@@ -117,10 +111,8 @@ This is not an error, but we give it a code for the sake of completeness.  Note 
 H99 - Platform error（プラットフォームのエラー）
 --------------------
 
-<div class="callout" markdown="1">H99 is the only error that is caused by the Heroku platform.</div>
 <div class="callout" markdown="1">H99のエラーは、Herokuのプラットフォームが原因で発生する唯一のエラーです。</div>
 
-This indicates an internal error in the Heroku platform.  Unlike all of the other errors which will require action from you to correct, this one does not require action from you.  Try again in a minute, or check [the status site](http://status.heroku.com/).
 これは、Herokuのプラットフォームにおける内部エラーを示しています。修正を求められるその他のエラーとは反し、特別なアクションは要求されません。再度、すぐにトライしてみて下さい。または、[ステータスサイト](http://status.heroku.com/)を確認して下さい。
 
     2010-10-06T21:51:07-07:00 heroku[router]: Error H99 (Platform error) -> GET myapp.heroku.com/ web=none queue=0 wait=0ms service=0ms bytes=0
@@ -129,9 +121,7 @@ This indicates an internal error in the Heroku platform.  Unlike all of the othe
 R10 - Boot timeout（起動のタイムアウト）
 ------------------
 
-A web process took longer than 60 seconds to bind to its assigned `$PORT`. This error is often caused by a process being unable to reach an external resource, such as a database.
-webプロセスが、代入された`$PORT`へバインドするのに60秒より長く要したことで発生します。
-このエラーは、しばしばデーターベースのような外部のリソースへ接続出来なかったことが原因で発生します。
+webプロセスが、代入された`$PORT`へバインドするのに60秒より長く時間を要しています。このエラーは、しばしばデーターベースのような外部のリソースへ接続出来なかったことが原因で発生します。
 
     2011-05-03T17:31:38+00:00 heroku[web.1]: State changed from created to starting
     2011-05-03T17:31:40+00:00 heroku[web.1]: Starting process with command: `thin -p 22020 -e production -R /home/heroku_rack/heroku.ru start`
@@ -143,7 +133,6 @@ webプロセスが、代入された`$PORT`へバインドするのに60秒よ�
 R11 - Bad bind（悪いバインド）
 ---------------
 
-A process performed an incorrect TCP socket bind. This error is often caused by binding to a port other than the assigned `$PORT`. It can also be caused by binding to an interface other than `0.0.0.0` or `*`.
 プロセスが、不正なTCPソケットのバインドで動作しています。このエラーは、代入された`$PORT`以外のポートへバインドされたことにより、しばしば発生するエラーです。`0.0.0.0`、または`*`以外のインターフェースへバインドされたことによっても発生します。
 
     2011-05-03T17:38:16+00:00 heroku[web.1]: Starting process with command: `bundle exec ruby web.rb -e production`
@@ -159,8 +148,7 @@ A process performed an incorrect TCP socket bind. This error is often caused by 
 R12 - Exit timeout（終了時のタイムアウト）
 ------------------
 
-A process failed to exit within 10 seconds of being sent a SIGTERM indicating that it should stop. The process is sent SIGKILL to force an exit.
-プロセスは、10秒後、。SIGKILL
+停止信号を出すSIGTERMが送信されている10秒の間で、プロセスが終了に失敗しています。プロセスを強制終了するために、SIGKILLが送信されています。
 
     2011-05-03T17:40:10+00:00 app[worker.1]: Working
     2011-05-03T17:40:11+00:00 heroku[worker.1]: Stopping process with SIGTERM
@@ -174,7 +162,6 @@ A process failed to exit within 10 seconds of being sent a SIGTERM indicating th
 R13 - Attach error（アタッチのエラー）
 ------------------
 
-A process started with `heroku run` failed to attach to the invoking client.
 `heroku run`で起動するプロセスが、呼び出し側のクライアントへ接続（アタッチ）に失敗しています。
 
     2011-06-29T02:13:29+00:00 app[run.3]: Awaiting client
@@ -185,9 +172,7 @@ A process started with `heroku run` failed to attach to the invoking client.
 R14 - Memory quota exceeded（メモリー割当の超過）
 ----------------------------
 
-A process requires memory in excess of its [512MB quota](dynos#memory-behavior). If this error occurs, the process will [page to swap space](http://en.wikipedia.org/wiki/Paging) to continue running, which may cause degraded process performance.
-プロセスが、[割り当てられた512MB](dynos#memory-behavior)を越えるメモリー量を要求しています。このエラーが発生した場合、実行し続けるために、プロセスは[スワッップ領域へページング](http://en.wikipedia.org/wiki/Paging)されます。
-
+プロセスが、[割り当てられた512MB](dynos#memory-behavior)を越えるメモリー量を要求しています。このエラーが発生した場合、実行し続けるために、プロセスは[スワッップ領域へページング](http://en.wikipedia.org/wiki/Paging)されます。このことは、プロセスのパフォーマンスを低下させる原因ともなります。
 
     2011-05-03T17:40:10+00:00 app[worker.1]: Working
     2011-05-03T17:40:10+00:00 heroku[worker.1]: Process running mem=528MB(103.3%)
@@ -197,8 +182,7 @@ A process requires memory in excess of its [512MB quota](dynos#memory-behavior).
 R15 - Memory quota vastly exceeded（メモリー割当の大幅な超過）
 ---------------------------------
 
-A processes requires vastly more memory than its [512MB quota](dynos#memory-behavior) and is consuming excessive swap space. If this error occurs, the process will be killed by the platform.
-プロセスが [割り当てられた512MB](dynos#memory-behavior)を大幅に越えるメモリー量を必要としていて、かつ、大幅にスワップ領域を消費しています。もし、このエラーが発生する場合は、プロセスがプラットフォームにより強制終了されます。
+プロセスが、[割り当てられた512MB](dynos#memory-behavior)を大幅に越えるメモリー量を必要としていて、かつ、大幅にスワップ領域を消費しています。もし、このエラーが発生した場合、プロセスがプラットフォームにより強制終了されます。
 
     2011-05-03T17:40:10+00:00 app[worker.1]: Working
     2011-05-03T17:40:10+00:00 heroku[worker.1]: Process running mem=2565MB(501.0%)
@@ -209,8 +193,7 @@ A processes requires vastly more memory than its [512MB quota](dynos#memory-beha
 R16 – Detached（デタッチされている）
 -------------
 
-An attached process is continuing to run after being sent `SIGHUP` when its external connection was closed. This is usually a mistake, though some apps might want to do this intentionally.
-外部との接続がクローズされ、`SIGHUP`が送信された後、アタッチされたプロセスが実行され続けています。いくつかのアプリケーションでは、意図的にこの動作を行いたいでしょうが、これは大抵の場合、間違いで起きています。
+外部との接続がクローズされ、`SIGHUP`が送信された後にも関わらず、アタッチされたプロセスが実行され続けています。いくつかのアプリケーションでは、意図的にこの動作を行いたいでしょうが、大抵の場合、これは間違いで起きています。
 
     2011-05-03T17:32:03+00:00 heroku[run.1]: Awaiting client
     2011-05-03T17:32:03+00:00 heroku[run.1]: Starting process with command `bash`
@@ -222,7 +205,6 @@ An attached process is continuing to run after being sent `SIGHUP` when its exte
 L10 - Drain buffer overflow（バッファのオーバーフローをドレイン（排出）している）
 ---------------------------
 
-A Logplex drain could not send logs to its destination fast enough to keep up with the volume of logs generated by the application and Logplex has been forced to discard some messages. You will need to investigate reducing the volume of logs generated by your application (e.g. condense multiple logs lines into a smaller, single-line entry) or use a different drain destination that can keep up with the log volume you are producing.
 Logplexのドレインが、アプリケーションによって生成されるログの量について行けておらず、出力先にログを送れていません。Logplexは、いくつかのメッセージを破棄するよう強制されている状態です。アプリケーションによって生成されるログの量を減らすよう調査する必要があります。（例えば、複数行に出力されるログを、より小さな単一行のログへ圧縮する等）または、生成されるログの量に追いついて行ける別のドレイン（排出）先を使う必要があります。
 
     2011-05-03T17:40:10+00:00 heroku[logplex]: L10 (Drain buffer overflow) -> This drain dropped 1101 messages since 2011-05-03T17:35:00+00:00
@@ -231,8 +213,6 @@ Logplexのドレインが、アプリケーションによって生成される�
 L11 - Tail buffer overflow（バッファのオーバーフローをテイル（追跡）している）
 --------------------------
 
-A heroku logs --tail session cannot keep up with the volume of logs generated by the application or log channel, and Logplex has discarded some log lines necessary to catch up. To avoid this error you will need run the command on a faster internet connection (increase the rate at which you can receive logs) or you will need to modify your application to reduce the logging volume (decrease the rate at which logs are generated).
-
-Herokuのログ --アプリケーション、またはログのチャンネルが生成するログの量にテイル（追跡）のセッションがついて行けていません。Logplexが追いつこうと、いくつかのログを破棄している状態です。このエラーを回避するには、より高速なインターネット接続（ログを受信出来るレートまで増やして下さい）でコマンドを実行する必要があるでしょう。または、ログの量（ログが生成される割合を減らして下さい）を減らすようアプリケーションを改修する必要があるでしょう。
+Herokuのログ --アプリケーション、またはログのチャンネルが生成するログの量にテイル（追跡）のセッションがついて行けていません。Logplexが追いつこうと、いくつかのログを破棄している状態です。このエラーを回避するには、より高速なインターネット接続（ログを全て受信出来るレートまで増やして下さい）でコマンドを実行する必要があるでしょう。または、ログの量（ログが生成される割合を減らして下さい）を減らすようアプリケーションを改修する必要があるでしょう。
 
     2011-05-03T17:40:10+00:00 heroku[logplex]: L11 (Tail buffer overflow) -> This tail session dropped 1101 messages since 2011-05-03T17:35:00+00:00
