@@ -68,10 +68,8 @@ H16 - Redirect to herokuapp.com（herokuapp.comへのリダイレクト）
 -----------------------------
 
 Apps on Cedar's [HTTP routing stack](http-routing#the_herokuappcom_http_stack) use the herokuapp.com domain.  Requests made to a Cedar app at its deprecated heroku.com domain will be redirected to the correct herokuapp.com address and this redirect message will be inserted into the app's logs.
-Cdear上のアプリケーションは、
 
-
-
+Cdearの[HTTP routing stack](http-routing#the_herokuappcom_http_stack)上にあるアプリケーションは、herokuapp.comのドメインを使用しています。Cedar上のアプリケーションへのリクエストが、過去にHerokuが使用していたheroku.comドメインであった場合、herokuapp.comの正しいアドレスへリダイレクトされ、アプリケーションのログへリダイレクトのメッセージが書き込まれます。
 
 H17 - Poorly formatted HTTP response（不正にフォーマットされたHTTPレスポンス）
 ----------------------------------
