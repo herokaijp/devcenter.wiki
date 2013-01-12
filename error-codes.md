@@ -1,4 +1,4 @@
-アプリケーションでエラーが発生した場合、Herokuは常にHTTPステータスコードが503の標準的なエラーページを表示させます。しかしながら、裏に潜むエラーをデバッグ出来るように、Herokuは、カスタムエラーの情報をログへ追記します。エラーの種類毎にエラーコードが存在し、HTTPのエラーはH、ランタイムのエラーはR、ログに関するエラーはLから始まります。
+アプリケーションでエラーが発生した場合、Herokuは常にHTTPステータスコードが503の標準的なエラーページを表示させます。しかしながら、裏に潜むエラーをデバッグ出来るよう、Herokuはカスタムエラーの情報をログへ追記します。エラーの種類毎にエラーコードが存在し、HTTPのエラーはH、ランタイムのエラーはR、ログに関するエラーはLから始まります。
 
 
 H10 - App crashed（アプリケーションのクラッシュ）
@@ -18,7 +18,7 @@ H11 - Backlog too deep（未処理が溜まり過ぎている）
 ----------------------
 
 <div class="callout" markdown="1">
-「Backlog Too Deep」のエラーに関しては、[これに特化した記事](backlog-too-deep)があり、より詳しく読むことが出来ます。
+「Backlog Too Deep」のエラーに関しては、<a href="/herokaijp/devcenter/wiki/backlog-too-deep">これに特化した記事</a>があり、より詳しく読むことが出来ます。
 </div>
 
 未処理のHTTPリクエストがたくさんあることを示しています。dynoを増やすことが一般的な解決方法となります。
@@ -30,7 +30,7 @@ H12 - Request timeout（リクエストタイムアウト）
 ---------------------
 
 <div class="callout" markdown="1">
-リクエストタイムアウトについてのより詳しい情報（推奨の解決策を含む）は、[このトピックに関する記事](request-timeout)を参照して下さい。
+リクエストタイムアウトについてのより詳しい情報（推奨の解決策を含む）は、<a href="/herokaijp/devcenter/wiki/request-timeout">このトピックに関する記事</a>を参照して下さい。
 </div>
 
 HTTPリクエストが、完了するのに30秒以上掛かっています。下記の例では、Railsのアプリケーションがページをレンダーするのに37秒要しています。Railsがリクエストのサイクルを完了させるより前に、HTTPルーターが503のエラーを返しています。ですが、Railsのプロセスは流れ続けているので、ルーターがエラーメッセージを返した後で、正常終了のメッセージが表示されています。
@@ -67,8 +67,6 @@ Idle connectionのエラーは、リクエストが [アクティブでは無い
 H16 - Redirect to herokuapp.com（herokuapp.comへのリダイレクト）
 -----------------------------
 
-Apps on Cedar's [HTTP routing stack](http-routing#the_herokuappcom_http_stack) use the herokuapp.com domain.  Requests made to a Cedar app at its deprecated heroku.com domain will be redirected to the correct herokuapp.com address and this redirect message will be inserted into the app's logs.
-
 Cdearの[HTTP routing stack](http-routing#the_herokuappcom_http_stack)上にあるアプリケーションは、herokuapp.comのドメインを使用しています。Cedar上のアプリケーションへのリクエストが、過去にHerokuが使用していたheroku.comドメインであった場合、herokuapp.comの正しいアドレスへリダイレクトされ、アプリケーションのログへリダイレクトのメッセージが書き込まれます。
 
 H17 - Poorly formatted HTTP response（不正にフォーマットされたHTTPレスポンス）
@@ -85,18 +83,18 @@ H18 - Request Interrupted（リクエストの中断）
 H19 - Backend connection timeout（バックエンドコネクションのタイムアウト）
 ------------------------------
 
-routing meshが、ソケットをwebプロセスへオープンしようと試みたものの、５秒経過してしまうと、コネクションタイムアウトのエラーを受信します。これは、たいていアプリケーションが度を越えてしまい、新たなコネクションをタイムリーに取得することに失敗している兆候となります。もし、複数のdynoを使用しているのであれば、routing meshは、H19のエラーをログに書き込み、標準のエラーページを返すより前に複数のdynoへリトライしようとします。
+routing meshが、ソケットをwebプロセスへオープンしようと試みたものの、５秒経過してしまうと、コネクションタイムアウトのエラーを受信します。これは、たいていアプリケーションが処理出来る度を越えてしまっており、新たなコネクションをタイムリーに取得することに失敗している兆候となります。もし、複数のdynoを使用しているのであれば、routing meshは、H19のエラーをログに書き込み、標準のエラーページを返すより前に複数のdynoへリトライしようとします。
 
     2010-10-06T21:51:07-07:00 heroku[router]: Error H19 (Backend connection timeout) -> GET myapp.heroku.com/ dyno=web.1 queue= wait= service= status=503 bytes=
 
 H20 - App boot timeout（アプリケーション起動のタイムアウト）
 ---------------------
 
-ルーターは、"up"状態に達するためにプロセスが開始されるのを待つ一方、75秒間、リクエストをキューに追加して行きます。もし75秒後、webプロセスが"up"状態に達しなければ、ルータはH20のエラーをログに書き込み、標準のエラーページをを返します。
+ルーターは、"up"状態に達するまでプロセスが開始されるのを待つ一方、75秒間、リクエストをキューに追加して行きます。もし75秒後、webプロセスが"up"状態に達しなければ、ルータはH20のエラーをログに書き込み、標準のエラーページをを返します。
 
     2010-10-06T21:51:07-07:00 heroku[router]: Error H20 (App boot timeout) -> GET myapp.heroku.com/ dyno= queue= wait=75000ms service= status=503 bytes=
 
-<div class="note" markdown="1">Ruby on Railsの[アセットパイプライン](http://guides.rubyonrails.org/asset_pipeline.html)は、時々[git push](git)の際に実行に失敗し、代わりにアプリケーションの[dyno](dynos)が起動する時に実行しようと試みます。Railsのアセットパイプラインはスローなプロセスなので、H20の起動のタイムアウトエラーの原因となることがあります。</div>
+<div class="note" markdown="1">Ruby on Railsの<a href="http://guides.rubyonrails.org/asset_pipeline.html">アセットパイプライン</a>は、時々<a href="/herokaijp/devcenter/wiki/git">git push</a>の際に実行に失敗し、代わりにアプリケーションの<a href="/herokaijp/devcenter/wiki/dynos">dyno</a>が起動する際に実行しようと試みます。Railsのアセットパイプラインはスローなプロセスなので、H20の起動のタイムアウトエラーの原因となることがあります。</div>
 
 H80 - Maintenance mode（メンテナンスモード）
 ----------------------
@@ -128,7 +126,7 @@ webプロセスが、代入された`$PORT`へバインドするのに60秒よ�
     2011-05-03T17:32:40+00:00 heroku[web.1]: Process exited
     2011-05-03T17:32:41+00:00 heroku[web.1]: State changed from starting to crashed
 
-R11 - Bad bind（悪いバインド）
+R11 - Bad bind（誤ったバインド）
 ---------------
 
 プロセスが、不正なTCPソケットのバインドで動作しています。このエラーは、代入された`$PORT`以外のポートへバインドされたことにより、しばしば発生するエラーです。`0.0.0.0`、または`*`以外のインターフェースへバインドされたことによっても発生します。
@@ -211,6 +209,6 @@ Logplexのドレインが、アプリケーションによって生成される�
 L11 - Tail buffer overflow（バッファのオーバーフローをテイル（追跡）している）
 --------------------------
 
-Herokuのログ --アプリケーション、またはログのチャンネルが生成するログの量にテイル（追跡）のセッションがついて行けていません。Logplexが追いつこうと、いくつかのログを破棄している状態です。このエラーを回避するには、より高速なインターネット接続（ログを全て受信出来るレートまで増やして下さい）でコマンドを実行する必要があるでしょう。または、ログの量（ログが生成される割合を減らして下さい）を減らすようアプリケーションを改修する必要があるでしょう。
+Herokuのログ --アプリケーション、またはログのチャンネルが生成するログの量にテイル（追跡）のセッションがついて行けていません。Logplexが追いつこうと、いくつかのログを破棄している状態です。このエラーを回避するには、より高速なインターネット接続（ログを全て受信出来るレートまで増やして下さい）でコマンドを実行する必要があります。または、ログの量（ログが生成される割合を減らして下さい）を減らすようアプリケーションを改修する必要があります。
 
     2011-05-03T17:40:10+00:00 heroku[logplex]: L11 (Tail buffer overflow) -> This tail session dropped 1101 messages since 2011-05-03T17:35:00+00:00
