@@ -1,5 +1,8 @@
 Whenever you [deploy code](git), change a [config var](config-vars), or add or remove an [add-on resource](managing-add-ons), Heroku creates a new release and restarts your app.  You can list the history of releases, and use rollbacks to revert to prior releases for backing out of bad deploys or config changes.
 
+[コードをディプロイ](git)する際や、[環境変数](config-vars)を変更する際、または[アドオン](managing-add-ons)を追加・削除する際はいつでも、Herokuは新規リリースを作り、アプリケーションを再起動させます。リリースの履歴をリスト化することが可能ですし、実施してしまった良くないディプロや設定の変更を元に戻すために、前のリリースへ先祖帰りさせるためにロールバックを使うことが可能です。
+
+
 Release creation
 ----------------
 
