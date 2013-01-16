@@ -1,14 +1,12 @@
-Whenever you [deploy code](git), change a [config var](config-vars), or add or remove an [add-on resource](managing-add-ons), Heroku creates a new release and restarts your app.  You can list the history of releases, and use rollbacks to revert to prior releases for backing out of bad deploys or config changes.
-
-[コードをディプロイ](git)する際や、[環境変数](config-vars)を変更する際、または[アドオン](managing-add-ons)を追加・削除する際はいつでも、Herokuは新規リリースを作り、アプリケーションを再起動させます。リリースの履歴をリスト化することが可能ですし、実施してしまった良くないディプロや設定の変更を元に戻すために、前のリリースへ先祖帰りさせるためにロールバックを使うことが可能です。
+[コードをディプロイ](git)する際や、[環境変数](config-vars)を変更する際、または[アドオン](managing-add-ons)を追加・削除する際、その都度Herokuは新規リリースを作り、アプリケーションを再起動させます。リリースの履歴をリスト化することが可能ですし、実施してしまった不正なディプロイや設定の変更を元に戻すために、以前のリリースへロールバックすることも可能です。
 
 
-Release creation
+リリースの作成
 ----------------
 
-Release are named in the format `vNN`, where `NN` is an incrementing sequence number for each release.
+リリースは、`vNN`の形式で命名されます。`NN`の箇所は可変で、リリース毎にシーケンスナンバーが振られます。
 
-Releases are created whenever you deploy code.  In this example, v10 is the release created by the deploy:
+リリースは、コードをHerokuへディプロイする都度、作成されます。この例では、「v10」がディプロイによって作成されたリリースとなります。:
 
     :::term
     $ git push heroku master
@@ -17,7 +15,7 @@ Releases are created whenever you deploy code.  In this example, v10 is the rele
     -----> Launching... done, v10
            http://severe-mountain-793.herokuapp.com deployed to Heroku
 
-Release are created whenever you change config vars.  In this example, v11 is the release created by the config change:
+リリースは、環境変数を変更する場合でも、作成されます。この例では、「v11」が環境変数の変更によって作成されたリリースとなります。:
 
     :::term
     $ heroku config:add MYVAR=42
@@ -25,16 +23,16 @@ Release are created whenever you change config vars.  In this example, v11 is th
       MYVAR => 42
     Updating vars and restarting app... done, v11
 
-And releases are created whenever you add, remove, upgrade, or downgrade add-on resources.  In this example, v12 is the release created by the add-on change:
+さらに、アドオンを追加、削除、アップグレード、ダウングレードする場合にも、リリースが作成されます。この例では、「v12」がアドオンの設定変更によって作成されたリリースとなります。:
 
     :::term
     $ heroku addons:add memcache
     Adding memcache to myapp... done, v12 (free)
 
-Listing release history
+リリース履歴のリスト化
 -----------------------
 
-To see the history of releases for an app:
+アプリケーションのリリース履歴を参照するには、下記のコマンドを実行します。:
 
     :::term
     $ heroku releases
@@ -45,7 +43,7 @@ To see the history of releases for an app:
     v50   Deploy 7c35f77                  stephan@example.com   3 hours ago
     v49   Rollback to v46                 joe@example.com       2010-09-12 15:32:17 -0700
 
-To get detailed info on a release:
+リリースに関する詳細な情報を取得するには、下記のコマンドを実行します。:
 
     :::term
     $ heroku releases:info v24
@@ -57,25 +55,25 @@ To get detailed info on a release:
     Config:      MY_CONFIG_VAR => 42
                  RACK_ENV      => production
 
-Rollback
+ロールバック
 --------
 
 <div class="callout" markdown="1">
-You cannot roll back to a release which would change the state of add-ons, since this affects billing.
+アドオンの状態を変更したリリースに関しては、ロールバックすることが出来ません。これは課金に影響が発生するためです。
 </div>
 
-Use the `rollback` command to roll back to the last release:
+直近のリリースに対し、ロールバックを実行するために、`rollback`コマンドを使用して下さい。:
 
     :::term
     $ heroku rollback
     Rolled back to v51
 
-You may choose to specify another release to target:
+リリースのバージョンを詳細に指定することで、ロールバックするターゲットを選択することも可能です。:
 
     :::term
     $ heroku rollback v40
     Rolled back to v40
 
-Rolling back will create a new release which is a copy of the state of code and config vars contained in the targeted release.  The state of the database or external state held in add-ons (for example, the contents of memcache) will **not** be affected and are up to you to reconcile with the rollback.
+ロールバックは、ターゲットとなるリリースに含まれるコードの状態と環境変数をコピーした新たなリリースを作成することとなります。データベースの状態、アドオンによってを保持される外部の状態（例えば、memcacheの中身等）は、影響 **されません** 。そのため、これらをロールバックによるリリースと折り合いを付けるのは、アプリケーションの作成者に委ねられます。
 
-Running on rolled-back code is meant as a **temporary fix** to a bad deployment. If you are on rolled-back code and your slug is recompiled (for any reason other than a new deployment) your app will be moved back to running on the most recent release. Subscribing to a new add-on or adding/removing a config var will result in your slug being recompiled.
+ロールバックされたコードを実行することは、不正なディプロイに対しての **一時的な修正** を意味します。ロールバックされたコードを使用し、slugが再コンパイル（新規のディプロイ以外のいかなる理由により）された場合、アプリケーションは、一番最新のリリース上で実行されるように戻されます。新たなアドオンを追加した場合や環境変数の追加、削除を行うことが、slugを再コンパイルする結果となります。
