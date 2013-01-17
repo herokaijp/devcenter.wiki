@@ -1,13 +1,12 @@
-## Installing the Heroku CLI
+## Heroku CLIのインストール
 
-Set up your local workstation with the Heroku command-line client and the Git revision control system by installing the [Heroku Toolbelt](http://toolbelt.herokuapp.com/).
+[Heroku Toolbelt](http://toolbelt.herokuapp.com/)をインストールすることで、HerokuのコマンドラインとGitのリビジョンコントロールシステムを使い、ローカル端末をセットアップします。
 
-## Logging in
+## ログイン
 
-You will be asked to enter your Heroku credentials the first time you run a command; after the first time, your email address and an API token will be saved to `~/.netrc` for future use. For more information, see [Heroku CLI Authentication](http://devcenter.heroku.com/articles/authentication)
+初めてコマンドを実行する時、Herokuの認証情報を入力するよう尋ねられます。初回以降、EmailアドレスとAPIトークンが、今後の使用を考慮し、`~/.netrc`へ保存されます。より詳細な情報は、[Heroku CLI Authentication](authentication)を参照して下さい。
 
-It's generally a good idea to login and add your public key immediately after installing the
-heroku toolbelt so that you can use git to push or clone Heroku app repositories:
+Heroku Toolbeltをインストール後、すぐにログインし、パブリックキーを登録しておくことは、一般的に良いアイデアです。こうすることで、Herokuアプリケーションのリポジトリへプッシュしたりクローンしたりすることが可能となります。
 
     :::term
     $ heroku login
@@ -17,15 +16,16 @@ heroku toolbelt so that you can use git to push or clone Heroku app repositories
     Uploading ssh public key /Users/joe/.ssh/id_rsa.pub
 
 <div class="callout" markdown="1">
-Autoupdate was added to the Toolbelt in version 2.32.0. If you have an older version, please [reinstall the Toolbelt](https://toolbelt.heroku.com).
+自動更新機能が、Heroku Toolbeltのversion 2.32.0に追加されています。旧バージョンをお使いでしたら、[Heroku Toolbeltを再インストール](https://toolbelt.heroku.com)して下さい。
 </div>
 
-## Staying up to date
+## 最新状態を保つ
 
-The Heroku Toolbelt will automatically keep itself up to date.
+Heroku Toolbeltは、自動的に最新状態を保つようになっています。
 
-#### How it works
+#### どのように動いているのか
 
-When you run a `heroku` command, a background process will be spawned that checks a URL for the latest available version of the CLI. If a new version is found, it will be downloaded and stored in `~/.heroku/client`. This background check will happen at most once every 5 minutes.
+`heroku`コマンド実行時、バックグラウンドプロセスが生成され、利用可能なCLIの最新バージョンをチェックします。もし、新しいバージョンが見つかれば、ダウンロードが行われ、`~/.heroku/client`に保存されます。このバックグラウンドプロセスによる確認は、多くても5分に一度、発生するかしないかです。
 
-The `heroku` binary will check for updated clients in `~/.heroku/client` before loading the system-installed version.
+`Heroku`のバイナリは、システムにインストール済みのバージョンをロードする前に、`~/.heroku/client`内の更新情報を確認します。
+
