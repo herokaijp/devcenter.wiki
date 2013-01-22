@@ -1,35 +1,31 @@
-Authentication on Heroku uses one of three mechanisms,
-depending on the situation:
+Herokuにおける認証は、状況により、3つのメカニズムのいずれかを使うこととなります。:
 
-* Email and password
-* API token
-* SSH key
+* Emailとパスワード
+* APIトークン
+* SSHキー
 
-The email address and password are used by the `heroku` command
-to obtain an API token. This token is used for authentication in
-all other Heroku API requests, and can be regenerated at will
-by the user, in the heroku.com web interface. Regenerating an
-API token invalidates the current token and creates a new one.
+Emailとパスワードは、APIトークンを取得する際、`heroku`コマンドにより使用されます。
+このトークンは、その他全てのHeroku APIの認証で使用され、ユーザー側で任意に再生成することが可能です。
+これらの作業は、heroku.comのwebインタフェース上で行うことが可能です。
+APIトークンの再生成は、現在使用しているトークンを無効にし、新規のトークンとして生成されます。
 
-The SSH key is used for git push authentication. When `heroku
-login` first runs, it will register the user's existing SSH public key
-with Heroku. If no SSH key exists, `heroku login` will create one
-automatically and registers the new key.
+SSHキーは、「git push」時の認証として使われます。`heroku login`の初回実行時、
+ユーザーのSSH公開キーがHerokuへ登録されます。もし、SSHキーが存在しなければ、
+`heroku login`が、SSHキーを自動的に生成し、新規のキーとして登録します。
 
-## API token storage
 
-The Heroku command-line tool stores API tokens in the standard
-Unix file `~/.netrc`.
+## APIトークンの保管
 
-The netrc format is well-established and well-supported by
-various network tools on unix. With Heroku credentials stored in
-this file, other tools such as `curl` can access the Heroku API
-with little or no extra work.
+Herokuのコマンドラインツールは、APIトークンを標準のUnixファイルである`~/.netrc`へ保管します。
 
-### Usage examples
+この「netrc」形式のファイルは、Unix上の様々なネットワークツールで定評があり、指示され続けています。
+このファイルに保管されたHerokuの証明書を使い、`curl`のようなその他ツールは、
+ほとんど余分なことをせずに、Heroku APIにアクセスすることが可能です。
 
-Running `heroku login` (or any other `heroku` command that
-requires authentication) will create or update your`~/.netrc`:
+
+### 使用例
+
+`heroku login`（または、その他認証を要する`heroku`コマンド）を実行すると、`~/.netrc`を生成、または更新します。:
 
     :::term
     $ ls .netrc
@@ -47,35 +43,38 @@ requires authentication) will create or update your`~/.netrc`:
       password c4cd94da15ea0544802c2cfd5ec4ead324327430
     $
 
-## Authenticating with the API token
+## APIトークンでの認証
 
-Having logged in, you can use `curl` to access the Heroku API:
+ログイン後、HerokuのAPIにアクセスするために、`curl`を使用することが可能です。:
 
     :::term
     $ curl -H "Accept: application/json" -n https://api.heroku.com/apps
 
-You can also create a file `~/.curlrc`, containing extra command-line
-options for curl:
+また、curlに特別なコマンドラインオプションを追加するために、`~/.curlrc`というファイルを
+生成することも可能です。:
 
-### ~/.curlrc
+
+### 「~/.curlrc」の中身
 
     --netrc
     --header "Accept: application/json"
 
-With this file, the command is simply:
+このファイルを使えば、コマンドはシンプルに下記となります。:
 
     :::term
     $ curl https://api.heroku.com/apps
 
-### File format
 
-The file contains a list of free-form records and comments. Comments
-start with a `#` (hash) symbol and continue to the end of the line.
-Each record is of the form:
+### APIトークンが保管されているファイルの形式
+
+ファイルは、フリーフォームのレコードとコメントを含んでいます。
+コメントは、`#` (hash) シンボルで開始され、その行の終端まで続きます。
+それぞれのレコードは以下のような形式となります。:
 
     machine api.heroku.com
       login me@example.com
       password ABC123
 
-One other type of record, `macdef`, can appear in `.netrc` files, but
-it is not commonly used and is ignored by the `heroku` command.
+`macdef`というレコードが、`.netrc`ファイルに記述されることもありますが、
+`heroku`コマンドでは、一般的に使われませんし、無視されます。
+
