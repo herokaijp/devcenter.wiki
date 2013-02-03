@@ -1,0 +1,136 @@
+[New Relic Application Performance Monitoring (APM)](https://addons.heroku.com/addons/newrelic) is an [add-on](http://addons.heroku.com) for on-demand web application performance management. New Relic APM offers seamless integration with the Heroku platform, enabling immediate and automatic access to New Relic's comprehensive capabilities for monitoring, troubleshooting and tuning web applications.
+
+Adding New Relic APM to an application provides insight into:
+
+* Customer satisfaction, via real-time end user experience monitoring
+* Health and availability of your entire application, via application monitoring
+* Web server resource data for Windows and Linux, via server monitoring
+
+## Supported languages and frameworks
+
+New Relic APM is available for Ruby, Java, and Python apps. If you're using Ruby, the add-on will work with any Rack app, including Rails & Sinatra.
+
+## Standard add-on installation
+
+To install the add-on, run:
+
+    :::term
+    $ heroku addons:add newrelic:standard
+
+Installing the add-on will automatically point you to the integrated Heroku/New Relic account. The add-on automatically creates a private New Relic account, and configures access for Heroku servers. New Relic APM will begin monitoring application performance, end user experience, and server performance collected after the add-on is installed.
+    
+### Upgrading from an existing New Relic installation
+
+If New Relic APM is already installed, simply install the add-on using the steps above to upgrade.
+
+## Ruby configuration
+
+The add-on will not install the plugin or create the configuration file. These steps must be completed manually. This allows flexibility in customizing New Relic settings for your application.
+
+Add the New Relic gem to your `Gemfile`:
+
+    :::ruby
+    gem 'newrelic_rpm'
+
+After adding the gem, `bundle install` and commit your changes to `Gemfile` and `Gemfile.lock`.
+
+If you are using Unicorn, [follow these instructions](http://newrelic.com/docs/troubleshooting/im-using-unicorn-and-i-dont-see-any-data) to configure Unicorn for New Relic.
+
+[Download this file](https://raw.github.com/gist/2253296/newrelic.yml) and save it at `config/newrelic.yml`, or use the command below. You can modify this file further if you wish to tweak your New Relic configuration.
+
+    :::term
+    $ curl https://raw.github.com/gist/2253296/newrelic.yml > config/newrelic.yml
+
+### Using New Relic from a Rack app
+
+<div class="callout" markdown="1">If you are using New Relic with a standard Rails app, you do not need to follow the steps in this section.</div>
+
+When using New Relic with a non-Rails app, you need to manually install the plugin into your code repo. For example, in a Sinatra app, add the `newrelic` gem to your `Gemfile`, then add the following code to your app:
+
+    :::ruby
+    configure :production do
+      require 'newrelic_rpm'
+    end
+
+Next, specify your application environment:
+
+    :::term
+    heroku config:add RACK_ENV=production
+
+Finally, commit and push to Heroku:
+
+    :::term
+    $ git commit -m "Added New Relic Plugin"
+    $ git push heroku master
+
+### Bamboo configuration
+
+<div class="callout" markdown="1">We do not install the New Relic plugin if we detect "newrelic_rpm" gem in your Gemfile.</div>
+
+Heroku will automatically configure your Ruby app with the latest New Relic plugin on your next `git push`.  This is the same as running:
+
+    :::term
+    $  script/plugin install git://github.com/newrelic/rpm.git
+
+We autoconfigure your `config/newrelic.yml` file with the proper access keys.
+
+#### Customizing the Bamboo configuration
+
+New Relic allows you customize certain settings by editing your configuration file.  Heroku automatically writes this out, so you can't directly edit the file.  By setting certain configuration variables, you can change how the configuration file is generated.
+
+Currently we support setting a custom apdex score, enabling parameter capture, and customizing the error collector.
+
+    :::term
+    $ heroku config:add NEW_RELIC_APDEX=0.4
+    $ heroku config:add NEW_RELIC_CAPTURE_PARAMS=TRUE
+    $ heroku config:add NEW_RELIC_ERROR_COLLECTOR_ENABLED=false
+    $ heroku config:add NEW_RELIC_ERROR_COLLECTOR_CAPTURE_SOURCE=false
+    $ heroku config:add NEW_RELIC_ERROR_COLLECTOR_IGNORE_ERRORS=ActionController::RoutingError
+
+## Java configuration
+
+### Download and unzip New Relic
+
+Download the [latest Java agent](http://download.newrelic.com/newrelic/java-agent/newrelic-api/). Pick the latest agent version and download the zip file `newrelic_agent*.zip` (where * is the current version number). This zip file contains the New Relic agent jar, default config file, and API jar.
+
+Unzip into the root of your project. This will create a directory called `newrelic` in your application and add the necessary files.
+
+Push these changes to your application:
+
+    :::term
+    $ git add newrelic
+    $ git commit -m 'add newrelic'
+    $ git push heroku master
+
+### Enable the Java agent
+
+Add the following flag to your JAVA_OPTS config var on Heroku: 
+`-javaagent:newrelic/newrelic.jar`
+
+You can get the current value of your config var with:
+
+    ::: term
+    $ heroku config
+    ...
+    JAVA_OPTS             => -Xmx384m -Xss512k -XX:+UseCompressedOops
+    ...
+
+Copy the value and add the Java agent flag:
+
+    :::term
+    $ heroku config:add JAVA_OPTS='-Xmx384m -Xss512k -XX:+UseCompressedOops -javaagent:newrelic/newrelic.jar'
+    Adding config vars:
+      JAVA_OPTS => -Xmx384m -Xss512...lic/newrelic.jar
+
+## Python configuration
+
+Add one line to your `requirements.txt` in your project's root directory that says `newrelic`. Deploying your app will now install the New Relic agent.
+
+### Initialize
+
+Modify the web entry in your `Procfile` to start with `newrelic-admin run-program`. The following example runs Django with a `run_gunicorn` management command:
+
+    :::python
+    web: newrelic-admin run-program python hellodjango/manage.py run_gunicorn -b "0.0.0.0:$PORT" -w 3
+
+See the New Relic [full Python installation instructions](https://newrelic.com/docs/python/python-agent-and-heroku) for more detail, or the New Relic [Python troubleshooting tips](https://newrelic.com/docs/python/new-relic-for-python#troubleshooting) for further information. 
