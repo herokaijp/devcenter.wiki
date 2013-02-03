@@ -1,0 +1,163 @@
+[Trackman](http://www.trackman-addon.com) is an [add-on](http://addons.heroku.com/trackman) that lets you keep your error and maintenance pages within your Ruby on Rails project and hosts them for you when you deploy to Heroku.
+
+Don't spend time manually uploading and managing those pages separately:
+
+* They are part of your project and should be handled as such.
+* Keep them versioned and modify them within your project.
+* Deploy your app those pages will be synced to S3.
+* Reference the assets you already created (images/js/css) in your app.
+
+## Provisioning the add-on
+
+Trackman can be attached to a Heroku application via the  CLI:
+<div class="callout" markdown="1">
+A list of all plans available can be found [here](http://addons.heroku.com/trackman).
+</div>
+
+    :::term
+    $ heroku addons:add trackman
+    -----> Adding trackman to sharp-mountain-4005... done, v18 (free)
+
+Once Trackman has been added a `TRACKMAN_URL`, `TRACKMAN_ERROR_PAGE_URL` and a `TRACKMAN_MAINTENANCE_PAGE_URL` settings will be available in the app configuration and will contain the provisioning information needed to serve and modify all the assets related to your maintenance and error pages. This can be confirmed using the `heroku config` command.
+
+    :::term
+    $ heroku config | grep TRACKMAN
+    TRACKMAN_URL    => https://user:pass@trackman-server/resourceid
+    TRACKMAN_ERROR_PAGE_URL    => http://s3.amazon.com/trackman-bucket/app-id/path/to/your/page.html
+    TRACKMAN_MAINTENANCE_PAGE_URL    => http://s3.amazon.com/trackman-bucket/app-id/path/to/your/page.
+
+## Using with Ruby on Rails
+
+Ruby on Rails applications will need to add the following entry into their `Gemfile` specifying the Trackman client library.
+
+    :::ruby
+    gem 'trackman'
+
+Update application dependencies with bundler.
+
+    :::term
+    $ bundle install
+
+And setup Heroku's [error and maintenance page](error-pages#configure_application) config vars with `rake trackman:setup`.
+
+<div class="callout" markdown="1">
+Ruby on Rails 2.x applications should generate the required files with `./script/generate trackman` before.
+</div>
+
+    :::term
+    $ bundle exec rake trackman:setup
+    overriding the required heroku configs MAINTENANCE_PAGE_URL and ERROR_PAGE_URL
+    done! Thank you for using Trackman!
+
+<div class="note" markdown="1">
+If you already have custom maintenance or error page configs in `MAINTENANCE_PAGE_URL` or `ERROR_PAGE_URL` they will be copied to a config var of the same name with a `_bkp` suffix. 
+For example: `ERROR_PAGE_URL` will be backed up into `ERROR_PAGE_URL_bkp`.
+</div>
+
+### Scaffold your maintenance pages
+
+    :::term
+    $ rails generate trackman:controller [name]
+
+This will generate a special controller that, when on development, will create your maintenance pages for you when you execute its actions.
+Because Rails 3 can handle 500 and 404 pages dynamically, the generator also adds the required route to handle them.
+On Rails 2, it generates the 4 different static pages instead.
+
+The controller has class methods to filter the response output.  
+You can find examples on how to use them within the controller itself.
+
+
+### Deploy changes
+
+Deploy the maintenance and error pages:
+
+    :::term
+    $ git add public/503.html
+    $ git add public/503-error.html
+    $ git commit -a -m "Adding maintenance and error pages"
+    $ heroku maintenance:on
+    $ git push heroku master
+    ...
+    -----> Heroku receiving push
+    -----> Launching... done, v3
+           http://warm-frost-1289.herokuapp.com deployed to Heroku
+
+    To git@heroku.com:warm-frost-1289.git
+     * [new branch]      master -> master
+
+<div class="note" markdown="1">
+The following file conventions must be used: The maintenance page must exist at `public/503.html` and the error page at `public/503-error.html`.
+</div>
+
+### Sync assets
+
+<div class="callout" markdown="1">
+If anything goes wrong, Trackman will fail silently and will not break your app.
+</div>
+
+Trackman will sync on the boot of your application.
+
+### View changes
+
+<div class="callout" markdown="1">
+If it does not display the latest changes, make sure your browser is not using a cached version by starting a new session.
+</div>
+
+To verify the new maintenance pages, 
+you can query it from your browser.
+
+When you are done you can set maintenance back to off
+
+    :::term
+    $ heroku maintenance:off
+
+If you'd like to explicitly sync your error and maintenance pages you can manually invoke the sync task and see additional details as well.
+
+    :::term
+    $ heroku run rake trackman:sync
+
+## Testing
+
+Confirm that it all worked by doing:
+
+    :::term
+    $ heroku maintenance:on
+
+And checking your website to see your custom maintenance page. After verifying be sure to take the website off maintenance mode:
+
+    :::term
+    $ heroku maintenance:off
+
+## Migrating between plans
+
+<div class="note" markdown="1">Application owners should carefully manage the migration timing to ensure proper application function during the migration process.</div>
+
+Use the `heroku addons:upgrade` command to migrate to a new plan.
+
+    :::term
+    $ heroku addons:upgrade trackman:newplan
+    -----> Upgrading trackman:newplan to sharp-mountain-4005... done, v18 ($49/mo)
+           Your plan has been updated to: trackman:newplan
+
+## Removing the add-on
+
+Trackman can be removed via the  CLI.
+
+<div class="warning" markdown="1">This will destroy all associated data and cannot be undone!</div>
+
+    :::term
+    $ heroku addons:remove trackman
+    -----> Removing trackman from sharp-mountain-4005... done, v20 (free)
+
+You will need to manually restore any custom `MAINTENANCE_PAGE_URL` or `ERROR_PAGE_URL` config vars after removing the add-on.
+
+## Support
+
+All Trackman support and runtime issues should be submitted via on of the [Heroku Support channels](support-channels). Any non-support related issues or product feedback is welcome [here](https://github.com/SynApps/trackman/issues).
+
+## Additional resources
+
+Additional resources are available at:
+
+* [Trackman website](http://trackman-server.herokuapp.com/)
+* [Trackman on github](https://github.com/SynApps/trackman)
