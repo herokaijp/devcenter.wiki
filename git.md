@@ -28,15 +28,15 @@ Herokuへアプリケーションをプッシュする前に、ローカルのGi
      create mode 100644 app/controllers/source_file
     ...
 
-これがローカルのリポジトリとなり、`.git`ディレクトリの中に帰属します。
+これがローカルのリポジトリとなり、`.git`ディレクトリの中に帰属することとなります。
 この段階では、何かがどこかへ送られるようなことはありません。
-そのため、Herokuへコードをデプロイするために、リモートのリポジトリを作成し、プッシュする必要があります。
+そのため、Herokuへコードをデプロイするためには、リモートのリポジトリを作成し、プッシュする必要があります。
 
 Herokuのリモートリポジトリを作成する
 -----------------
 
-[Gitリモート](http://progit.org/book/ch2-5.html)は、リモートリポジトリへの参照です。
-これらをいくつも管理することが出来ますが、今回は、Herokuへのリモートにフォーカスしてみたいと思います。
+[Gitリモート](http://progit.org/book/ch2-5.html)は、リモートリポジトリに関する参考文献です。
+リモートリポジトリはいくつも管理することが出来ますが、今回は、Herokuへのリモートにフォーカスしてみたいと思います。
 `heroku create`コマンドは、Heroku上に新規のアプリケーションを作成します。
 その際、アプリケーションのソースを受信するために使われるGitリモートも実行されます。
 
@@ -53,46 +53,28 @@ Herokuのリモートリポジトリを作成する
     heroku     git@heroku.com:falling-wind-1624.git (fetch)
     heroku     git@heroku.com:falling-wind-1624.git (push)
 
-You can also take an existing Git repo and add a remote using the git URL provided
-when you created your app.  You may need to do this to associate a Git repo with an existing application.  The `heroku git:remote` command will add this remote for you based on your applications git url.
-
-既存のGitリポジトリをテイクし、リモートをアドすることも出来ます。
-アプリケーションをクリエートした際に、与えられるGitのURLを使うことで。
-これを実行する必要があります。Gitリポと実存するアプリケーションを連携させるためにも。
-`heroku git:remote`コマンドは、このリモートをアプリケーションのGit URLへ
-リモートを追加します。
-
+既存のGitリポジトリから、アプリケーションをクリエートした際に、与えられるGitのURLを使うことで、
+リモートリポジトリを追加することも出来ます。
+Gitのリポジトリと実存するアプリケーションを連携させるためにも、これを実行する必要があるでしょう。
+`heroku git:remote`コマンドは、アプリケーションのGitのURLに基づいたリモートリポジトリを追加します。
 
     :::term
     $ heroku git:remote -a falling-wind-1624
     Git remote heroku added.
 
-The remote is named `heroku` in this example, but you can name the remote
-anything you want by passing `-r other_remote_name`.  You may find it easier to follow the examples if you stick to using the `heroku` remote rather than using one with a different name.
-
 この例では、リモートを`heroku`と命名していますが、`-r other_remote_name`を実行することで、
 リモートの名称を好きなように変更することが出来ます。異なる名称を使ってリモートを実行するより、
 `heroku`を使ってリモートすることに慣れているのであれば、この例の通り実行する方が易しく感じると思います。
-
-
-There is one special remote name: `origin`, which is the default for pushes.
-Using origin as the remote name will allow you to type just `git push` instead
-of `git push heroku`, but we recommend using an explicitly named remote.
 
 1つだけ特別なリモート名：`origin`が存在します。プッシュ時のデフォルト値となります。
 `origin`をリモート名として使うことで、`git push heroku`の代わりに、`git push`とだけ
 タイプすることが許可されます。ですが、我々としては、明示的にリモート名を指定することを推奨しています。
 
-
-Deploying code
 コードをディプロイする
 --------------
 
-Your Heroku app starts with a blank repository - it has no branches and no
-code. So the first time you deploy, you'll need to specify a remote branch to
-push to:
-
-アプリケーションを作成した当初は、空のリポジトリから始まることでしょう。つまり、ブランチやコードが存在しない状態です。
+アプリケーションを作成した当初は、空のリポジトリから始まることになります。
+つまり、ブランチやコードが存在しない状態です。
 最初のデプロイでは、リモートのブランチをプッシュする先を明示する必要があります。
 
     :::term
@@ -100,14 +82,9 @@ push to:
     updating 'refs/heads/master'
     ...
 
-This will push your code to the heroku remote, created earlier.  Branches pushed to Heroku other than `master` will be ignored by this command.  If you're
-working out of another branch locally, you can either merge to master before
-pushing, or specify that you want to push your local branch to a remote master.
-To push a branch other than master, use this syntax:
-
-このコマンドは、コードを初期段階で作成されたHerokuのリモートへプッシュすることとなります。
+このコマンドは、コードを初期段階で作成されたHerokuのリモートリポジトリへプッシュすることとなります。
 Herokuへプッシュされる`master`以外のブランチは、このコマンドではプッシュの対象外となり、無視されます。
-ローカルで別ブランチで作業中であれば、Herokuへプッシュする前にマージすること出来ますし、
+ローカルで別ブランチで作業中であれば、Herokuへプッシュする前にマージすることが出来ますし、
 ローカルのブランチを明示的にリモートの`master`へプッシュすることも出来ます。
 `master`以外のブランチをプッシュするためには、この構文をお使い下さい。:
 
@@ -115,15 +92,11 @@ Herokuへプッシュされる`master`以外のブランチは、このコマン
     $ git push heroku yourbranch:master
 
 <div class="note" markdown="1">
-Applications that rely on git submodules are supported, in addition to many other [dependency resolution strategies](https://devcenter.heroku.com/articles/git-submodules).
-
-その他多くの[依存を解決する戦略](https://devcenter.heroku.com/articles/git-submodules)に加えて、
-git submoduleを使用しているアプリケーションに関しても、サポートされています。
-
+その他多くの[依存関係を解決する戦略](https://devcenter.heroku.com/articles/git-submodules)に加えて、
+git submoduleに依存しているアプリケーションに関しても、Herokuはサポートしています。
 </div>
 
-Multiple remotes and environments
-複数のリモートと環境
+複数のリモートリポジトリと環境
 ------------------------------
 
 The same techniques used to deploy to production can be used to deploy a development branch of your application to a staging application on Heroku, as described in [Managing Multiple Environments for an App](multiple-environments).
