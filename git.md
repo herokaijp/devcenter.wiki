@@ -92,43 +92,31 @@ Herokuへプッシュされる`master`以外のブランチは、このコマン
     $ git push heroku yourbranch:master
 
 <div class="note" markdown="1">
-その他多くの[依存関係を解決する戦略](https://devcenter.heroku.com/articles/git-submodules)に加えて、
+その他多くの<a href="https://github.com/herokaijp/devcenter/wiki/git-submodules">依存関係を解決する戦略</a>
+に加えて、
 git submoduleに依存しているアプリケーションに関しても、Herokuはサポートしています。
 </div>
 
 複数のリモートリポジトリと環境
 ------------------------------
 
-The same techniques used to deploy to production can be used to deploy a development branch of your application to a staging application on Heroku, as described in [Managing Multiple Environments for an App](multiple-environments).
-
 開発用ブランチをHeroku上のステージングのアプリケーションへデプロイする際に使われる技術と同じものが、
 プロダクション環境へのデプロイ時に使用されます。
 詳細は、[アプリケーションの複数環境を管理する](multiple-environments)にあります。
 
-
-Using subversion or other revision control systems
 Subversionやその他リビジョン管理システムを使う
 --------------------------------------------------
-
-What if you're already using Subversion or another revision control system to
-track your source code? Although we believe that Git is one of the best choices
-available for revision control, you don't need to stop using your current
-revision control system. Git can be purely a deployment mechanism, existing
-side-by-side with your other tool.
 
 ソースコードをトラックするのに、既にSubversionやその他リビジョン管理システムをお使いでしたら、
 どうすれば良いでしょうか？我々は、リビジョン管理としてGitがベストな選択肢であることを
 信じてやみませんが、現在使用しているリビジョン管理システムの使用を止める必要はありません。
-Gitは純粋にデプロイのメカニズムとなりうるだけで、その他ツールと共存しています。
+Gitは純粋にデプロイのメカニズムとなりうるだけで、その他ツールと共存することが可能です。
 
 <div class="callout" markdown="1">
-You can learn much more about `.gitignore` in [our article on the topic](gitignore).
-`.gitignore`については、[この記事](gitignore)でより詳しく学ぶことが出来ます。
+`.gitignore`については、<a href="https://github.com/herokaijp/devcenter/wiki/gitignore">この記事</a>でより詳しく学ぶことが出来ます。
 </div>
 
-For example, if you are using Subversion, initialize your Git repo as described above. Then, add a `.gitignore` file to tell Git to ignore your Subversion directories.
-
-例えば、仮にSubversionをお使いでしたら、上で書いたようにGitのリポジトリをイニシャライズして下さい。
+例えば、仮にSubversionをお使いでしたら、これまでの内容で上記したようにGitのリポジトリをイニシャライズして下さい。
 その後で、Subversionのディレクトリを無視するよう`.gitignore`ファイルへその内容を追加して下さい。
 
     :::term
@@ -137,7 +125,6 @@ For example, if you are using Subversion, initialize your Git repo as described 
     $ git add .
     $ git commit -m "using git for heroku deployment"
 
-Now tell Subversion to ignore Git:
 次に、Gitを無視するようSubversionに伝えて下さい。:
 
     :::term
@@ -146,14 +133,11 @@ Now tell Subversion to ignore Git:
     $ svn commit -m "ignoring git folder (git is used for heroku deployment)"
 
 <div class="callout" markdown="1">
-The `-f` (force flag) is recommended in order to avoid conflicts with other developers' pushes. Since you are not using Git for your revision control, but as a transport only, using the force flag is a reasonable practice.
-
 他の開発者のプッシュとの競合を避けるために、`-f` (force flag)の使用が推奨されています。
 転送することが目的で、リビジョン管理としてGitを使っていないのであれば、`-f` (force flag)の使用は、
 合理的なやり方でしょう。
 </div>
 
-Each time you wish to deploy to Heroku:
 Herokuへデプロイしたい時はいつでも、下記のように実行します。:
 
     :::term
@@ -164,25 +148,16 @@ Herokuへデプロイしたい時はいつでも、下記のように実行し�
     $ git push -f heroku
 
 
-Additional resources
 その他参考資料
 --------
 
-* [Git on Rails](http://railscasts.com/episodes/96) shows common conventions
-   for using Git to track Rails apps.
-
 * [Git on Rails](http://railscasts.com/episodes/96)は、Railsアプリケーションを
 　トラックする上で、Gitを使う場合の一般的な使用方法を説明しています。
-
-* Git cheat sheets for [web](http://cheat.errtheblog.com/s/git) and
-   [print](https://na1.salesforce.com/help/doc/en/salesforce_git_developer_cheatsheet.pdf) consumption.
 
 * [web上](http://cheat.errtheblog.com/s/git)にあるGitのチートシートと
    [紙媒体](https://na1.salesforce.com/help/doc/en/salesforce_git_developer_cheatsheet.pdf)
 
 * [Git - SVN Crash Course](http://git.or.cz/course/svn.html)
-
-* [Pro Git](http://progit.org/book/) and [The Git Community Book](http://book.git-scm.com/) are great books covering all of Git.
 
 * [Pro Git](http://progit.org/book/) と [The Git Community Book](http://book.git-scm.com/) は、
 Gitの全てをカバーしている素晴らしい本です。
