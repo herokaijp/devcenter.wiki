@@ -7,14 +7,19 @@ The set of processes declared in your [Procfile](procfile) and run on the [dyno 
 あるでしょう。その時、dynoをスピンアップしたいと思うことでしょう。`heroku run`コマンドを使う、一度限りのプロセスを実行させながら。
 
 
-One-off processes
-一度限りのプロセス
+
+一度限りのプロセス（One-off processes）
 -----------------
 
 After you push your application to Heroku, the [slug compiler](slug-compiler) generates a slug  containing the application. The application may contain many components, including a web server, a console application, and scripts to initialize the database. While the web process would be defined as a process type in the [Procfile](procfile) and managed by the platform, the console and script would only be executed when needed.  These are one-off processes.
 
+Herokuへアプリケーションをプッシュした後、[slug compiler](slug-compiler)は、アプリケーションを含んだslugをジェネレートします。アプリケーションは、webサーバー、コンソール用のアプリケーション、データベースをイニシャライズするためのスクリプトと言った多くのコンポーネントを含んでいます。webプロセスが、[Procfile](procfile)内にプロセスタイプとして定義され、プラットフォームによりマネージされる一方、コンソールとスクリプトは、必要な時にのみ実行されます。これらが、一度限りのプロセス（One-off processes）となります。
+
 <p class="note" markdown="1">
 Any time spent executing a one-off dynos will contribute to usage and [may be charged](usage-and-billing#oneoff-processes) just like any other dyno.
+
+一度限りのdynoを実行した時は、いつでも、使用にコントリビュートし、その他のdynoと同じように[課金される](usage-and-billing#oneoff-processes) 可能性があります。
+
 </p>
 
 Formation dynos vs. one-off dynos
