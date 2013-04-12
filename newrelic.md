@@ -1,10 +1,18 @@
 [New Relic Application Performance Monitoring (APM)](https://addons.heroku.com/addons/newrelic) is an [add-on](http://addons.heroku.com) for on-demand web application performance management. New Relic APM offers seamless integration with the Heroku platform, enabling immediate and automatic access to New Relic's comprehensive capabilities for monitoring, troubleshooting and tuning web applications.
 
+[New Relic Application Performance Monitoring (APM)](https://addons.heroku.com/addons/newrelic)は、オンデマンド方式のwebアプリケーションパフォーマンス管理用の[アドオン](http://addons.heroku.com)です。New Relic APMは、Herokuのプラットフォームとシームレスな統合を提供し、New Relicのモニタリング、トラブルシューティング、そしてwebアプリケーションのチューニングと言った包括的な機能へ迅速かつ自動的にアクセスすることを可能とします。
+
 Adding New Relic APM to an application provides insight into:
+New Relic APMをアプリケーションにアドオンすることで、以下のようなことを観測することが可能です:
 
 * Customer satisfaction, via real-time end user experience monitoring
 * Health and availability of your entire application, via application monitoring
 * Web server resource data for Windows and Linux, via server monitoring
+
+* カスタマーの満足度　〜リアルタイムのユーザーエクスペリエンスモニタリング機能により
+* アプリケーション全体の健康状態と可用性の確認　〜アプリケーションモニタリング機能により
+* WindowsとLinuxのWebサーバーリソースの確認 〜サーバーモニタリング機能により
+
 
 ## Supported languages and frameworks
 
