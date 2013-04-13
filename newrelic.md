@@ -9,27 +9,36 @@ New Relic APMをアプリケーションにアドオンすることで、以下�
 * Health and availability of your entire application, via application monitoring
 * Web server resource data for Windows and Linux, via server monitoring
 
-* カスタマーの満足度　〜リアルタイムのユーザーエクスペリエンスモニタリング機能により
-* アプリケーション全体の健康状態と可用性の確認　〜アプリケーションモニタリング機能により
-* WindowsとLinuxのWebサーバーリソースの確認 〜サーバーモニタリング機能により
+* カスタマーの満足度　～リアルタイムのエンドユーザーエクスペリエンスモニタリング機能により
+* アプリケーション全体の健康状態と可用性の確認　～アプリケーションモニタリング機能により
+* WindowsとLinuxのWebサーバーリソースの確認 ～サーバーモニタリング機能により
 
 
 ## Supported languages and frameworks
+## サポートされている言語とフレームワーク
 
 New Relic APM is available for Ruby, Java, and Python apps. If you're using Ruby, the add-on will work with any Rack app, including Rails & Sinatra.
 
+New Relic APMは、Ruby、Java、Pythonのアプリで利用可能です。もし、Rubyをお使いでしたら、RailsとSinatraを含めた、どのRackアプリでも動作することでしょう。
+
 ## Standard add-on installation
+## 標準的なアドオンのインストール方法
 
 To install the add-on, run:
+アドオンをインストールするために、以下を実行して下さい:
 
     :::term
     $ heroku addons:add newrelic:standard
 
 Installing the add-on will automatically point you to the integrated Heroku/New Relic account. The add-on automatically creates a private New Relic account, and configures access for Heroku servers. New Relic APM will begin monitoring application performance, end user experience, and server performance collected after the add-on is installed.
-    
+
+アドオンをインストールすることで、自動的にHeroku/New Relicの統合アカウントへポイントされます。アドオンは、自動的にNew Relicのアカウントを作成し、Herokuサーバーへのアクセスを設定します。New Relic APMは、インストール後に収集されたアプリケーションのパフォーマンス、エンドユーザーエクスペリエンス、サーバーパフォーマンスをモニタリングし始めます。
+
 ### Upgrading from an existing New Relic installation
+既存のNew Relicをアップグレードする方法
 
 If New Relic APM is already installed, simply install the add-on using the steps above to upgrade.
+New Relic APMが既にインストール済みであれば、シンプルに上記のインストール方法を使用することでアップグレードが可能です。
 
 ## Ruby configuration
 
