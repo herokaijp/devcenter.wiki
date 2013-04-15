@@ -41,28 +41,40 @@ If New Relic APM is already installed, simply install the add-on using the steps
 New Relic APMが既にインストール済みであれば、シンプルに上記のインストール方法を使用することでアップグレードが可能です。
 
 ## Ruby configuration
+## Rubyの設定
 
 The add-on will not install the plugin or create the configuration file. These steps must be completed manually. This allows flexibility in customizing New Relic settings for your application.
+アドオンは、プラグインのインストールを行いませんし、設定ファイルの作成も行いません。これらのステップは手動で設定する必要があります。このことは、アプリケーション向けにNew Relicのセッティングを柔軟にカスタマイズ可能であることを意味しています。
 
 Add the New Relic gem to your `Gemfile`:
+New Relicを`Gemfile`へ追加します:
 
     :::ruby
     gem 'newrelic_rpm'
 
 After adding the gem, `bundle install` and commit your changes to `Gemfile` and `Gemfile.lock`.
+gemを追加後、`bundle install`を実行し、`Gemfile`と`Gemfile.lock`への変更をコミットして下さい。
 
 If you are using Unicorn, [follow these instructions](http://newrelic.com/docs/troubleshooting/im-using-unicorn-and-i-dont-see-any-data) to configure Unicorn for New Relic.
+Unicornをお使いでしたら、Unicorn用のNew Relic設定を行うために、[これらのインストラクション](http://newrelic.com/docs/troubleshooting/im-using-unicorn-and-i-dont-see-any-data)に従って下さい。
 
 [Download this file](https://raw.github.com/gist/2253296/newrelic.yml) and save it at `config/newrelic.yml`, or use the command below. You can modify this file further if you wish to tweak your New Relic configuration.
+
+[このファイル](https://raw.github.com/gist/2253296/newrelic.yml)をダウンロードし、`config/newrelic.yml`へ保存して下さい。または、下記のコマンドをお使い下さい。New Relicの設定を細かく調整したい場合は、このフィルを修正することで可能となります。
 
     :::term
     $ curl https://raw.github.com/gist/2253296/newrelic.yml > config/newrelic.yml
 
 ### Using New Relic from a Rack app
+### RackアプリにおけるNew Relic活用方法
 
 <div class="callout" markdown="1">If you are using New Relic with a standard Rails app, you do not need to follow the steps in this section.</div>
 
+<div class="callout" markdown="1">New Relicを標準的なRailsアプリでご使用でしたら、このセクションのステップに従う必要はありません。</div>
+
 When using New Relic with a non-Rails app, you need to manually install the plugin into your code repo. For example, in a Sinatra app, add the `newrelic` gem to your `Gemfile`, then add the following code to your app:
+New RelicをRailsアプリ以外でご使用になられる場合、`newrelic`を`Gemfile`へ追加して下さい。その後で、以下のコードをアプリに追加して下さい。:
+
 
     :::ruby
     configure :production do
@@ -70,11 +82,13 @@ When using New Relic with a non-Rails app, you need to manually install the plug
     end
 
 Next, specify your application environment:
+次に、アプリケーションの環境を明記して下さい。:
 
     :::term
     heroku config:add RACK_ENV=production
 
 Finally, commit and push to Heroku:
+最後に、コミットし、Herokuへプッシュして下さい。:
 
     :::term
     $ git commit -m "Added New Relic Plugin"
