@@ -95,21 +95,35 @@ Finally, commit and push to Heroku:
     $ git push heroku master
 
 ### Bamboo configuration
+### Bambooの設定
 
 <div class="callout" markdown="1">We do not install the New Relic plugin if we detect "newrelic_rpm" gem in your Gemfile.</div>
+<div class="callout" markdown="1">もし、Gemfile内に"newrelic_rpm"を見つけた場合、New Relicのプラグインをインストールすることはありません。</div>
 
-Heroku will automatically configure your Ruby app with the latest New Relic plugin on your next `git push`.  This is the same as running:
+
+Heroku will automatically configure your Ruby app with the latest New Relic plugin on your next `git push`.  This is the same as running
+
+Herokuは、`git push`実行時、自動的に最新版のNew RelicのプラグインをRuby製のアプリへ適用します。
+以下のコマンドを実行するのと同等となります。:
 
     :::term
     $  script/plugin install git://github.com/newrelic/rpm.git
 
 We autoconfigure your `config/newrelic.yml` file with the proper access keys.
+`config/newrelic.yml`のファイルを適切なアクセスキーで自動設定します。
 
 #### Customizing the Bamboo configuration
+#### Bambooの設定をカスタマイズする
+
 
 New Relic allows you customize certain settings by editing your configuration file.  Heroku automatically writes this out, so you can't directly edit the file.  By setting certain configuration variables, you can change how the configuration file is generated.
 
+New Relicは、設定ファイルを編集することで、カスタマイズすることを許可しています。Herokuは、これを自動的に書き出すので、直接、設定ファイルを編集することが出来ません。設定変数をセットすることで、設定ファイルが生成される方法を変更することが可能です。
+
+
 Currently we support setting a custom apdex score, enabling parameter capture, and customizing the error collector.
+
+現在、Herokuでは、apdex scoreのカスタマイズ設定、パラメータのキャプチャー取得、エラーコレクターのカスタマイズをサポートしています。
 
     :::term
     $ heroku config:add NEW_RELIC_APDEX=0.4
@@ -119,14 +133,21 @@ Currently we support setting a custom apdex score, enabling parameter capture, a
     $ heroku config:add NEW_RELIC_ERROR_COLLECTOR_IGNORE_ERRORS=ActionController::RoutingError
 
 ## Java configuration
+## Javaの設定方法
 
 ### Download and unzip New Relic
+### New Relicをダウンロードと解凍
 
 Download the [latest Java agent](http://download.newrelic.com/newrelic/java-agent/newrelic-api/). Pick the latest agent version and download the zip file `newrelic_agent*.zip` (where * is the current version number). This zip file contains the New Relic agent jar, default config file, and API jar.
 
+最新版の[Java agent](http://download.newrelic.com/newrelic/java-agent/newrelic-api/)をダウンロードして下さい。最新版をピックアップし、`newrelic_agent*.zip`という名称のzipファイルをダウンロードして下さい。（*は最新バージョンの数字となります。）zipファイルには、New Relicのagent jar、初期設定ファイル、API jarが含まれます。
+
 Unzip into the root of your project. This will create a directory called `newrelic` in your application and add the necessary files.
 
+プロジェクトのルートフォルダへ解凍して下さい。アプリケーション内に`newrelic`という名称のディレクトリが作成されますので、そこに必要なファイルを追加して下さい。
+
 Push these changes to your application:
+これらの変更をアプリケーションにプッシュして下さい。:
 
     :::term
     $ git add newrelic
@@ -134,8 +155,12 @@ Push these changes to your application:
     $ git push heroku master
 
 ### Enable the Java agent
+### Java agentを使用可能とする
 
 Add the following flag to your JAVA_OPTS config var on Heroku: 
+下記のフラグをHeroku上のJAVA_OPTS設定変数に追記して下さい。
+
+
 `-javaagent:newrelic/newrelic.jar`
 
 You can get the current value of your config var with:
