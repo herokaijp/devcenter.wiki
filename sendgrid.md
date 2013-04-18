@@ -1,65 +1,42 @@
+[SendGrid](http://addons.heroku.com/sendgrid) is an [add-on](http://addons.heroku.com) for providing scalable email delivery and analytics for apps.
+
+SendGrid's cloud-based email infrastructure relieves businesses of the cost and complexity of maintaining custom email systems. SendGrid provides reliable delivery, scalability and real-time analytics along with flexible APIs that make custom integration a breeze.
+
+## Provisioning the add-on
+
+SendGrid can be attached to a Heroku application via the  CLI:
+
 <div class="callout" markdown="1">
-このアドオンを追加することで、ActionMailerを使いemailを送信する機能をRailsアプリへ即座にセットアップすることが可能です。Railsを使用していない場合、または、email送信用に別のフレームワークを使用している場合は、[使用に関するインストラクション](#usage)の項を参照して下さい。
+A list of all plans available can be found [here](http://addons.heroku.com/sendgrid) .
 </div>
-
-[Sendgrid](http://www.sendgrid.com/)は、SMTP配信へ、モダンかつAPI駆動型のアプローチを提供します。現在、Herokuユーザーには、以下のようなものが提供されています。:　Sendgridスターター、1日200メッセージまでが送信上限のフリープラン、相当量のメールを扱うアプリケーションへの各種有料プラン
-
-Sendgrid free
-フリープラン
---------------
-
-To enable free Sendgrid add-on, simply run:
-フリープランのSendgridアドオンを使用可能とするには、シンプルに下記のコマンドを実行して下さい。:
 
     :::term
     $ heroku addons:add sendgrid:starter
-    Adding sendgrid:starter to myapp...done.
+    -----> Adding sendgrid:starter to sharp-mountain-4005... done, v18 (free)
 
-The basic account allows you to send up to 200 emails per day.
-ベーシックなアカウントは、1日に200件までのemailを送信することが可能です。
-
-Paid plans
-有料プラン
---------------------
-
-Increasing your outgoing email capability is equally simple. To activate one of the paid Sendgrid add-ons:
-emailの送信数を増やす操作は、フリープランと同様にシンプルです。有料プランのSendgridアドオンのいずれかをアクティベートして下さい。:
+Once SendGrid has been added a `SENDGRID_USERNAME`, `SENDGRID_PASSWORD` settings will be available in the app configuration and will contain the credentials used to access the newly provisioned SendGrid service instance. This can be confirmed using the `heroku config:get` command.
 
     :::term
-    $ heroku addons:add sendgrid:bronze
-    Adding sendgridbronze to myapp...done.
+    $ heroku config:get SENDGRID_USERNAME
+    appXYZ@heroku.com
 
-Bronze will bump your limit to 40,000 emails per month. [Other plans](http://addons.heroku.com/sendgrid) with more capacity are also available.
+    $ heroku config:get SENDGRID_PASSWORD
+    password
 
-Bronzeプランは、1ヶ月に40,000件までのemail送信を可能としてくれます。より上位の処理能力が必要でしたら、[その他のプラン](http://addons.heroku.com/sendgrid)も利用可能となっています。
+After installing SendGrid the application should be configured to fully integrate with the add-on.
+
 
 ## Ruby / Rails
 
-<div class="callout" markdown="1">
-SendGrid **requires** you to setup the From: address when sending emails. Without it, their SMTP servers will throw exceptions.
-</div>
-<div class="callout" markdown="1">
-SendGridは、email送信の際、From:アドレスを設定するよう**要求**します。設定しなかった場合、SMTPサーバーが例外を返します。
-</div>
-
 If you're not using Rails and ActionMailer, or you are using the Cedar [stack](http://devcenter.heroku.com/articles/stack), you will need to setup your email framework manually; check out examples below.
 
-RailsとActionMailerを使用していない場合、または、Cedarの[スタック](http://devcenter.heroku.com/articles/stack)を使用している場合は、emailのフレームワークを手動でセットアップする必要があります。下記の例を参照して下さい。
-
-
 If your Rails app is using ActionMailer and running on the Bamboo stack, Heroku will automatically configure your app on `git push` after the add-on is installed.
-
-RailsアプリケーションがActionMailerを使用している場合で、かつBambooのスタック上で動作させている場合、アドオンインストール後、`git push`することで、Heroku側がアプリケーションを自動的に設定します。
 
 ### ActionMailer
 
 Note that a plugin to automatically configure ActionMailer for Rails is installed on our Bamboo stack. The following settings are necessary on Cedar, or for non-Rails apps using ActionMailer on Bamboo.
 
-Bambooでは、Railsに対し、ActionMailerを自動設定するプラグインがインストールされますので、注意して下さい。Cedar、または、Bamboo上のRails以外のアプリケーションでは、下記のセッティングが必要となります。
-
-
-#### config/initializers/mail.rb
---------------------------------
+#### config/environment.rb
 
     :::ruby
     ActionMailer::Base.smtp_settings = {
@@ -68,15 +45,13 @@ Bambooでは、Railsに対し、ActionMailerを自動設定するプラグイン
       :authentication => :plain,
       :user_name      => ENV['SENDGRID_USERNAME'],
       :password       => ENV['SENDGRID_PASSWORD'],
-      :domain         => 'heroku.com'
+      :domain         => 'heroku.com',
+      :enable_starttls_auto => true
     }
-    ActionMailer::Base.delivery_method ||= :smtp
 
 ### Pony
 
 We encourage developers to take a look at [Pony](http://github.com/benprew/pony) for something simpler than ActionMailer, yet more convenient than net/smtp.
-
-我々は、開発者の皆さんに、ActionMailerよりシンプルで、net/smtpよりも便利な[Pony](http://github.com/benprew/pony)に目を通すことを推奨しています。
 
     :::ruby
     Pony.options = {
@@ -113,16 +88,8 @@ We encourage developers to take a look at [Pony](http://github.com/benprew/pony)
 The sendgrid npm module is fully tested and verified to work on the Cedar stack.
 </div>
 
-<div class="callout" markdown="1">
-Sendgridのモジュールは、Cedar上で、完全にテストが完了しており、動作が保証されています。
-</div>
-
-
 SendGrid has a Node.js package that is written and maintained by two
 core engineers. The code is open source and available on [Github](http://github.com/sendgrid/sendgrid-nodejs).
-
-SendGridには、2人のコアな開発者がコーディングし、メンテナンスしているNode.jsのパッケージがあります。[コード](http://github.com/sendgrid/sendgrid-nodejs)が、Github上にあり、オープンソースで利用可能となっています。
-
 
 #### package.json
 -----------------
@@ -136,6 +103,10 @@ SendGridには、2人のコアな開発者がコーディングし、メンテ�
         "sendgrid": "0.2.1",
       }
     }
+
+
+#### program.js
+-----------------
 
     :::javascript
     var SendGrid = require('sendgrid').SendGrid;
@@ -153,29 +124,132 @@ SendGridには、2人のコアな開発者がコーディングし、メンテ�
 Full documentation of all the features of SendGrid's Node.js package can
 be found on [Github](http://github.com/sendgrid/sendgrid-nodejs)
 
-SendGridのNode.jsパッケージに関するドキュメントは、[Github](http://github.com/sendgrid/sendgrid-nodejs)で参照することが可能です。
+## Java
 
-### Other frameworks
-### その他のフレームワーク
+This Java program will build a multi-part MIME email and send it through SendGrid. Java already has built in libraries to send and receive emails. This example uses [javamail](http://javamail.kenai.com/nonav/javadocs/javax/mail/internet/package-summary.html).
 
-Sendgrid has [a large repository of examples](http://docs.sendgrid.com/documentation/get-started/integrate/) for using Sendgrid across multiple languages and frameworks. If your framework is not listed below, we recommend checking out this page.
+Add the following dependency to your pom.xml:
 
-Sendgridは、多種多様な言語とフレームワークで使用可能となり、[大量のサンプルとなるリポジトリ](http://docs.sendgrid.com/documentation/get-started/integrate/)が存在します。もし、お使いのフレームワークが下記のリストに無い場合、このページを参照することをお勧めします。
+    ::xml
+    <dependency>
+        <groupId>javax.activation</groupId>
+        <artifactId>activation</artifactId>
+        <version>1.1</version>
+    </dependency>
+    <dependency>
+        <groupId>javax.mail</groupId>
+        <artifactId>mail</artifactId>
+        <version>1.4</version>
+    </dependency>
 
-Generally speaking, any email framework supporting SMTP and plain authentication can be used with Sendgrid. Configure your email framework to use the server smtp.sendgrid.net and the appropriate port for your connection method, as follow:
+Java class:
 
-一般的に、SMTPと標準的な認証方式をサポートしているフレームワークであれば、Sendgridを使うことが可能となるでしょう。サーバーにsmtp.sendgrid.netを使うよう、フレームワークを設定して下さい。また、以下のようにコネクションメソッド用に適切なポートを設定して下さい。
+    :::java
+    import javax.mail.*;
+    import javax.mail.internet.*;
+    import javax.mail.Authenticator;
+    import javax.mail.PasswordAuthentication;
+    import java.util.Properties;
 
-* 25 or 587 for TLS/plain connections
-* 465 for SSL connections
+    public class SimpleMail {
 
-The SMTP username and password are stored in the ENV vars, as you can see in the examples above. To verify that the variables are set use the `heroku config` command.
+        private static final String SMTP_HOST_NAME = "smtp.sendgrid.net";
+        private static final String SMTP_AUTH_USER = System.getenv("SENDGRID_USERNAME");
+        private static final String SMTP_AUTH_PWD  = System.getenv("SENDGRID_PASSWORD");
 
-SMTPのユーザー名とパスワードは、上記した例のように、ENV変数に格納されます。変数がセットされていることを確認するには、`heroku config`コマンドをお使い下さい。
+        public static void main(String[] args) throws Exception{
+            new SimpleMail().test();
+        }
 
-### Community resources
-### コミュニティのリソース
+        public void test() throws Exception{
+            Properties props = new Properties();
+            props.put("mail.transport.protocol", "smtp");
+            props.put("mail.smtp.host", SMTP_HOST_NAME);
+            props.put("mail.smtp.port", 587);
+            props.put("mail.smtp.auth", "true");
 
-* [Heroku Client Plugin](http://github.com/hone/heroku-sendgrid-stats) - get stats on your sendgrid usage.
-* [Heroku用クライアントプラグイン](http://github.com/hone/heroku-sendgrid-stats) - Sendgridの利用状況に関する統計を取る機能です。
+            Authenticator auth = new SMTPAuthenticator();
+            Session mailSession = Session.getDefaultInstance(props, auth);
+            // uncomment for debugging infos to stdout
+            // mailSession.setDebug(true);
+            Transport transport = mailSession.getTransport();
 
+            MimeMessage message = new MimeMessage(mailSession);
+
+            Multipart multipart = new MimeMultipart("alternative");
+
+            BodyPart part1 = new MimeBodyPart();
+            part1.setText("This is multipart mail and u read part1......");
+
+            BodyPart part2 = new MimeBodyPart();
+            part2.setContent("<b>This is multipart mail and u read part2......</b>", "text/html");
+
+            multipart.addBodyPart(part1);
+            multipart.addBodyPart(part2);
+
+            message.setContent(multipart);
+            message.setFrom(new InternetAddress("me@myhost.com"));
+            message.setSubject("This is the subject");
+            message.addRecipient(Message.RecipientType.TO,
+                new InternetAddress("someone@somewhere.com"));
+
+            transport.connect();
+            transport.sendMessage(message,
+            message.getRecipients(Message.RecipientType.TO));
+            transport.close();
+        }
+
+        private class SMTPAuthenticator extends javax.mail.Authenticator {
+            public PasswordAuthentication getPasswordAuthentication() {
+                String username = SMTP_AUTH_USER;
+                String password = SMTP_AUTH_PWD;
+                return new PasswordAuthentication(username, password);
+            }
+        }
+    }
+
+## Dashboard
+
+<div class="callout" markdown="1">
+For more information on the features available within the SendGrid dashboard please see the docs at [sendgrid.com/docs](http://sendgrid.com/docs/Delivery_Metrics/index.html).
+</div>
+
+SendGrid offers statistics a number of different metrics to report on what is happening with your messages.
+![ScreenShot](https://sendgrid.com/docs/images/delivery_metrics.png)
+
+The dashboard can be accessed via the CLI:
+
+    :::term
+    $ heroku addons:open sendgrid
+    Opening sendgrid for sharp-mountain-4005â€¦
+
+or by visiting the [Heroku apps web interface](http://heroku.com/myapps) and selecting the application in question. Select SendGrid from the Add-ons menu.
+
+
+## Migrating between plans
+
+Plan migrations are easy and instant. Use the `heroku addons:upgrade` command to migrate to a new plan.
+
+    :::term
+    $ heroku addons:upgrade sendgrid:platinum
+    -----> Upgrading sendgrid:platinum to sharp-mountain-4005... done, v18 ($399.95/mo)
+           Your plan has been updated to: sendgrid:platinum
+
+## Removing the add-on
+
+SendGrid can be removed via the  CLI. If you accidentally remove the SendGrid add-on, re-adding SendGrid will resume your access to the account
+
+    :::term
+    $ heroku addons:remove sendgrid
+    -----> Removing sendgrid from sharp-mountain-4005... done, v20 (free)
+
+## Support
+
+All SendGrid support and runtime issues should be submitted via on of the [Heroku Support channels](https://devcenter.heroku.com/articles/support-channels). Any non-support related issues or product feedback is welcome at [http://support.sendgrid.com/home](http://support.sendgrid.com/home).
+
+## Additional resources
+
+Additional resources are available at:
+
+- [Integrate With SendGrid](http://sendgrid.com/docs/Integrate/index.html)
+- [Code Examples](http://sendgrid.com/docs/Code_Examples/index.html)
