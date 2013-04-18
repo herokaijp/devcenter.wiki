@@ -1,15 +1,8 @@
 <div class="callout" markdown="1">
-Adding this add-on will instantly setup your Rails app to send emails using ActionMailer. Check the [usage instructions below](#usage) if you're not using Rails or if you're using another framework to send emails.
+このアドオンを追加することで、ActionMailerを使いemailを送信する機能をRailsアプリへ即座にセットアップすることが可能です。Railsを使用していない場合、または、email送信用に別のフレームワークを使用している場合は、[使用に関するインストラクション](#usage)の項を参照して下さい。
 </div>
 
-<div class="callout" markdown="1">
-このアドオンを追加することで、ActionMailerを使ってemailを送信する機能をRailsアプリへ即座にセットアップすることが出来ます。Railsを使用していない場合、または、email送信用に別のフレームワークを使用している場合は、[使用に関するインストラクション](#usage)の項を参照して下さい。
-</div>
-
-
-[Sendgrid](http://www.sendgrid.com/) offers a modern, API driven approach to SMTP delivery. Currently there are several offers available for Heroku users: Sendgrid starter, a free alternative for apps sending up to 200 messages a day - and several paid plans, for apps with a high volume of emails.
-
-[Sendgrid](http://www.sendgrid.com/)は、SMTP配信にモダン、かつAPI駆動型のアプローチを提供します。現在、Herokuユーザーには、以下のようなものが提供され、利用可能となっています。:　Sendgridスターター、1日200メッセージ送信上限のフリープラン、相当量のメール数を扱うアプリケーションへの各種有料プラン
+[Sendgrid](http://www.sendgrid.com/)は、SMTP配信へ、モダンかつAPI駆動型のアプローチを提供します。現在、Herokuユーザーには、以下のようなものが提供されています。:　Sendgridスターター、1日200メッセージまでが送信上限のフリープラン、相当量のメールを扱うアプリケーションへの各種有料プラン
 
 Sendgrid free
 フリープラン
