@@ -9,7 +9,7 @@ Adding this add-on will instantly setup your Rails app to send emails using Acti
 
 [Sendgrid](http://www.sendgrid.com/) offers a modern, API driven approach to SMTP delivery. Currently there are several offers available for Heroku users: Sendgrid starter, a free alternative for apps sending up to 200 messages a day - and several paid plans, for apps with a high volume of emails.
 
-[Sendgrid](http://www.sendgrid.com/)は、SMTP配信にモダン、かつAPI駆動型のアプローチを提供します。現在、Herokuユーザーには、以下のようなものが提供され、利用可能となっています。:　Sendgridスターター、1日に200メッセージが上限のフリープラン、相当量のメール数となるアプリへの有料プラン
+[Sendgrid](http://www.sendgrid.com/)は、SMTP配信にモダン、かつAPI駆動型のアプローチを提供します。現在、Herokuユーザーには、以下のようなものが提供され、利用可能となっています。:　Sendgridスターター、1日200メッセージ送信上限のフリープラン、相当量のメール数を扱うアプリケーションへの各種有料プラン
 
 Sendgrid free
 フリープラン
@@ -38,7 +38,7 @@ emailの送信数を増やす操作は、フリープランと同様にシンプ
 
 Bronze will bump your limit to 40,000 emails per month. [Other plans](http://addons.heroku.com/sendgrid) with more capacity are also available.
 
-Bronzeプランは、1ヶ月に40,000件まで送信可能としてくれます。より良いキャパシティが必要でしたら、[その他のプラン](http://addons.heroku.com/sendgrid)も利用可能となります。
+Bronzeプランは、1ヶ月に40,000件までのemail送信を可能としてくれます。より上位の処理能力が必要でしたら、[その他のプラン](http://addons.heroku.com/sendgrid)も利用可能となっています。
 
 ## Ruby / Rails
 
