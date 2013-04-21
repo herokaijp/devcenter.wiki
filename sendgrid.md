@@ -1,13 +1,21 @@
 [SendGrid](http://addons.heroku.com/sendgrid) is an [add-on](http://addons.heroku.com) for providing scalable email delivery and analytics for apps.
 
+[SendGrid](http://addons.heroku.com/sendgrid)は、アプリケーションへスケール可能なemail配信と解析を提供する[アドオン](http://addons.heroku.com)です。
+
 SendGrid's cloud-based email infrastructure relieves businesses of the cost and complexity of maintaining custom email systems. SendGrid provides reliable delivery, scalability and real-time analytics along with flexible APIs that make custom integration a breeze.
 
+SendGridのクラウドベースのインフラは、カスタムのemailシステムをメンテナンスするコストと煩雑さを軽減してくれます。SendGridは、信頼のおける配信、スケーラビリティ、リアルタイムでの解析といった機能を、カスタムでインテグレーションする際にも、柔軟なAPIで簡単にしてくれます。
+
+
 ## Provisioning the add-on
+## アドオンの提供
 
 SendGrid can be attached to a Heroku application via the  CLI:
+SendGridは、CLIを経由してHerokuのアプリケーションにアタッチ可能です。:
 
 <div class="callout" markdown="1">
 A list of all plans available can be found [here](http://addons.heroku.com/sendgrid) .
+[こちら](http://addons.heroku.com/sendgrid) で現在利用可能な各種プランを参照することが出来ます。
 </div>
 
     :::term
