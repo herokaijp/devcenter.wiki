@@ -1,28 +1,20 @@
-[SendGrid](http://addons.heroku.com/sendgrid) is an [add-on](http://addons.heroku.com) for providing scalable email delivery and analytics for apps.
+[SendGrid](http://addons.heroku.com/sendgrid)はアプリケーションへ、スケール可能なemail配信機能、及び解析機能を提供する[アドオン](http://addons.heroku.com)です。
 
-[SendGrid](http://addons.heroku.com/sendgrid)は、アプリケーションへスケール可能なemail配信と解析を提供する[アドオン](http://addons.heroku.com)です。
+SendGridのクラウドベースのインフラは、独自に作成したemailシステムをメンテナンスするコストと煩雑さを軽減してくれます。SendGridは、信頼のおける配信、スケーラビリティ、リアルタイムでの解析といった機能を提供します。カスタムでインテグレーションする際にも、柔軟なAPIが作業を容易にしてくれます。
 
-SendGrid's cloud-based email infrastructure relieves businesses of the cost and complexity of maintaining custom email systems. SendGrid provides reliable delivery, scalability and real-time analytics along with flexible APIs that make custom integration a breeze.
-
-SendGridのクラウドベースのインフラは、カスタムのemailシステムをメンテナンスするコストと煩雑さを軽減してくれます。SendGridは、信頼のおける配信、スケーラビリティ、リアルタイムでの解析といった機能を、カスタムでインテグレーションする際にも、柔軟なAPIで簡単にしてくれます。
-
-
-## Provisioning the add-on
 ## アドオンの提供
 
-SendGrid can be attached to a Heroku application via the  CLI:
 SendGridは、CLIを経由してHerokuのアプリケーションにアタッチ可能です。:
 
 <div class="callout" markdown="1">
-A list of all plans available can be found [here](http://addons.heroku.com/sendgrid) .
-[こちら](http://addons.heroku.com/sendgrid) で現在利用可能な各種プランを参照することが出来ます。
+<a href=http://addons.heroku.com/sendgrid>こちら</a>で現在利用可能な各種プランを参照することが出来ます。
 </div>
 
     :::term
     $ heroku addons:add sendgrid:starter
     -----> Adding sendgrid:starter to sharp-mountain-4005... done, v18 (free)
 
-Once SendGrid has been added a `SENDGRID_USERNAME`, `SENDGRID_PASSWORD` settings will be available in the app configuration and will contain the credentials used to access the newly provisioned SendGrid service instance. This can be confirmed using the `heroku config:get` command.
+一度、SendGridが`SENDGRID_USERNAME`を追加すると、アプリケーションのコンフィグ内で`SENDGRID_PASSWORD`の設定が可能となり、新たに提供されたSendGridインスタンスへのアクセス証明書が発行されます。`heroku config:get`コマンドを使用することで、確定されます。
 
     :::term
     $ heroku config:get SENDGRID_USERNAME
@@ -31,18 +23,17 @@ Once SendGrid has been added a `SENDGRID_USERNAME`, `SENDGRID_PASSWORD` settings
     $ heroku config:get SENDGRID_PASSWORD
     password
 
-After installing SendGrid the application should be configured to fully integrate with the add-on.
-
+SendGridをインストール後、アプリケーションはアドオンと完全に統合されるよう設定されます。
 
 ## Ruby / Rails
 
-If you're not using Rails and ActionMailer, or you are using the Cedar [stack](http://devcenter.heroku.com/articles/stack), you will need to setup your email framework manually; check out examples below.
+RailsとActionMailerを使用していない場合、または、Cedarの[スタック](http://devcenter.heroku.com/articles/stack)を使用している場合は、emailのフレームワークを手動でセットアップする必要があります。下記の例を参照して下さい。
 
-If your Rails app is using ActionMailer and running on the Bamboo stack, Heroku will automatically configure your app on `git push` after the add-on is installed.
+RailsアプリケーションがActionMailerを使用している場合で、かつBambooのスタック上で動作させている場合、アドオンインストール後、`git push`することで、Heroku側がアプリケーションを自動的に設定します。
 
 ### ActionMailer
 
-Note that a plugin to automatically configure ActionMailer for Rails is installed on our Bamboo stack. The following settings are necessary on Cedar, or for non-Rails apps using ActionMailer on Bamboo.
+Bambooでは、Railsに対し、ActionMailerを自動設定するプラグインがインストールされますので、注意して下さい。Cedar、または、Bamboo上のRails以外のアプリケーションでは、下記のセッティングが必要となります。
 
 #### config/environment.rb
 
@@ -59,7 +50,7 @@ Note that a plugin to automatically configure ActionMailer for Rails is installe
 
 ### Pony
 
-We encourage developers to take a look at [Pony](http://github.com/benprew/pony) for something simpler than ActionMailer, yet more convenient than net/smtp.
+我々は、開発者の皆さんに、ActionMailerよりシンプルで、net/smtpよりも便利な[Pony](http://github.com/benprew/pony)に目を通すことを推奨しています。
 
     :::ruby
     Pony.options = {
@@ -93,11 +84,10 @@ We encourage developers to take a look at [Pony](http://github.com/benprew/pony)
 ## Node.js
 
 <div class="callout" markdown="1">
-The sendgrid npm module is fully tested and verified to work on the Cedar stack.
+Sendgridのモジュールは、Cedar上で、完全にテストが完了しており、動作が保証されています。
 </div>
 
-SendGrid has a Node.js package that is written and maintained by two
-core engineers. The code is open source and available on [Github](http://github.com/sendgrid/sendgrid-nodejs).
+SendGridには、2人のコアな開発者がコーディングし、メンテナンスしているNode.jsのパッケージがあります。[コード](http://github.com/sendgrid/sendgrid-nodejs)が、Github上にあり、オープンソースで利用可能となっています。
 
 #### package.json
 -----------------
@@ -129,14 +119,13 @@ core engineers. The code is open source and available on [Github](http://github.
       text: 'Sending email with NodeJS through SendGrid!'
     });
 
-Full documentation of all the features of SendGrid's Node.js package can
-be found on [Github](http://github.com/sendgrid/sendgrid-nodejs)
+SendGridのNode.jsパッケージに関するドキュメントは、[Github](http://github.com/sendgrid/sendgrid-nodejs)で参照することが可能です。
 
 ## Java
 
-This Java program will build a multi-part MIME email and send it through SendGrid. Java already has built in libraries to send and receive emails. This example uses [javamail](http://javamail.kenai.com/nonav/javadocs/javax/mail/internet/package-summary.html).
+このJavaプログラムは、MIMEマルチパート形式のemailを作成し、SendGridを通して送信されます。Javaは既にメールの送受信機能をライブラリに備えています。この例では、[javamail](http://javamail.kenai.com/nonav/javadocs/javax/mail/internet/package-summary.html)を使用しています。
 
-Add the following dependency to your pom.xml:
+pom.xmlへ下記の属性を追加して下さい。:
 
     ::xml
     <dependency>
@@ -216,48 +205,49 @@ Java class:
         }
     }
 
-## Dashboard
+## ダッシュボード
 
 <div class="callout" markdown="1">
-For more information on the features available within the SendGrid dashboard please see the docs at [sendgrid.com/docs](http://sendgrid.com/docs/Delivery_Metrics/index.html).
+
+SendGridのダッシュボードに関するより詳しい機能説明については、<a href=http://sendgrid.com/docs/Delivery_Metrics/index.html>sendgrid.com/docs</a>のドキュメントを参照して下さい。
+
 </div>
 
-SendGrid offers statistics a number of different metrics to report on what is happening with your messages.
+SendGridは、メッセージに今何が起こっているのかをレポートする多くの統計情報を提供してくれます。
 ![ScreenShot](https://sendgrid.com/docs/images/delivery_metrics.png)
 
-The dashboard can be accessed via the CLI:
+ダッシュボードへは、CLIを経由してアクセス可能です:
 
     :::term
     $ heroku addons:open sendgrid
     Opening sendgrid for sharp-mountain-4005â€¦
 
-or by visiting the [Heroku apps web interface](http://heroku.com/myapps) and selecting the application in question. Select SendGrid from the Add-ons menu.
+または、[Heroku apps web interface](http://heroku.com/myapps)を訪問し、統計を確認したいアプリケーションを選択後、アドオンメニューからSendGridを選択して下さい。
 
+## 各種プラン間でのマイグレート
 
-## Migrating between plans
-
-Plan migrations are easy and instant. Use the `heroku addons:upgrade` command to migrate to a new plan.
+プランのマイグレーションは、簡単に素早く行えます。新たなプランへのマイグレートは、`heroku addons:upgrade`コマンドを使用して下さい。
 
     :::term
     $ heroku addons:upgrade sendgrid:platinum
     -----> Upgrading sendgrid:platinum to sharp-mountain-4005... done, v18 ($399.95/mo)
            Your plan has been updated to: sendgrid:platinum
 
-## Removing the add-on
+## アドオンのリムーブ
 
-SendGrid can be removed via the  CLI. If you accidentally remove the SendGrid add-on, re-adding SendGrid will resume your access to the account
+SendGridは、CLI経由でリムーブ可能です。もし、誤ってSendGridをリムーブしてしまった場合、SendGridを再追加することで、アカウントのアクセスを復旧してくれるでしょう。
 
     :::term
     $ heroku addons:remove sendgrid
     -----> Removing sendgrid from sharp-mountain-4005... done, v20 (free)
 
-## Support
+## サポート
 
-All SendGrid support and runtime issues should be submitted via on of the [Heroku Support channels](https://devcenter.heroku.com/articles/support-channels). Any non-support related issues or product feedback is welcome at [http://support.sendgrid.com/home](http://support.sendgrid.com/home).
+SendGridへのサポートとランタイムの問題は全て、[Heroku Support channels](https://devcenter.heroku.com/articles/support-channels)を経由して提示して下さい。サポート対象外の問題やプロダクトへのフィードバックに関しても、歓迎しています。こちらで情報を提供して下さい。[http://support.sendgrid.com/home](http://support.sendgrid.com/home)
 
-## Additional resources
+## その他のリソース
 
-Additional resources are available at:
+その他のリソースが以下で利用可能です。:
 
-- [Integrate With SendGrid](http://sendgrid.com/docs/Integrate/index.html)
-- [Code Examples](http://sendgrid.com/docs/Code_Examples/index.html)
+- [SendGridのインテグレート](http://sendgrid.com/docs/Integrate/index.html)
+- [サンプルコード](http://sendgrid.com/docs/Code_Examples/index.html)
