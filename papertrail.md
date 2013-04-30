@@ -1,5 +1,8 @@
 [Papertrail](http://addons.heroku.com/papertrail) is an [add-on](http://addons.heroku.com) providing hosted log aggregation and management, including real-time tail, search, and alerts on application and platform logs.
 
+[Papertrail](http://addons.heroku.com/papertrail)は、リアルタイムでの追跡、検索、アプリケーションとプラットフォームのログ上のアラートを含む、ホストされたログの集積と管理を提供する[アドオン](http://addons.heroku.com)です。
+
+
 Adding log management to an application provides truly realtime app visibility, faster troubleshooting, elegant alerting optimized for Heroku, and painless archives. Papertrail is accessible via Web browser, command-line client, and HTTP API.
 
 Logs can be generated from any [language](https://devcenter.heroku.com/categories/language-support) or [buildpack](https://devcenter.heroku.com/articles/buildpacks) and are automatically routed to Papertrail. No code changes are necessary.
