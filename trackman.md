@@ -144,32 +144,48 @@ Trackman will sync on the boot of your application.
 Trackmanは、アプリケーションの起動時に同期します。
 
 ### View changes
+### ビューの変更
 
 <div class="callout" markdown="1">
 If it does not display the latest changes, make sure your browser is not using a cached version by starting a new session.
 </div>
 
+<div class="callout" markdown="1">
+もし、最新の変更がブラウザ上に表示されない場合、お使いのブラウザが新規セッションを開始する際に、キャッシュを使っていない可能性があるので、設定を確認してみて下さい。
+</div>
+
+
 To verify the new maintenance pages, 
 you can query it from your browser.
 
+ブラウザから問い合わせすることで、新規のメンテナンスページを確認することが可能となります。
+
+
 When you are done you can set maintenance back to off
+作業が完了しましたら、メンテナンス（maintenance）をoffにすることが出来ます。
 
     :::term
     $ heroku maintenance:off
 
 If you'd like to explicitly sync your error and maintenance pages you can manually invoke the sync task and see additional details as well.
 
+もし、明示的にエラーページとメンテナンスページを同期させたいのであれば、手動でsyncタスクを呼び出せば可能となります。また、追加されている詳細の確認も可能となります。
+
     :::term
     $ heroku run rake trackman:sync
 
 ## Testing
+## テスト
 
 Confirm that it all worked by doing:
+以下のように実行することで、全てが機能していることを確認して下さい。:
 
     :::term
     $ heroku maintenance:on
 
 And checking your website to see your custom maintenance page. After verifying be sure to take the website off maintenance mode:
+
+カスタムのメンテナンスページを確認するため、あなたのWebサイトをチェックして下さい。確認後、メンテナンスモードをoffにすることを忘れないで下さい。
 
     :::term
     $ heroku maintenance:off
