@@ -96,10 +96,14 @@ Rails 2では、4つの異なる静的なページが代わりに生成されま
 The controller has class methods to filter the response output.  
 You can find examples on how to use them within the controller itself.
 
+コントローラは、レスポンスのアウトプットをフィルターするクラスメソッドを管理しています。
+コントローラ自身を参照すれば、それらを使う方法の例を見つけることができるでしょう。
 
 ### Deploy changes
+### デプロイの変更
 
 Deploy the maintenance and error pages:
+メンテナンスとエラーページのデプロイ:
 
     :::term
     $ git add public/503.html
@@ -119,13 +123,25 @@ Deploy the maintenance and error pages:
 The following file conventions must be used: The maintenance page must exist at `public/503.html` and the error page at `public/503-error.html`.
 </div>
 
+<div class="note" markdown="1">
+以下のファイル管理規約が適用されなければなりません。：メンテナンスのページは、`public/503.html`に存在する必要があります。エラーページは、`public/503-error.html`に存在する必要があります。
+</div>
+
+
 ### Sync assets
+### アセットの同期
 
 <div class="callout" markdown="1">
 If anything goes wrong, Trackman will fail silently and will not break your app.
 </div>
 
+<div class="callout" markdown="1">
+何かしらの問題が起きたとしても、Trackmanはサイレントフェイル？し、アプリケーションを壊すことはないでしょう。
+</div>
+
+
 Trackman will sync on the boot of your application.
+Trackmanは、アプリケーションの起動時に同期します。
 
 ### View changes
 
