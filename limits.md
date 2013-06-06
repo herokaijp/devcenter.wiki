@@ -1,20 +1,20 @@
-This is an aggregation of the limits imposed on various components of the Heroku platform.  It lists only the limits (number of connections, for example) not the features (this database plan has that capability). 
+Herokuのプラットフォームの様々なコンポーネントに課される制限についての記事です。この記事では、コネクション数など、制限についてのみ記載しています。データベースが持つ能力など機能の話には言及しません。
 
-Limits exist for several reasons.  Sometimes limits are present because of how the underlying platform is constructed: for example, Heroku stores only 1500 lines of log history (the rest being available via a logging add-on). Sometimes limits are present because they enforce good citizenship: for example, you can't make more than 1500 API requests an hour. 
+制限を設けるのには様々な理由があります。時に制限は、基盤となるプラットフォームが構築されている方法を理由として存在しています。例えば、Herokuは1500行以上のログの履歴を保持しません。(ロギング用のアドオンを介して、残りのログを利用することは可能です)。また時に制限、良いユーザーとしての振る舞いを強制します。APIのリクエストは1時間に1500回以内と決められています。
 
-Each limit here is documented with a link to the source document that documents the limit, and which provides a lot more context to the limit.  
+各制限事項は、別のドキュメントの制限に関するドキュメントをリンクしてあります。リンク先の記事でより多くの情報が得られるでしょう。
 
 ## Logplex
 
-### Log history limits
+### ログの履歴制限
 
-Heroku only stores the last 1500 lines of log history. If you’d like to persist more than 1500 lines, use a logging add-on or create your own syslog drain.
+Herokuは最新の1500行のログしか保持しません。もしそれ以上を保持したい場合はherokuのsyslog drain機能を用いて自身でログを管理して下さい。
 
-[Source](logging#log-history-limits)
+[参照記事](wiki/logging#log-history-limits)
 
-## Router
+## ルーター
 
-### HTTP timeouts
+### HTTPタイムアウト
 
 HTTP requests have an initial 30 second window in which the web process must return response data (either the completed response or some amount of response data to indicate that the process is active). Processes that do not send response data within the initial 30-second window will see an H12 error in their logs.
 
