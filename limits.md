@@ -16,128 +16,134 @@ Herokuは最新の1500行のログしか保持しません。もしそれ以上�
 
 ### HTTPタイムアウト
 
-HTTP requests have an initial 30 second window in which the web process must return response data (either the completed response or some amount of response data to indicate that the process is active). Processes that do not send response data within the initial 30-second window will see an H12 error in their logs.
+最初のHTTPリクエストは30秒以内に応答データを返してください。(プロセスがアクティブであることを示すために完全な応答もしくは応答データの一部を返す必要があります。)プロセスが30秒以内に応答を返さないと、H12エラーがログに出力されます。
 
-After the initial response, each byte sent (either from the client or from your app process) resets a rolling 55 second window. If no data is sent during this 55 second window then the connection is terminated and a H15 error is logged.
+その後、55秒ごとにデータクライアントまたはプロセスからデータを送信する必要があります。もし55秒以上データの送信がない場合は、H15エラーがログに出力されます。
 
-[Source](http-routing#timeouts)
+[参照記事](wiki/http-routing#timeouts)
 
-### HTTP response buffering
+### HTTP レスポンスバッファリング
 
 The router maintains a 1MB buffer for responses from the dyno per connection.
 
-[Source](http-routing#response-buffering)
+ルーターは、各コネクションごとのdynoからレスポンス用に1MBのバッファーを保持します。
 
-### HTTP request buffering
 
-When processing an incoming request, a router sets up an 8KB receive buffer and begins reading the HTTP request line and request headers. Each of these can be at most 8KB in length, but together can be more than 8KB in total. Requests containing a request line or header line longer than 8KB will be dropped by the router without being dispatched.
+[参照記事](wiki/http-routing#response-buffering)
 
-[Source](http-routing#request-buffering)
+### HTTP リクエストバッファリング
+
+リクエストを処理する際、ルータは8KBのバッファを確保します。HTTPリクエストの各行とヘッダはそれぞれ8KBの長さまで許容されますが合わせて8KB以内に収まる必要があります。もしそれ以上のデータを含むリクエストが有った場合は、そのリクエストはディスパッチ前にルーターでドロップされます。
+
+[参照記事](wiki/http-routing#request-buffering)
 
 ## Dynos
 
-### Dyno memory
+### Dyno メモリ
 
-Each dyno is allocated 512MB of memory.
+各 dyno のメモリは512MBです。
 
-[Source](dynos#memory-behavior)
+[参照記事](wiki/dynos#memory-behavior)
 
-### Attached one-off dyno timeout
+### one-off dyneのタイムアウト
 
-Connections to one-off dynos will be closed after one hour of inactivity (in both input and output). When the connection is closed, the dyno will be sent SIGHUP. This idle timeout helps prevent unintended charges from leaving interactive console sessions open and unused.
+heroku run コマンドなどで利用される一時的なdynoのコネクションは1時間以上、非アクティブな状態が続くと切断されます。そのとき、dyneのあSIGHUPシグナルを創出します。このアイドルタイムアウトは、非アクティブなセッションを開きっぱなしにしたことによる課金を防いでくれます。
 
-[Source](one-off-dynos#one-off-dyno-timeout)
+[参照記事](wiki/one-off-dynos#one-off-dyno-timeout)
 
-### Config vars
+### 環境変数
 
-Config var data (the collection of all keys and values) is limited to 16kb for each app.
+環境変数データの容量は、キーと値を含めて各アプリごとに16kbまでです。
 
-[Source](config-vars#limits)
+[参照記事](wiki/config-vars#limits)
 
-### Boot timeout
+### 起動タイムアウト
 
-The web process in a dyno may not take more than 60 seconds to bind to its assigned $PORT. 
+dynoのwebプロセスが$PORTにアサインされるまでに60秒以上かかる場合はプロセスがKILLされます。
 
-[Source](error-codes#r10-boot-timeout)
+[参照記事](wiki/error-codes#r10-boot-timeout)
 
-### Exit timeout
+### 終了タイムアウト
 
-When a dyno is killed or restarted, the processes within the dyno have 10 seconds in which to exit on receiving a SIGTERM. The process is sent SIGKILL to force an exit after this 10 seconds.
+dynoがKILLされた、または再起動された場合、その中のプロセスは10秒以内にSIGTERMを受け取ります。この10秒が過ぎるとそのプロセスはSIGKILLシグナルを受け取り強制的に終了します。
 
-[Source](error-codes#r12-exit-timeout)
+[参照記事](wiki/error-codes#r12-exit-timeout)
 
-### Dyno memory restarts
+### Dyno メモリ再起動
 
-If the memory size of your dyno keeps growing until it reaches three times (512MB x 3 = 1.5GB) its quota, the dyno manifold will restart your dyno with an R15 error.
+dynoのメモリサイズが三倍にまで達した場合、R15エラーを出力しdynoは再起動します。
 
-[Source](dynos#memory-behavior)
+[参照記事](wiki/dynos#memory-behavior)
 
-### Dyno restart limits
+### Dyno 再起動制限
 
-Heroku’s dyno restart policy is to try to restart crashed dynos by spawning new dynos once every ten minutes. This means that if you push bad code that prevents your app from booting, your app dynos will be started once, then restarted, then get a cool-off of ten minutes. In the normal case of a long-running web or worker process getting an occasional crash, the dyno will be restarted instantly without any intervention on your part. If your dyno crashes twice in a row, it will stay down for ten minutes before the system retries.
+10分に1度、クラッシュしたdynoの再起動を試みます。起動失敗するようなコードをpushしてしまった場合、dynoは一旦起動してから10分後にまた再起動するということです。通常のケースでは、長時間のプロセスがクラッシュを引き起こした場合、勝手に再起動が行われます。ただし2回連続再起動に失敗した場合は10分間ダウンしたままとなります。
 
-[Source](dynos#automatic-dyno-restarts)
+[参照記事](wiki/dynos#automatic-dyno-restarts)
 
-### Dyno scale
+### Dyno スケール
 
-By default, a process type can't be scaled to more than 100 dynos.  Contact support to raise this limit for your application.
+デフォルトでは、dynoのスケールは100までです。それ以上のdynoを希望の場合はサポートへ連絡して下さい。
 
-[Source](scaling#limits)
+[参照記事](scaling#limits)
 
-### Processes / threads
+### プロセス / スレッド
 
-No more than 256 created processes/threads can exist at any one time in a dyno - whether they're executing, sleeping or in any other state.  Note that the dyno counts threads and processes towards this limit.  For example, a dyno with 255 threads and one process is at the limit, as is a dyno with 256 processes.
+1つのdynoに1度に256までのプロセス / スレッド(どんな状態のものも含む)が生成できます。この制限はプロセス数とスレッド数の合計値であることに注意して下さい。
+255スレッドと1プロセスであれば、256プロセスと数えます。
 
-[Source](dynos)
+[参照記事](wiki/dynos)
 
-## Build
+## ビルド
 
 ### Slug size
 
-Your slug size is displayed at the end of a successful compile. The maximum slug size is 200MB; most apps should be far below this limit.
+コンパイル後のslugサイズは200MBです。殆どのアプリはこの制限に収まるでしょう。
 
-[Source](slug-compiler#slug-size)
+[参照記事](wiki/slug-compiler#slug-size)
 
-### Slug compilation
+### Slug コンパイル
 
-Slug compilation is limited to 15 minutes.
+Slug コンパイルは15以内です。
 
-[Source](/articles/slug-compiler#time-limit)
+[参照記事](wiki/slug-compiler#time-limit)
 
 ## Heroku Postgres
 
 ### Dataclips row limits
 
-Dataclips may return up to 29,999 rows.
+Dataclips が返す行は29,999 行までです。
 
-[Source](dataclips#limits)
+[Source](wiki/dataclips#limits)
 
 ### Dataclips query limit timeout
 
-Dataclips will cancel queries after 10 minutes, by default.  This is configurable.
+Dataclips 10秒以上かかるクエリをキャンセルします。この値は変更可能です。
 
-[Source](dataclips#limits)
+[参照記事](dataclips#limits)
 
-### Production tier
+### Production層
 
-* Maximum of 500 connections
-* 1 TB of storage
-* In-memory cache ([size dependent on plan](https://postgres.heroku.com/pricing))
+* 最大 500 コネクション
+* ストレージ容量: 1TB 
+* メモリキャッシュが可能([size dependent on plan](https://postgres.heroku.com/pricing))
 
-[Source](heroku-postgres-plans#production-tier)
+[参照記事](wiki/heroku-postgres-plans#production-tier)
 
-### Starter tier
+### スターとアップ層
 
-* Enforced row limits of 10,000 rows for `dev` and 10,000,000 for `basic` plans
-* Maximum of 20 connections
-* No in-memory cache
+* devは10,000 行、basicプランは 10,000,000行までしか参照できない。
+* 最大20コネクション
+* メモリキャッシュは利用不可
 
-[Source](heroku-postgres-plans#starter-tier)
+[参照記事](wiki/heroku-postgres-plans#starter-tier)
 
 ## API
 
 ### Heroku API limits
 
-The rate limit on calls to the Heroku API is 1200 calls per hour.
+Heroku APIは1時間に1200回まで実行出来ます。
 
-[Source](https://devcenter.heroku.com/articles/platform-api-reference#overview)
+
+
+[参照記事](wiki/platform-api-reference#overview)
