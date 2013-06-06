@@ -24,15 +24,15 @@
 随時、募集中です。以下に足して下さい。
 参加時には [#herokai_dc](https://twitter.com/#!/search/realtime/%23herokai_dc)につぶやいて下さい。
 
+* [@iwhurtafly](http://twitter.com/iwhurtafly)
+ * プログラマーではないのですが、趣味で週末等にRubyやRailsに触れています。その流れでHerokuユーザーです。
+ * 英語力が高いとは思いませんが、得意ではあるので貢献出来るかと思います。逆に技術的なことを教わりたいです。
 * [@ppworks](http://twitter.com/ppworks)
  * google翻訳後に、ちょこっと修正したりして進めます。
  * [sendagaya.rb](https://github.com/sendagayarb)にてheroku devcenter読書会を開催しつつ翻訳します。
 * [@naoty_k](http://twitter.com/naoty_k)
  * Railsメインの新卒プログラマーです。仕事以外の開発でHerokuにお世話になっております。
  * 自己紹介ペーパーは[こちら](https://gist.github.com/2582237)
-* [@iwhurtafly](http://twitter.com/iwhurtafly)
- * プログラマーではないのですが、趣味で週末等にRubyやRailsに触れています。その流れでHerokuユーザーです。
- * 英語力が高いとは思いませんが、得意ではあるので貢献出来るかと思います。逆に技術的なことを教わりたいです。
 * [@icb54615](http://twitter.com/icb54615)
  * Rails/Rubyで開発しています。Herokuは個人ブログ使っている程度です。
  * Ruby/Railsまわりの翻訳をせめたいと思います。
