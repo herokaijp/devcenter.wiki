@@ -1,22 +1,22 @@
-Pusher lets you push events to browsers over a WebSocket via a simple API call. To install Pusher as an addon to Heroku, simply follow the steps below. You can also [sign up](https://app.pusherapp.com/accounts/sign_up) to the service directly.
-  
-Lets say you want to "pusherise" an existing Rails 3 app. We'll assume you've already [created your app on Heroku](http://docs.heroku.com/quickstart).
+PusherはシンプルなAPIでWebSocketを用いたイベントをブラウザに通知できます。PusherはHerokuのAddonとして簡単にインストール出来ます。以下にそのステップを示します。Addonを用いずに、[sign up](https://app.pusherapp.com/accounts/sign_up)から直接Pusherサービスに登録して組み込むことも可能です。
 
-## Install Pusher Gem
+Rails3アプリにPusherを組み込む例を示します。[Herokuでwebアプリを作る](http://docs.heroku.com/quickstart)のドキュメントを読んで準備が済んでいるものとします。
 
-Start by installing the pusher gem, or adding it to your [Gemfile](http://docs.heroku.com/bundler).
+## Pusehr gemをインストール
+
+gemコマンドで ```pusher``` をインストール。または[Gemfile](http://docs.heroku.com/bundler) に ```gem 'pusher'``` と書いて ```bundle install``` して下さい。
 
     :::term
     $ gem install pusher
     
-## Install addon
+## アドオンのインストール
 
     :::term
     $ heroku addons:add pusher:sandbox
   
-## Configure for local use
+## ローカル用の設定
 
-Get your '__development__' Pusher credentials for your local app:
+ローカルでの ```development``` 環境で利用するPusherの認証情報を取得します。
 
 <p>
 <img src="https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/40-original.jpg" alt="Heroku panel" />
@@ -28,7 +28,7 @@ Get your '__development__' Pusher credentials for your local app:
 <!--img src="http://pusher.com/images/heroku/heroku-panel-2.png" alt="Heroku panel" / -->
 </p>
 
-Configure your app for __development__ mode only. In Rails, this would go in `config/environments/development.rb`:
+以下の情報を ```config/environments/development.rb``` に書き込んで下さい。
 
     :::ruby
     require 'pusher'
@@ -37,18 +37,21 @@ Configure your app for __development__ mode only. In Rails, this would go in `co
     Pusher.key = 'YOUR_KEY'
     Pusher.secret = 'YOUR_SECRET'
 
-## Production credentials
+## Heroku用の設定
 
-Pusher will automatically be configured to use your '__heroku__' application when you deploy it as long as the gem is in your `Gemfile`:
+Herokuにpushする場合は、 ```Gemifile``` に以下のように ```pusher``` gem の記載があるだけで良いです。pusherのアドオンをインストールした時点でHerokuの環境変数に必要な認証情報が設定されています。
 
     :::ruby
     gem 'pusher'
 
-## Verifying your set up
+## 確認
 
-## Set up a view
+## viewの設定
 
 In one of your templates, you will now need to configure a Pusher connection for your javascript. The following subscribes to a channel called 'test_channel' and listens for the 'greet' event:
+
+JavascriptからPusherにアクセス出来るように、以下のように templateに API keyを設定して下さい。
+(訳者注意書き: app/assets/javascripts/pusher_setting.js.erbなどに書いてもherokuでは動作し無いことを確認済です。この例のようにhtmlテンプレートに直接書き込んで下さい。)
 
     :::html
      <script src="http://js.pusher.com/<%= APP_CONFIG[:current_js_version] %>/pusher.min.js"></script>
@@ -60,19 +63,20 @@ In one of your templates, you will now need to configure a Pusher connection for
      });
      </script>
 
-## Triggering events
+## イベントのトリガー
 
-In your Rails controllers, you now can trigger events that your connected clients will receive. This is relatively simple:
+Railsコントローラーでクライアントが接続しているチャンネルへ、イベントをトリガーします。この例では ```test_channel``` チャンネルへ ```greet``` イベントを発生させています。
 
     :::ruby
     Pusher['test_channel'].trigger('greet', {
       :greeting => "Hello there!"
     })
     
-Now every time you push to Heroku your app will be automatically configured to use the "heroku" app created in your Pusher panel. 
+Railsコントローラーで以上の記述をしたアクションへアクセスすると、ブラウザに ```Hello there!``` と表示されることでしょう。またPusherの管理画面にも Heroku アプリとして、これらのイベントのログが見れると思います。
 
 ## Going further
 
-Hopefully this has given you a taste of the great stuff you can do with Pusher. We recommend having a look through our [Pusher documentation](http://pusher.com/docs) to get an idea of what else is available.
+Pusherの雰囲気はつかめたと思います。
+更に情報を得るには、 [Pusher documentation](http://pusher.com/docs) を参照して下さい。
 
-In particular, the section on [Debugging](http://pusher.com/docs/debugging) is particularly useful. Remember that you have access to your dashboard from within Heroku's panel.
+開発において、 [Debugging](http://pusher.com/docs/debugging) のドキュメントが役に立つでしょう。Pusherの管理画面はHerokuの管理画面からアクセス出来ることをお忘れなく。
