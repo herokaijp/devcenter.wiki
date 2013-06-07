@@ -17,8 +17,7 @@
 * [Kobito](http://kobitoapp.com/)
 * [Heroku Changelog](https://devcenter.heroku.com/changelog)
  * [@herokuchangelog](https://twitter.com/#!/herokuchangelog)
-* [チャット](http://lingr.com/room/herokaijpdevcenter)
-* Heroku DevCenter読書会を#sendagayarbにて行います。詳細は@ppworksまでご確認下さい。
+* [@herokudevcenter](https://twitter.com/herokudevcenter)
 
 # プロジェクトメンバー
 随時、募集中です。以下に足して下さい。
@@ -29,7 +28,7 @@
  * 英語力が高いとは思いませんが、得意ではあるので貢献出来るかと思います。逆に技術的なことを教わりたいです。
 * [@ppworks](http://twitter.com/ppworks)
  * google翻訳後に、ちょこっと修正したりして進めます。
- * [sendagaya.rb](https://github.com/sendagayarb)にてheroku devcenter読書会を開催しつつ翻訳します。
+ * [@herokudevcenter](https://twitter.com/herokudevcenter)のつぶやきが目に入った時、[Heroku Dev Center](https://devcenter.heroku.com)の記事を読んだ時に翻訳します。
 * [@naoty_k](http://twitter.com/naoty_k)
  * Railsメインの新卒プログラマーです。仕事以外の開発でHerokuにお世話になっております。
  * 自己紹介ペーパーは[こちら](https://gist.github.com/2582237)
