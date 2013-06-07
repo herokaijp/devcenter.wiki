@@ -48,8 +48,6 @@ Herokuにpushする場合は、 ```Gemifile``` に以下のように ```pusher``
 
 ## viewの設定
 
-In one of your templates, you will now need to configure a Pusher connection for your javascript. The following subscribes to a channel called 'test_channel' and listens for the 'greet' event:
-
 JavascriptからPusherにアクセス出来るように、以下のように templateに API keyを設定して下さい。
 (訳者注意書き: app/assets/javascripts/pusher_setting.js.erbなどに書いてもherokuでは動作し無いことを確認済です。この例のようにhtmlテンプレートに直接書き込んで下さい。)
 
