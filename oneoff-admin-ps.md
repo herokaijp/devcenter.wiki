@@ -222,6 +222,8 @@ dyno manifold上の最新のHeroku環境であれば、全く同じことを`her
 
 Likewise, if you can run a console in your local environment by executing a command, as you can with Rails and `rails console` command:
 
+コマンドを実行することで、ローカル環境でコンソールを実行出来るのと同様のことを、Railsの`rails console`コマンドでも実現可能です。
+
     :::term
     $ rails console
     Loading development environment (Rails 3.0.3)
@@ -229,6 +231,7 @@ Likewise, if you can run a console in your local environment by executing a comm
      => #<Widget id: 1, name: "Test", size: nil, created_at: "2011-05-31 02:36:39", updated_at: "2011-05-31 02:36:39">
 
 Running the same command against your deployed Heroku app will execute it, and attach it to your terminal:
+既にデプロイ済みのHeroku上のアプリへは、同様のコマンドを実行することで、同じことをしてくれます。以下をターミナルに貼付けてみて下さい。:
 
     :::term
     $ heroku run rails console
@@ -238,8 +241,12 @@ Running the same command against your deployed Heroku app will execute it, and a
     => #<Widget id: 1, name: "Test", size: nil, created_at: "2011-05-31 02:37:51", updated_at: "2011-05-31 02:37:51">
 		
 ## Running tasks in background
+## バックグラウンドでタスクを実行する
 
 You can run a process in the background using `heroku run:detached`. Unlike `heroku run`, these processes will send their output to your logs instead of your console window. You can use `heroku logs` to view the output from these commands:
+
+`heroku run:detached`コマンドを使うことで、バックグラウンドでプロセスを実行することが可能です。コンソールの画面に結果を表示する`heroku run`とは異なり、これらのプロセスは、ログに結果のアウトプットが保存されます。これらのコマンドの結果は、`heroku logs`コマンドを使うことで、参照することが可能です。
+
 
     :::term
     $ heroku run:detached rake db:migrate
@@ -247,8 +254,11 @@ You can run a process in the background using `heroku run:detached`. Unlike `her
     Use 'heroku logs -p run.2' to view the log output.
 
 ## Stopping running processes
+## プロセスの実行の停止
 
 You can check your current running processes using `heroku ps`:
+`heroku ps`コマンドを実行することで、現在、実行中のプロセスを確認することが可能です。:
+
 
     :::term
     $ heroku ps
@@ -261,13 +271,20 @@ You can check your current running processes using `heroku ps`:
 
 If you wish to stop a running process, use `heroku ps:stop` with the name of the process you want to stop and its host dyno will be terminated.
 
+もし、プロセスの実行を停止させたいのであれば、`heroku ps:stop`コマンドを使用して下さい。その際に、停止させたいプロセスの名前を明示して下さい。コマンド実行後、ホストのdynoが終了されることとなります。
+
     :::term
     $ heroku ps:stop run.1
     Stopping run.1 process... done
 
 <div class="callout" markdown="1">It is possible to trap `SIGHUP` and cause your dyno to continue running even when the connection is closed. Run `man signal` for more information.</div>
 
+<div class="callout" markdown="1">`SIGHUP`をトラップすることが可能です。コネクションがクローズ状態の時でさえ、dynoが実行され続けるようにすることが可能です。より詳しい情報は、`man signal`コマンドを実行してみて下さい。</div>
+
+
 Connections to one-off dynos will be closed after one hour of inactivity (in both input and output). When the connection is closed, the dyno will be sent `SIGHUP`. This idle timeout helps prevent unintended charges from leaving interactive console sessions open and unused.
+
+one-off dynosへのコネクションは、アクティブでは無い状態（インプット、アウトプットの両方）が1時間を越えると、クローズされます。コネクションがクローズされた時に、dynoは、`SIGHUP`を送信します。このアイドル状態のタイムアウトは、予期せぬchargesへ、オープンかつ未使用のセッションをインタラクティブなコンソールに残すことを防ぎます。
 
 ## Troubleshooting
 
