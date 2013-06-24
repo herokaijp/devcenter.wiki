@@ -287,10 +287,14 @@ Connections to one-off dynos will be closed after one hour of inactivity (in bot
 one-off dynosへのコネクションは、アクティブでは無い状態（インプット、アウトプットの両方）が1時間を越えると、クローズされます。コネクションがクローズされた時に、dynoは、`SIGHUP`を送信します。このアイドル状態のタイムアウトは、予期せぬchargesへ、オープンかつ未使用のセッションをインタラクティブなコンソールに残すことを防ぎます。
 
 ## Troubleshooting
+## トラブルシューティング
 
 ### Timeout awaiting process
+### プロセス待機によるタイムアウト
 
 The `heroku run` process opens a connection to Heroku on port 5000. If your local network or ISP is blocking port 5000, or you are experiencing a connectivity issue, you will see an error similar to:
+
+`heroku run`のプロセスは、ポート番号5000で、Herokuへのコネクションを開始します。ローカルネットワークやISPが、ポート番号5000をブロックしている場合、または、接続の問題が発生しているのであれば、下記と似たエラーを見ることになります。
 
     :::term
     $ heroku run rails console
@@ -298,6 +302,7 @@ The `heroku run` process opens a connection to Heroku on port 5000. If your loca
     Timeout awaiting process
 
 You can test your connection to Heroku by trying to connect directly to port 5000 by using telnet to `rendezvous.runtime.heroku.com`. A successful session will look like this:
+コネクションのテストが可能です。XXX　成功したセッションは、このような感じになります。:
 
     :::term
     $ telnet rendezvous.runtime.heroku.com 5000
@@ -306,6 +311,8 @@ You can test your connection to Heroku by trying to connect directly to port 500
     Escape character is '^]'. 
 
 If you do not get this output, your computer is being blocked from accessing our services. We recommend contacting your IT department, ISP, or firewall manufacturer to move forward with this issue.
+
+このアウトプットを得られない場合は、お使いのコンピューターは、Herokuのサービスへアクセスすることをブロックされています。この問題を先に進めるには、IT部門、ISP、または
 
 ## SSH access
 
