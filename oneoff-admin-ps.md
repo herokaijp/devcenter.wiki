@@ -1,14 +1,6 @@
-The set of processes declared in your [Procfile](procfile) and run on the [dyno manifold](dynos#the_dyno_manifold) via `heroku ps:scale` are known as the [process formation](scaling).  These processes do the app's regular business (such as handling web requests and processing background jobs) as it runs.  But when you wish to do one-off administrative or maintenance tasks for the app, you'll want to spin up a dyno running a one-off process using the `heroku run` command. 
+[Procfile](procfile)内で宣言され、`heroku ps:scale`を実行することにより、[dyno manifold](dynos#the_dyno_manifold)上で実行されるプロセスのセットは、[プロセスの編成](scaling)として知られています。これらのプロセスは、アプリケーションにおける通常の仕事（webリクエストのハンドリングとバックグラウンド処理のプロセシングのような）を行います。ですが、one-off（一度限り）の管理者タスクを実行したり、アプリケーションのメンテナンスタスクを実行したいと思った際、`heroku run`コマンドを使うことでone-offプロセスを実行するdyno自体をスピンアップしたくなるでしょう。
 
-[Procfile](procfile)内で宣言され、`heroku ps:scale`を実行することで、[dyno manifold](dynos#the_dyno_manifold)上で、
-実行されるプロセスのセットは、[プロセスの編成](scaling)として知られています。これらのプロセスは、実行時に
-アプリケーションの通常の仕事（webリクエストのハンドリングとバックグラウンド処理のプロセシングのような）を行います。
-ですが、一度限りのアドミニプロセスを実行したり、アプリケーションのメンテナンスタスクを実行したいと思うことが
-あるでしょう。その時、dynoをスピンアップしたいと思うことでしょう。`heroku run`コマンドを使う、一度限りのプロセスを実行させながら。
-
-
-
-一度限りのプロセス（One-off processes）
+One-off（一度限りの）プロセス
 -----------------
 
 After you push your application to Heroku, the [slug compiler](slug-compiler) generates a slug  containing the application. The application may contain many components, including a web server, a console application, and scripts to initialize the database. While the web process would be defined as a process type in the [Procfile](procfile) and managed by the platform, the console and script would only be executed when needed.  These are one-off processes.
