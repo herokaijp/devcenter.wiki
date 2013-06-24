@@ -312,17 +312,25 @@ You can test your connection to Heroku by trying to connect directly to port 500
 
 If you do not get this output, your computer is being blocked from accessing our services. We recommend contacting your IT department, ISP, or firewall manufacturer to move forward with this issue.
 
-このアウトプットを得られない場合は、お使いのコンピューターは、Herokuのサービスへアクセスすることをブロックされています。この問題を先に進めるには、IT部門、ISP、または
+このアウトプットを得られない場合は、お使いのコンピューターは、Herokuのサービスへアクセスすることをブロックされています。この問題を先に進めるには、IT部門、ISP、またはファイアーウォールの製造元へコンタクトしてみることをお勧めします。
 
 ## SSH access
+## SSHアクセス
 
 Since your app is spread across many dynos in the [dyno manifold](dynos#the-dyno-manifold), there is no single place to SSH into. You deploy and manage apps, not servers.
 
+アプリは、[dyno manifold](dynos#the-dyno-manifold)上で、多くのdynoを展開しているので、SSHを格納する1つの決まった場所は存在しません。Herokuのユーザーは、アプリをデプロイし、管理するのであって、サーバーに対して何かを行うわけではないのです。
+
 You can invoke a shell as a one-off process:
+one-offプロセスとして、シェルを起動することは可能です。:
 
     :::term
     $ heroku run bash
 
 However, there is little to be gained from doing so.  The filesystem is [ephemeral](dynos#ephemeral-filesystem), and the dyno itself will only live as long as your console session.
 
+しかしながら、こうすることで得る物は非常に少ないです。これは、Herokuのファイルシステムが[短命](dynos#ephemeral-filesystem)であるためで、dyno自体、コンソール上でのセッション期間中にのみ存在することになるからです。
+
 When you find yourself wanting SSH access, instead try using tools that properly accounts for Heroku's distributed environment, such as the [heroku command line tool](heroku-command) and one-off processes.
+
+SSHアクセスが必要と感じたのであれば、代わりに、Heroku環境で適切に動作保証されている[Herokuのコマンドラインツール](heroku-command)やone-offプロセスのようなツールを試してみて下さい。
