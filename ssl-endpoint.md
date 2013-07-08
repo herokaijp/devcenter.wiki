@@ -66,7 +66,7 @@ $ openssl rsa -in server.pass.key -out server.key
 
 You now have a `server.key` private key file in your current working directory.
 
-### Generate CSR
+### CSR([Certificate Signing Request](http://ja.wikipedia.org/wiki/%E8%A8%BC%E6%98%8E%E6%9B%B8%E7%BD%B2%E5%90%8D%E8%A6%81%E6%B1%82)) の生成
 
 A CSR is a certificate signing request and is also required when purchasing an SSL cert. Using the private key from the previous step, generate the CSR. This will require you to enter identifying information about your organization and domain.
 
@@ -107,7 +107,7 @@ Common Name (eg, YOUR name) []:www.example.com
 
 The result of this operation will be a `server.csr` file in your local directory (alongside the `server.key` private key file from the previous step).
 
-### Submit CSR to SSL provider
+### SSL プロバイダーへの CSR 提出
 
 Next, begin the process of creating a new SSL certificate with your chosen certificate provider. This will vary depending on your provider, but at some point you will need to upload the CSR generated in the previous step.
 
