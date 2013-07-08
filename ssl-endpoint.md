@@ -20,9 +20,9 @@ SSL の確認は独特な性質のため、アプリケーションから SSL �
 SSL 証明書の購入には、ベンダーによってコストやプロセスにバリエーションがあります。
 [DNSimple](https://dnsimple.com/) は証明書の購入手順が最も簡単なため、利用を強く推奨します。もしあなたが DNSimple を使えない場合は、[purchasing an SSL cert with DNSimple](https://devcenter.heroku.com/articles/ssl-certificate) を見て勉強して下さい。
 
-Otherwise, using other SSL providers will require some or all of the following steps.
+別の SSL プロバイダーを使う場合は、いくつかもしくは全てのステップを要求してくるはずです。
 
-### Generate private key
+### プライベートキーの生成
 
 Before requesting an SSL cert, you need to generate a private key in your local environment using the `openssl` tool. If you aren't able to execute the `openssl` command from the terminal you may need to install it.
 
