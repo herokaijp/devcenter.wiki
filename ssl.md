@@ -1,1 +1,1 @@
-[[sll-endpoint]] へ移動になりました。
+[[ssl-endpoint]] へ移動になりました。
