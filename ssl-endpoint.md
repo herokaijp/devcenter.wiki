@@ -22,6 +22,8 @@ SSL 証明書の購入には、ベンダーによってコストやプロセス�
 
 別の SSL プロバイダーを使う場合は、いくつかもしくは全てのステップを要求してくるはずです。
 
+（訳者注：証明書の取得方法については、面倒なので今のところ訳すのはスキップします。）
+
 ### プライベートキーの生成
 
 Before requesting an SSL cert, you need to generate a private key in your local environment using the `openssl` tool. If you aren't able to execute the `openssl` command from the terminal you may need to install it.
