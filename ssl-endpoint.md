@@ -131,8 +131,8 @@ $ heroku addons:add ssl:endpoint
 Adding ssl:endpoint on example... done, v1 ($20/mo)
 ```
 
-> callout
-> If you already have a cert added to your endpoint, use the [`certs:update` command](#update-certificate) instead
+> 付記: 
+> 既に証明書を追加している場合、代わりに [`certs:update` command](#update-certificate) を使います。
 
 Next add your certificate, any intermediate certificates, and private key to the endpoint with the `certs:add` command.
 
