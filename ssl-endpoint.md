@@ -3,16 +3,16 @@ SSL はエンドツーエンド間の全てのウェブリクエストの暗号�
 
 例えば `www.example.com` のようなカスタムドメインの SSL を有効にするには、SSL Endpoint アドオン([SSL Endpoint](https://addons.heroku.com/ssl)を使います。これは有料アドオンサービスです。サービスを利用する場合はこれを覚えておいて下さい。
 
-## Overview
+## 概要
 
-Because of the unique nature of SSL validation, provisioning SSL for your application is a multi-step process that involves several third-parties. You will need to:
+SSL の確認は独特な性質のため、アプリケーションから SSL を使えるようにするにはサードパーティーとのやりとりを含んだ複数のステップが必要になります。以下に必要なことを示します:
 
-1. Purchase an SSL certificate from your SSL provider
-1. Provision an SSL Endpoint from Heroku
-1. Upload the cert to Heroku
-1. Update your DNS settings to reference the new SSL Endpoint URL
+1. SSL プロバイダーから SSL 証明書を購入する。
+1. Heroku から SSL エンドポイントを使えるようにする。
+1. 証明書を Heroku にアップロードする。
+1. 新しい SSL エンドポイント URL を参照するよう DNS の設定を更新する。
 
-## Acquire SSL certificate
+## SSL 証明書の取得
 
 > callout
 > Staging, and other non-production, apps can use a free [self-signed SSL certificate] (https://devcenter.heroku.com/articles/ssl-certificate-self) instead of purchasing one.
