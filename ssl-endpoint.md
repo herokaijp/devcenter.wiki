@@ -1,6 +1,7 @@
-SSL is a cryptographic protocol that provides end-to-end encryption and integrity for all web requests. Apps that transmit sensitive data should enable SSL to ensure all information is transmitted securely.
+SSL はエンドツーエンド間の全てのウェブリクエストの暗号化を総合的に行なってくれる暗号化プロトコルです。
+極秘データを扱うアプリケーションのデータは、SSL を使って情報が全て安全に送信されることを保証するべきでしょう。
 
-To enable SSL on a custom domain, e.g., `www.example.com`, use the SSL Endpoint add-on. ([SSL Endpoint](https://addons.heroku.com/ssl) is a paid add-on service. Please keep this in mind when provisioning the service).
+例えば `www.example.com` のようなカスタムドメインの SSL を有効にするには、SSL Endpoint アドオン([SSL Endpoint](https://addons.heroku.com/ssl)を使います。これは有料アドオンサービスです。サービスを利用する場合はこれを覚えておいて下さい。
 
 ## Overview
 
