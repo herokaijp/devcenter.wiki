@@ -17,7 +17,8 @@ SSL の確認は独特な性質のため、アプリケーションから SSL �
 > callout
 > Staging, and other non-production, apps can use a free [self-signed SSL certificate] (https://devcenter.heroku.com/articles/ssl-certificate-self) instead of purchasing one.
 
-Purchasing an SSL cert varies in cost and process depending on the vendor. [DNSimple](https://dnsimple.com/) offers the simplest way to purchase a certificate and is highly recommended. If you're able to use DNSimple, see [purchasing an SSL cert with DNSimple](https://devcenter.heroku.com/articles/ssl-certificate) for instructions.
+SSL 証明書の購入には、ベンダーによってコストやプロセスにバリエーションがあります。
+[DNSimple](https://dnsimple.com/) は証明書の購入手順が最も簡単なため、利用を強く推奨します。もしあなたが DNSimple を使えない場合は、[purchasing an SSL cert with DNSimple](https://devcenter.heroku.com/articles/ssl-certificate) を見て勉強して下さい。
 
 Otherwise, using other SSL providers will require some or all of the following steps.
 
