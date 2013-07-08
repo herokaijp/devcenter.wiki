@@ -134,7 +134,7 @@ Adding ssl:endpoint on example... done, v1 ($20/mo)
 > 付記: 
 > 既に証明書を追加している場合、代わりに [`certs:update` command](#update-certificate) を使います。
 
-Next add your certificate, any intermediate certificates, and private key to the endpoint with the `certs:add` command.
+次に証明書、中間CA証明書、あなたのエンドポイントへのプライベートキーを `certs:add` で追加します。
 
 ```term
 $ heroku certs:add server.crt bundle.pem server.key
