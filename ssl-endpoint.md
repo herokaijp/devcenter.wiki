@@ -122,9 +122,9 @@ On completion of the SSL certificate purchase process you should  have several f
 
 If your certificate provider requires, you may also have an intermediate certificate or certificate bundle. This file usually has a `.pem` extension.
 
-## Provision the add-on
+## アドオンの準備
 
-Once you have the SSL certificate file, private key and any additional intermediate certificate bundles you are ready to configure SSL Endpoint for your app. First, provision an endpoint.
+一度 SSL 証明書ファイル、秘密鍵と中間CA証明書が揃っていれば、アプリケーションの SSL エンドポイントを設定する準備はできています。最初にエンドポイントを設定します。
 
 ```term
 $ heroku addons:add ssl:endpoint
