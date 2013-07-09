@@ -149,7 +149,7 @@ Starts At: 2011-11-01 21:53:18 GMT
 ...
 ```
 
-The endpoint URL assigned to your app will be listed in the output, `tokyo-2121.herokussl.com` in this example. Visiting this URL will result in a "no such app" message -- this is expected. Read further for proper verification steps.
+事例では `tokyo-2121.herokussl.com` のように、アプリケーションに割り当てられた URL がリストアップされます。このＵＲＬにアクセスしても結果は "no such app(そのようなアプリケーションは存在しません)" というメッセージです -- これは期待通りです。さらにステップが必要なので読み進めてください。
 
 > note
 > Apps located in a non-default [region](regions), e.g., Europe, will not have a distinct `herokussl.com` SSL endpoint URL. Instead, the endpoint URL will just be your app's `herokuapp` domain, e.g., `example.herokuapp.com`. The output of the `certs:add` command will accurately reflect this.
