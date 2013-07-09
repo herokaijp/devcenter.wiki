@@ -158,8 +158,8 @@ Starts At: 2011-11-01 21:53:18 GMT
 
 `heroku certs` で SSL エンドポイントの設定の詳細を確認できます。
 
-> callout
-> The endpoint may take a few minutes to become available after it is setup with the above commands.
+> 付記:
+> 今までのコマンドでセットアップしてからエンドポイントが利用可能になるまで時間が掛る場合があります。
 
 ```term
 $ heroku certs
