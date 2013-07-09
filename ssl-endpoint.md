@@ -156,7 +156,7 @@ Starts At: 2011-11-01 21:53:18 GMT
 
 ## エンドポイントの詳細
 
-You can verify the details of the SSL endpoint configuration with `heroku certs`.
+`heroku certs` で SSL エンドポイントの設定の詳細を確認できます。
 
 > callout
 > The endpoint may take a few minutes to become available after it is setup with the above commands.
