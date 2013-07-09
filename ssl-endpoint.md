@@ -154,7 +154,7 @@ Starts At: 2011-11-01 21:53:18 GMT
 > note
 > Apps located in a non-default [region](regions), e.g., Europe, will not have a distinct `herokussl.com` SSL endpoint URL. Instead, the endpoint URL will just be your app's `herokuapp` domain, e.g., `example.herokuapp.com`. The output of the `certs:add` command will accurately reflect this.
 
-## Endpoint details
+## エンドポイントの詳細
 
 You can verify the details of the SSL endpoint configuration with `heroku certs`.
 
