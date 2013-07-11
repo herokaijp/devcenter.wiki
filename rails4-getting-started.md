@@ -1,14 +1,23 @@
 Ruby on Rails is a popular web framework written in [Ruby](http://www.ruby-lang.org/). The beta for Rails 4.0 was released on February 25, 2013. For running previous versions of Rails on Heroku see [Getting Started with Rails 3.x on Heroku](https://devcenter.heroku.com/articles/rails3).
 
+Ruby on Railsは、[Ruby](http://www.ruby-lang.org/)で書かれたポピュラーなフレームワークです。Rails 4.0のベータ版が、2013年1月25日にリリースされました。以前のバージョンのRailsをHeroku上でお使いになる場合は、[Getting Started with Rails 3.x on Heroku](https://github.com/herokaijp/devcenter/wiki/rails3)を参照して下さい。
+
 This article provides an in-depth getting started guide for Rails 4. If you are already familiar with Heroku and Rails, reference the [simplifed Rails 4 on Heroku guide](https://devcenter.heroku.com/articles/rails4) instead.
+
+この記事は、Rails 4を使い始めるに辺り、深く掘り下げた記事となります。既に、HerokuとRailsに慣れ親しんでいる場合は、[simplifed Rails 4 on Heroku guide](https://github.com/herokaijp/devcenter/wiki/rails4)を参照して下さい。
 
 To run Rails 4 on Heroku you will need:
 
+Rails 4をHeroku上で動作させるには、以下のものが必要となります。:
+
 * Basic Ruby/Rails knowledge, including an installed version of Ruby 1.9.3+, Rubygems, Bundler, and Rails 4.
+* 基本的なRuby/Railsの知識。Ruby 1.9.3以降、Rubygems、Bundler、Rails 4がインストール済みであること。
 
 * Basic Git knowledge
+* 基本的なGitの知識
 
 * A Heroku user account. [Signup is free and instant](https://api.heroku.com/signup/devcenter).
+* Herokuのユーザーアカウント。[サインアップは、フリー、かつ簡単に行えます。](https://api.heroku.com/signup/devcenter)
 
 ## Local workstation setup
 
