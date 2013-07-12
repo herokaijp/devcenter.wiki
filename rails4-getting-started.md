@@ -20,14 +20,22 @@ Rails 4をHeroku上で動作させるには、以下のものが必要となり�
 * Herokuのユーザーアカウント。[サインアップは、フリー、かつ簡単に行えます。](https://api.heroku.com/signup/devcenter)
 
 ## Local workstation setup
+## ローカル端末のセットアップ方法
 
 Install the [Heroku Toolbelt](https://toolbelt.heroku.com/) on your local workstation. This ensures that you have access to the [Heroku command-line client](/categories/command-line), Foreman, and the Git revision control system. You will also need [Ruby and Rails installed](http://guides.railsgirls.com/install/).
 
+まずは、ローカル端末に[Heroku Toolbelt](https://toolbelt.heroku.com/)をインストールして下さい。インストールすることで、[HerokuのCLI](/categories/command-line)、Foreman、Gitのリビジョン管理システムへのアクセスが可能となります。また、[RubyとRails](http://guides.railsgirls.com/install/)がインストールされている必要があります。
+
+
 Once installed, you'll have access to the `heroku` command from your command shell. Log in using the email address and password you used when creating your Heroku account:
+
+一度、インストールをしてしまえば、シェルから`heroku`コマンドを実行出来るようになります。Herokuのアカウント作成時に使用したemailアドレスとパスワードを使い、以下のようにログインして下さい。:
 
 <div class="callout" markdown="1">
 
 Note that `$` before commands indicates they should be run on the command line, prompt, or terminal with appropriate permissions.
+
+コマンドの前に付加された`$`は、適切な権限を持った上で、コマンドライン、プロンプト、またはターミナル上で実行されるべきコマンドであることを示しています。
 
 </div>
 
@@ -45,15 +53,25 @@ Note that `$` before commands indicates they should be run on the command line, 
 
 Press enter at the prompt to upload your existing `ssh` key or create a new one, used for pushing code later on.
 
+既存の`ssh`キーをアップロードするか、新たに`ssh`キーを作成しますので、エンターを押下して下さい。`ssh`キーは、この先、コードをHerokuにプッシュする際に使用されます。
+
+
 Write your app
 --------------
 
+アプリケーションを書きましょう
+--------------
+
+
 You may be starting from an existing app, if so upgrade to Rails 4 before continuing. If not, a vanilla Rails 4 app will serve as a suitable sample app. To build a new app make sure that you're using the Rails 4.x using `$ rails -v`. You can get the new version of rails by running,
+
+既存のアプリから作業を始めることもあるでしょう。その場合、まずは、Rails 4へのアップグレードをお願いします。そうでない場合、一般的なRails 4のアプリがサンプルとしては最適でしょう。以下のように作業を進めます。新規のアプリを作成する前に、`$ rails -v`コマンドを実行し、開発時にRails 4.xを使用していることを確認して下さい。また、Railsの新バージョンを入手するには下記のコマンドを実行します。
 
     :::term
     $ gem install rails --version 4.0.0
 
 Then create a new app:
+その後で、新規アプリを作成してみましょう。:
 
     :::term
     $ rails new myapp --database=postgresql
