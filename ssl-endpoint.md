@@ -171,7 +171,7 @@ Endpoint                    Common Name         Expires                    Trust
 tokyo-2121.herokussl.com    www.example.com    2012-10-31 21:53:18 GMT    False
 ```
 
-To get the detailed information about a certificate at any time use `certs:info`.
+`certs:info` を使うことでいつでも証明書の詳細情報を得ることができます。
 
 ```term
 $ heroku certs:info
