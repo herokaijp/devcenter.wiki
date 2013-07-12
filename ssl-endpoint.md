@@ -184,7 +184,7 @@ Subject: C=US; ST=CA; L=SF; O=Heroku; CN=www.example.com
 ...
 ```
 
-If you have a `herokussl.com` endpoint URL, visit it via https, e.g., `https://tokyo-2121.herokussl.com`. This should throw a cert error saying that the certificate at www.example.com doesn't match tokyo-2121.herokussl.com. This means that you are serving up the cert that you'd expect to serve (just not for the requested `herokussl.com` domain).
+もしも herokusll.com エンドポイントを持っているならば、例えば `https://tokyo-2121-herokussl.com` のように https 経由でサイトにアクセスします。This should throw a cert error saying that the certificate at www.example.com doesn't match tokyo-2121.herokussl.com. This means that you are serving up the cert that you'd expect to serve (just not for the requested `herokussl.com` domain).
 
 ## DNS and domain configuration
 
