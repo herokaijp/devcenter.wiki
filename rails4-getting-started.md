@@ -59,7 +59,7 @@ Press enter at the prompt to upload your existing `ssh` key or create a new one,
 Write your app
 --------------
 
-アプリケーションを書きましょう
+アプリの作成
 --------------
 
 
