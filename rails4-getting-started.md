@@ -78,43 +78,62 @@ Then create a new app:
     $ cd myapp
 
 Heroku gems
+Herokuのgem
 -----------
 
 Heroku integration has previously relied on using the Rails plugin system, which has been removed from Rails 4. To enable features such as static asset serving and logging on Heroku please add the following gems to your `Gemfile`:
+
+Herokuの統合環境は、以前、Railsのプラグインを使用することに依存していましたが、Rails 4では、それらの依存関係を削除しました。静的なアセットをHeroku上に提供することやログを取る機能を使用可能にするには、以下のgemを`Gemfile`へ追加して下さい。:
+
 
     :::ruby
     gem 'rails_12factor', group: :production
 
 Then run:
+その後で、下記を実行して下さい。:
 
     :::term
     $ bundle install
 
 That should be the minimum you need to do to integrate with Heroku.
+Herokuと統合するのに必要な最小限の作業となります。
 
 Use Postgres
+Postgresの使用
 ------------
 
 <div class="callout" markdown="1">
 We highly recommend using PostgreSQL during development. Maintaining [parity between your development](http://www.12factor.net/dev-prod-parity) and deployment environments prevents subtle bugs from being introduced because of differences between your environments.
 </div>
 
+<div class="callout" markdown="1">
+我々は、開発環境でのPostgreSQLの使用を強く推奨します。[開発環境とデプロイ環境の同等性](http://www.12factor.net/dev-prod-parity)を保つことは、環境の違いにより発生する些細なバグを防ぐことになります。
+</div>
+
+
 If you did not specify `postgresql` while creating your app (using `--database=postgresql`) you will need to add the `pg` gem to your Rails project. Edit your `Gemfile` and change this line:
+
+アプリ作成時、`--database=postgresql`のパラメータを指定し、`postgresql`の使用を明示していないのであれば、`pg`というgemをRailsプロジェクトに追加する必要があります。`Gemfile`内の該当箇所を下記のように変更して下さい。
 
     :::ruby
     gem 'sqlite3'
 
 To this:
+こちらに変更します。:
 
     :::ruby
     gem 'pg'
 
 And re-install your dependencies (to generate a new `Gemfile.lock`):
+依存しているgemの再インストールをして下さい。（新規の`Gemfile.lock`を生成するためです。）:
 
     :::term
     $ bundle install
 
 You can get more information on why this change is needed and how to configure your app to run postgres locally see [why you cannot use Sqlite3 on Heroku](https://devcenter.heroku.com/articles/sqlite3).
+
+なぜこの変更が必要か、また、postgresをローカル環境で実行させるアプリの設定方法に関しては、より多くの情報を得ることが可能です。こちらを参照して下さい。[HerokuでSqlite3が使用出来ない理由](https://devcenter.heroku.com/articles/sqlite3)
+
 
 
 Specify Ruby version in app
