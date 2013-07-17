@@ -132,24 +132,31 @@ And re-install your dependencies (to generate a new `Gemfile.lock`):
 
 You can get more information on why this change is needed and how to configure your app to run postgres locally see [why you cannot use Sqlite3 on Heroku](https://devcenter.heroku.com/articles/sqlite3).
 
-なぜこの変更が必要か、また、postgresをローカル環境で実行させるアプリの設定方法に関しては、より多くの情報を得ることが可能です。こちらを参照して下さい。[HerokuでSqlite3が使用出来ない理由](https://devcenter.heroku.com/articles/sqlite3)
+なぜこの変更が必要か、また、postgresをローカル環境で実行させるアプリの設定方法に関しては、より多くの情報を得ることが可能です。こちらを参照して下さい。[HerokuでSqlite3が使用出来ない理由](https://github.com/herokaijp/devcenter/wiki/sqlite3)
 
 
 
 Specify Ruby version in app
+アプリで使うRubyのバージョンの明示
 ---------------------------
 
 Rails 4 requires Ruby 1.9.3 or above. Heroku has a recent version of Ruby installed, however you can specify an exact version by putting this in your `Gemfile` add:
 
+Rails 4では、Ruby 1.9.3、またはそれ以降のRubyを必要とします。Herokuは、直近のバージョンのRubyをインストールしますが、`Gemfile`に以下のように追記することで、バージョンを明示することも可能です。:
+
     :::ruby
     ruby "1.9.3"
 
-or
+または、
 
     :::ruby
     ruby "2.0.0"
 
 You should also be running the same version of Ruby locally. You can verify by running `$ ruby -v`. You can get more information on [specifying your Ruby version on Heroku here](https://devcenter.heroku.com/articles/ruby-versions).
+
+ローカルでは、同一のバージョンのRubyを使うべきです。`$ ruby -v`コマンドを実行することで、どのバージョンを使っているかを確認することが出来ます。より詳細な情報はこちら[specifying your Ruby version on Heroku](https://github.com/herokaijp/devcenter/wiki/ruby-versions)を参照して下さい。
+
+
 
 Store your app in git
 ---------------------
