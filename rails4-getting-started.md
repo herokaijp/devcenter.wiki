@@ -159,9 +159,12 @@ You should also be running the same version of Ruby locally. You can verify by r
 
 
 Store your app in git
+Gitへアプリを保存
 ---------------------
 
 Heroku relies on [git](http://git-scm.com/), a distributed source control managment tool, for deploying your project. If your project is not already in git first verify that `git` is on your system:
+
+Herokuは、プロジェクトのデプロイをする際、[git](http://git-scm.com/)のシステムに依存しています。gitは、分散型バージョン管理システムです。プロジェクトが未だgitに存在しない場合、まずは、システム内に`git`がインストールされているかを確認して下さい。
 
     :::term
     $ git --help
@@ -174,7 +177,11 @@ Heroku relies on [git](http://git-scm.com/), a distributed source control managm
 
 If you don't see any output or get `command not found` you will need to install it on your system, verify that the Heroku toolbelt is installed.
 
+上記のコマンドを実行しても、アウトプットが得られない場合や、`command not found`のエラーが返ってきた場合、gitをシステム内にインストールする必要があります。Heroku toolbeltがインストールされていることを確認して下さい。
+
 Once you've verified that git works, first make sure you are in your Rails app directory. Now run these three commands in your Rails app directory to initialize and commit your code to git:
+
+gitが機能していることが判明したら、次にRailsアプリのディレクトリに移動して下さい。その後で、Railsアプリのディレクトリで、下記の3つのコマンドを実行して下さい。このコマンドは、gitの初期化とコードをgitへコミットするためのものです。:
 
     :::term
     $ git init
