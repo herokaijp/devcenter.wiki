@@ -190,11 +190,15 @@ gitが機能していることが判明したら、次にRailsアプリのディ
 
 
 Now that your application is committed to git you can deploy to Heroku.
+さて、あなたのアプリケーションがgitへコミットされました。これで、Herokuへのデプロイが可能となります。
+
 
 Deploy your application to Heroku
+アプリケーションをHerokuへデプロイ
 ----------------------
 
 Make sure you are in the directory that contains your Rails app, then create the app on Heroku:
+Railsアプリが格納されているディレクトリにいることを確認して下さい。その後で、Herokuへアプリをクリエイトします。:
 
     :::term
     $ heroku create
