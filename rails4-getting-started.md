@@ -207,14 +207,18 @@ Railsアプリが格納されているディレクトリにいることを確認
     Git remote heroku added
 
 Verify that the remote was added to your project by running
+下記のコマンドを実行することで、プロジェクトがリモートに追加されたことを確認して下さい。
 
     :::term
     $ git config -e
 
 If you do not see `fatal: not in a git directory` then you are safe to deploy to Heroku. After you deploy you will need to migrate your database, make sure it is properly scaled and use logs to debug any issues that come up.
 
+`fatal: not in a git directory`というエラーが出なければ、Herokuへのデプロイが安全に行える状態です。デプロイ後、データベースのマイグレートが必要となります。適切にスケールされていることを確認して下さい。また、今後発生し得る問題をデバグするのにログを使用して下さい。
+
 
 Deploy your code:
+コードのデプロイ:
 
     :::term
     $ git push heroku master
@@ -305,6 +309,8 @@ Deploy your code:
 
 
 Note: that Rails 4 no longer has a static index page in production, if you're using a new app, there may be no root page.
+
+注意：Rails 4では、本番環境に静的インデックスのページを管理しなくなりました。新規のアプリをお使いの場合、ルートとなるページは存在しないこととなります。
 
 
 ## Migrate your database
