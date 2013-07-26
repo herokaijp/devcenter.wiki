@@ -154,7 +154,6 @@ Starts At: 2011-11-01 21:53:18 GMT
 事例では `tokyo-2121.herokussl.com` のように、アプリケーションに割り当てられた URL がリストアップされます。このＵＲＬにアクセスしても結果は "no such app(そのようなアプリケーションは存在しません)" というメッセージです -- これは期待通りです。さらにステップが必要なので読み進めてください。
 
 > メモ:
-> メモ:
 ヨーロッパのように非標準の[地域](regions)にあるアプリケーションは、`herokussl.com` などのような別個の SSL エンドポイントを持たないことに注意してください。代わりにエンドポイント URL は例えば `example.herokuapp.com` などのようにちょうどアプリケーションと同じものになります。これは `certs:add` コマンドの出力に確実に反映されます。
 
 ## エンドポイントの詳細
@@ -186,9 +185,9 @@ Subject: C=US; ST=CA; L=SF; O=Heroku; CN=www.example.com
 
 もしも herokusll.com エンドポイントを持っているならば、例えば `https://tokyo-2121-herokussl.com` のように https 経由でサイトにアクセスします。This should throw a cert error saying that the certificate at www.example.com doesn't match tokyo-2121.herokussl.com. This means that you are serving up the cert that you'd expect to serve (just not for the requested `herokussl.com` domain).
 
-## DNS and domain configuration
+## DNS とドメインの設定
 
-Once the SSL Endpoint is provisioned and your cert confirmed, you must route requests for you secure domain through the endpoint URL. Unless you've already done so, add the domain specified when generation the CSR to your app with:
+一度、SSL エンドポイントのプロビジョニングとあなたの証明書の確認したら、そのエンドポイントを通ってセキュアなドメインへリクエストが送られるようにする必要があります。 あなたのアプリケーションに CSR を生成したドメインを追加してください。もう既にしているのであれば必要ありません:
 
 ```term
 $ heroku domains:add www.example.com
