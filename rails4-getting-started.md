@@ -314,22 +314,27 @@ Note: that Rails 4 no longer has a static index page in production, if you're us
 
 
 ## Migrate your database
+## データベースのマイグレート
 
 If you are using the database in your application you need to manually migrate the database by running:
+アプリケーションにデータベースをお使いでしたら、下記のコマンドを実行することで、手動でデータベースをマイグレートする必要があります。
 
     :::term
     $ heroku run rake db:migrate
 
 Any commands after the `heroku run` will be executed on a Heroku [dyno](dynos).
-
+`heroku run`の後に付加されたコマンドは全てHerokuの[dyno](wiki/dynos)上で実行されます。
 
 ## Visit your application
-
+## アプリケーションへの訪問
 
 You've deployed your code to Heroku. You can now instruct Heroku to execute a process type. Heroku does this by running the associated command in a [dyno](dynos) - a lightweight container which is the basic unit of composition on Heroku.
 
+Herokuへのコードのデプロイは完了しましたので、Herokuへプロセスタイプを実行するよう指示を送ることが出来ます。Herokuでは、[dyno](dynos)上で関連するコマンドを実行することにより、これを実現しています。dynoとは、Herokuの構成における基本単位のことで、軽量なコンテナとなります。
+
 
 Let's ensure we have one dyno running the `web` process type:
+`web`プロセスタイプとして、1dynoが実行中であることを確認してみましょう。:
 
 
     :::term
@@ -337,6 +342,7 @@ Let's ensure we have one dyno running the `web` process type:
 
 
 You can check the state of the app's dynos. The `heroku ps` command lists the running dynos of your application:
+アプリのdynoの状態を確認することが可能です。`heroku ps`コマンドは、アプリケーションで実行されているdynoをリスト化します。:
 
     :::term
     $ heroku ps
@@ -344,8 +350,10 @@ You can check the state of the app's dynos. The `heroku ps` command lists the ru
     web.1: up for 5s
 
 Here, one dyno is running.
+1dynoが実行されていることを確認しました。
 
 We can now visit the app in our browser with `heroku open`.
+`heroku open`を実行することで、ブラウザ上でアプリを訪問することが可能です。
 
     :::term
     $ heroku open
@@ -353,14 +361,22 @@ We can now visit the app in our browser with `heroku open`.
 
 Heroku gives you a default web app name for simplicty while you are developing. When you are ready to scale up and use Heroku for production you can add your own [Custom Domain](https://devcenter.heroku.com/articles/custom-domains).
 
+開発中、Herokuはデフォルトでアプリ名を提供してくれます。アプリをスケールする準備が整い、本番環境でHerokuを使用する際、[カスタムドメイン](wiki/custom-domains)を名称として追加することが可能です。
 
 ## View the logs
+## ログの参照
 
 If you run into any problems getting your app to perform properly, you will first need to check the logs.
+アプリが正常に動作するよう開発を行っている際、何かしらの問題に遭遇したなら、まずは、ログを確認する必要があります。
+
 
 Heroku treats logs as streams of time-ordered events aggregated from the output streams of all the dynos running the components of your application. Heroku’s [Logplex](logplex) provides a single channel for all of these events.
 
+Herokuでは、時系列のイベントのストリームとしてログを扱います。ログは、アプリケーションのコンポーネントを実行する全dynoから収集されます。
+
+
 You can view information about your running app using one of the [logging commands](logging), `heroku logs`:
+稼働中のアプリの情報を参照するには、`heroku logs`という[ログ用コマンド](logging)を実行することで可能となります。:
 
     :::term
     $ heroku logs
@@ -373,29 +389,43 @@ You can view information about your running app using one of the [logging comman
 
 
 You can also get the full stream of logs by running the logs command with the `--tail` flag like this:
+以下のように`--tail`フラグをコマンドに付加することで、全ストリームのログを取得することが可能です。:
 
     :::term
     $ heroku logs --tail
 
 
 ## Dyno sleeping and scaling
+## Dynoのスリープとスケール
 
 Having only a single web dyno running will result in the dyno [going to sleep](dynos#dyno-sleeping) after one hour of inactivity.  This causes a delay of a few seconds for the first request upon waking. Subsequent requests will perform normally.
 
+web dynoを1つだけ使用しているアプリでは、1時間アイドル状態が続いた場合、dynoが[スリープ状態](wiki/dynos#dyno-sleeping)となります。このことは、スリープ状態となってから最初のリクエストを受け付けた際に、アプリの起動が遅くなる原因となります。継続的にリクエストが発生する場合は、遅延なく通常通り動作します。
+
+
 To avoid this, you can scale to more than one web dyno. For example:
+これを避けるために、下記の例のように、web dynoを1つ以上にスケールすることが可能です。:
 
     :::term
     $ heroku ps:scale web=2
 
 For each application, Heroku provides [750 free dyno-hours](usage-and-billing#750-free-dyno-hours-per-app).  Running your app at 2 dynos would exceed this free, monthly allowance, so let's scale back:
 
+Herokuは、アプリ毎に、[750時間フリーでdyno](usage-and-billing#750-free-dyno-hours-per-app)を提供しています。2つのdynoでアプリを実行している場合は、この制限を越えてしまうでしょう。そのため、以下のようにスケールを元に戻しましょう。:
+
     :::term
     $ heroku ps:scale web=1
 
 Console
 -------
+コンソール
+-------
+
 
 Heroku allows you to run commands in a [one-off dyno](oneoff-admin-ps) - scripts and applications that only need to be executed when needed - using the `heroku run` command. Use this to launch a Rails console process attached to your local terminal for experimenting in your app's environment:
+
+Herokuは、`heroku run`コマンドを使用することで、[one-off dyno](oneoff-admin-ps)の仕組み内において、コマンドの実行を許可しています。one-off dynoとは、必要な時にのみ実行されるスクリプトとアプリケーションのことです。
+
 
     :::term
     $ heroku run rails console
