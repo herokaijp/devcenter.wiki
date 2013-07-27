@@ -421,10 +421,9 @@ Console
 コンソール
 -------
 
-
 Heroku allows you to run commands in a [one-off dyno](oneoff-admin-ps) - scripts and applications that only need to be executed when needed - using the `heroku run` command. Use this to launch a Rails console process attached to your local terminal for experimenting in your app's environment:
 
-Herokuは、`heroku run`コマンドを使用することで、[one-off dyno](oneoff-admin-ps)の仕組み内において、コマンドの実行を許可しています。one-off dynoとは、必要な時にのみ実行されるスクリプトとアプリケーションのことです。
+Herokuは、`heroku run`コマンドを使用することで、[one-off dyno](oneoff-admin-ps)の仕組み内において、コマンドの実行を許可しています。one-off dynoとは、必要な時にのみ実行されるスクリプトとアプリケーションのことです。このone-off dynoをRailsのコンソールプロセスを起動するために使ってみましょう。アプリの環境で実験して
 
 
     :::term
