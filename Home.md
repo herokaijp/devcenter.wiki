@@ -44,7 +44,9 @@
 * [@toydev](http://twitter.com/toydev)
  * [mail2weblog](http://sourceforge.jp/projects/mail2weblog/) というメール投稿型の Ruby 製モブログソフトをオープンソースで開発しています。普段は平凡サラリーマンです。
  * 実行基盤として heroku を利用するため devcenter の文章を必要に応じて和訳してます。
-
+* [@shunter1112](http://twitter.com/shunter1112)
+ * 学生になろうとしています(9月から)。技術にも興味あります。英語にも興味があります。
+ * スマホ向けのアプリのデザイナーを3年ほどしていました。
 ---
 
 # オススメ記事
