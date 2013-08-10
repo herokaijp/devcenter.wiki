@@ -196,8 +196,6 @@ Playの依存ファイル群は`conf/dependencies.yml`の中で宣言します�
     -----> Launching... done, v5
            http://afternoon-frost-273.herokuapp.com deployed to Heroku
 
-これは、１個の`web`プロセスタイプと実行する必要のあるコマンドを宣言しています。ここでは"web"と付けることが重要です。これは、デプロイ時にこのプロセスタイプがHerokuの[HTTPルーティング](http-routing)のスタックに積まれ、Webトラフィックを受信する事を宣言しています。
-
 ## アプリケーションへの訪問
 
 あなたはHerokuへのコードのデプロイが完了し、`Procfile`を使ってプロセスタイプの指定が済んでいる状態です。これで、Herokuに対してプロセスタイプを実行するように指示をだすことができます。Herokuはこれをするために、[Dyno](dynos)の中の関連するコマンドを走らせます。DynoとはHerokuの構成物の基本単位である軽量コンテナのことです。
