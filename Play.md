@@ -1,5 +1,3 @@
-This quickstart will get you going with the [Play! 1.x Framework](http://playframework.org/), deployed to Heroku.
-
 このチュートリアルはHerokuにデプロイされる、[Play! 1.x Framework](http://playframework.org/)について扱っていきます。
 
 ## 前提条件/事前準備
