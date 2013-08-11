@@ -194,7 +194,7 @@ Pipはまた、進んだ依存ファイル管理にも使われます。[Pipを�
     To git@heroku.com:stark-window-524.git
      * [new branch]      master -> master
 
-### Visit your application
+### アプリケーションへの訪問
 
 あなたはHerokuへのコードのデプロイが完了し、`Procfile`を使ってプロセスタイプの指定が済んでいる状態です。これで、Herokuに対してプロセスタイプを実行するように指示をだすことができます。Herokuはこれをするために、[Dyno](dynos)の中の関連するコマンドを走らせます。DynoとはHerokuの構成物の基本単位である軽量コンテナのことです。
 
