@@ -423,7 +423,7 @@ Console
 
 Heroku allows you to run commands in a [one-off dyno](oneoff-admin-ps) - scripts and applications that only need to be executed when needed - using the `heroku run` command. Use this to launch a Rails console process attached to your local terminal for experimenting in your app's environment:
 
-Herokuは、`heroku run`コマンドを使用することで、[one-off dyno](oneoff-admin-ps)の仕組み内において、コマンドの実行を許可しています。one-off dynoとは、必要な時にのみ実行されるスクリプトとアプリケーションのことです。このone-off dynoをRailsのコンソールプロセスを起動するために使ってみましょう。アプリの環境で実験して
+Herokuは、`heroku run`コマンドを使用することで、[one-off dyno](oneoff-admin-ps)の仕組み内において、コマンドの実行を許可しています。one-off dynoとは、必要な時にのみ実行されるスクリプトとアプリケーションのことです。このone-off dynoをRailsのコンソールプロセスを起動させるのに使ってみて下さい。実際のアプリの環境で試験することが可能です。:
 
 
     :::term
@@ -436,27 +436,35 @@ Rake
 ----
 
 Rake can be run as an attached process exactly like the console:
+Rakeはコンソールと同様に付加プロセスとして実行することが出来ます。：
 
     :::term
     $ heroku run rake db:migrate
 
 
 Webserver
+Webサーバー
 ---------
 
 By default, your app's web process runs `rails server`, which uses Webrick. This is fine for testing, but for production apps you'll want to switch to a more robust webserver. On Cedar, [we recommend Unicorn as the webserver](ruby-production-web-server). Regardless of the webserver you choose, production apps should always specify the webserver explicitly in the `Procfile`.
 
+デフォルトで、`rails server`コマンドで使用されるWebサーバーは、Webrickとなります。これはテスト環境では良いかもしれません。ですが、本番環境ではもっと堅牢なWebサーバーへ切り替えたくなるかもしれません。Cedar上では、[Unicorn](ruby-production-web-server)をWebサーバーとして使用することを推奨します。あなたが選択するWebサーバーがどれであれ、本番環境のアプリでは、常に`Procfile`へ、はっきりと使用するWebサーバーを明示するべきです。
+
 First, add Unicorn to your application `Gemfile`:
+まず最初に、アプリの`Gemfile`へUnicornを追加して下さい。:
 
     gem 'unicorn'
 
 Run `$ bundle install`, now you are ready to configure your app to use Unicorn.
+`$ bundle install`を実行して下さい。実行することで、Unicornを使用するようにアプリを設定する準備が整います。
 
 Create a configuration file for Unicorn at `config/unicorn.rb`:
+`config/unicorn.rb`にUnicorn用の設定ファイルを作成して下さい。:
 
     $ touch config/unicorn.rb
 
 Now we're going to add Unicorn specific configuration options, that we explain in detail in [Heroku's Unicorn documentation](https://devcenter.heroku.com/articles/rails-unicorn):
+現在、HerokuではUnicornに関する詳細な設定オプションを追加中です。詳細は、[Heroku's Unicorn documentation](rails-unicorn)に記載しています。:
 
     # config/unicorn.rb
     worker_processes 3
@@ -486,17 +494,26 @@ Now we're going to add Unicorn specific configuration options, that we explain i
 
 This default configuration assumes a standard Rails app with Active Record. You should get acquainted with the different options in [the official Unicorn documentation](http://unicorn.bogomips.org/Unicorn/Configurator.html).
 
+このデフォルト設定は、Active Recordを使用するスタンダードなRailsアプリで使われることを前提としています。[オフィシャルのUnicornに関するドキュメント](http://unicorn.bogomips.org/Unicorn/Configurator.html)にある異なるオプションに関しても、精通しておくべきでしょう。
+
+
 Finally you will need to tell Heroku how to run your Rails app by creating a `Procfile` in the root of your application directory.
+
+最後に、アプリケーションのルートディレクトリ上に`Procfile`を作成することで、あなたのRailsアプリがどのように動作するかをHerokuへ示す必要があります。
 
 ### Procfile
 
 Change the command used to launch your web process by creating a file called [Procfile](procfile) and entering this:
 
+[Procfile](procfile)というファイルを作成することで、webプロセスを起動するのに使用されるコマンドを下記のように変更して下さい。:
+
     web: bundle exec unicorn -p $PORT -c ./config/unicorn.rb
 
 Note: The case of `Procfile` is sensitive, the first letter must be uppercase.
+注意: `Procfile`という名称は繊細です。名称の1文字目は必ず大文字にして下さい。
 
 Test your Procfile locally using Foreman:
+Foremanを使って、Procfileをローカル環境でテストしてみましょう。:
 
     :::term
     $ foreman start
