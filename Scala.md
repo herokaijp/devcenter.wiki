@@ -97,7 +97,7 @@ libraryDependencies ++= Seq("com.twitter" % "finagle-core" % "1.9.0", "com.twitt
 
 ## スタートスクリプトプラグインの追加
 
-デプロイ時に、HerokuはあなたのScalaアプリケーションをビルドするために`sbt clean compile stage`を実行します。[Typesafe](http://typesafe.com/)の[`xbst-start-script-plugin`](http://github.com/typesafehub/xsbt-start-script-plugin)は、あなたのアプリケーションのためのスタートスクリプトを生成するsbtに`stage`タスクを追加します。
+デプロイ時に、HerokuはあなたのScalaアプリケーションをビルドするために`sbt clean compile stage`を実行します。[`sbt-start-script`](https://github.com/sbt/sbt-start-script)は、あなたのアプリケーションのためのスタートスクリプトを生成するsbtに`stage`タスクを追加します。
 
 このプラグインを使用するためには、このファイルを作成します : 
 
