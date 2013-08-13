@@ -1,42 +1,20 @@
-Ruby on Rails is a popular web framework written in [Ruby](http://www.ruby-lang.org/). The beta for Rails 4.0 was released on February 25, 2013. For running previous versions of Rails on Heroku see [Getting Started with Rails 3.x on Heroku](https://devcenter.heroku.com/articles/rails3).
+Ruby on Railsは、[Ruby](http://www.ruby-lang.org/)で書かれたポピュラーなフレームワークです。Rails 4.0のベータ版が、2013年1月25日にリリースされました。以前のバージョンのRailsをHeroku上でお使いになる場合は、[Getting Started with Rails 3.x on Heroku](rails3)を参照して下さい。
 
-Ruby on Railsは、[Ruby](http://www.ruby-lang.org/)で書かれたポピュラーなフレームワークです。Rails 4.0のベータ版が、2013年1月25日にリリースされました。以前のバージョンのRailsをHeroku上でお使いになる場合は、[Getting Started with Rails 3.x on Heroku](https://github.com/herokaijp/devcenter/wiki/rails3)を参照して下さい。
-
-This article provides an in-depth getting started guide for Rails 4. If you are already familiar with Heroku and Rails, reference the [simplifed Rails 4 on Heroku guide](https://devcenter.heroku.com/articles/rails4) instead.
-
-この記事は、Rails 4を使い始めるに辺り、深く掘り下げた記事となります。既に、HerokuとRailsに慣れ親しんでいる場合は、[simplifed Rails 4 on Heroku guide](https://github.com/herokaijp/devcenter/wiki/rails4)を参照して下さい。
-
-To run Rails 4 on Heroku you will need:
+この記事は、Rails 4を使い始めるに辺り、深く掘り下げた記事となります。既に、HerokuとRailsに慣れ親しんでいる場合は、[シンプルなRails 4のHerokuガイド](rails4)を参照して下さい。
 
 Rails 4をHeroku上で動作させるには、以下のものが必要となります。:
 
-* Basic Ruby/Rails knowledge, including an installed version of Ruby 1.9.3+, Rubygems, Bundler, and Rails 4.
 * 基本的なRuby/Railsの知識。Ruby 1.9.3以降、Rubygems、Bundler、Rails 4がインストール済みであること。
-
-* Basic Git knowledge
 * 基本的なGitの知識
-
-* A Heroku user account. [Signup is free and instant](https://api.heroku.com/signup/devcenter).
 * Herokuのユーザーアカウント。[サインアップは、フリー、かつ簡単に行えます。](https://api.heroku.com/signup/devcenter)
 
-## Local workstation setup
 ## ローカル端末のセットアップ方法
-
-Install the [Heroku Toolbelt](https://toolbelt.heroku.com/) on your local workstation. This ensures that you have access to the [Heroku command-line client](/categories/command-line), Foreman, and the Git revision control system. You will also need [Ruby and Rails installed](http://guides.railsgirls.com/install/).
-
-まずは、ローカル端末に[Heroku Toolbelt](https://toolbelt.heroku.com/)をインストールして下さい。インストールすることで、[HerokuのCLI](/categories/command-line)、Foreman、Gitのリビジョン管理システムへのアクセスが可能となります。また、[RubyとRails](http://guides.railsgirls.com/install/)がインストールされている必要があります。
-
-
-Once installed, you'll have access to the `heroku` command from your command shell. Log in using the email address and password you used when creating your Heroku account:
+まずは、ローカル端末に[Heroku Toolbelt](https://toolbelt.heroku.com/)をインストールして下さい。インストールすることで、[HerokuのCLI](https://devcenter.heroku.com/categories/command-line)、Foreman、Gitのリビジョン管理システムへのアクセスが可能となります。また、[RubyとRails](http://guides.railsgirls.com/install/)がインストールされている必要があります。
 
 一度、インストールをしてしまえば、シェルから`heroku`コマンドを実行出来るようになります。Herokuのアカウント作成時に使用したemailアドレスとパスワードを使い、以下のようにログインして下さい。:
 
 <div class="callout" markdown="1">
-
-Note that `$` before commands indicates they should be run on the command line, prompt, or terminal with appropriate permissions.
-
 コマンドの前に付加された`$`は、適切な権限を持った上で、コマンドライン、プロンプト、またはターミナル上で実行されるべきコマンドであることを示しています。
-
 </div>
 
     :::term
@@ -49,99 +27,60 @@ Note that `$` before commands indicates they should be run on the command line, 
     Generating new SSH public key.
     Uploading ssh public key /Users/adam/.ssh/id_rsa.pub
 
-
-
-Press enter at the prompt to upload your existing `ssh` key or create a new one, used for pushing code later on.
-
 既存の`ssh`キーをアップロードするか、新たに`ssh`キーを作成しますので、エンターを押下して下さい。`ssh`キーは、この先、コードをHerokuにプッシュする際に使用されます。
-
-
-Write your app
---------------
 
 アプリの作成
 --------------
-
-
-You may be starting from an existing app, if so upgrade to Rails 4 before continuing. If not, a vanilla Rails 4 app will serve as a suitable sample app. To build a new app make sure that you're using the Rails 4.x using `$ rails -v`. You can get the new version of rails by running,
-
 既存のアプリから作業を始めることもあるでしょう。その場合、まずは、Rails 4へのアップグレードをお願いします。そうでない場合、一般的なRails 4のアプリがサンプルとしては最適でしょう。以下のように作業を進めます。新規のアプリを作成する前に、`$ rails -v`コマンドを実行し、開発時にRails 4.xを使用していることを確認して下さい。また、Railsの新バージョンを入手するには下記のコマンドを実行します。
 
     :::term
     $ gem install rails --version 4.0.0
 
-Then create a new app:
 その後で、新規アプリを作成してみましょう。:
 
     :::term
     $ rails new myapp --database=postgresql
     $ cd myapp
 
-Heroku gems
 Herokuのgem
 -----------
-
-Heroku integration has previously relied on using the Rails plugin system, which has been removed from Rails 4. To enable features such as static asset serving and logging on Heroku please add the following gems to your `Gemfile`:
-
 Herokuの統合環境は、以前、Railsのプラグインを使用することに依存していましたが、Rails 4では、それらの依存関係を削除しました。静的なアセットをHeroku上に提供することやログを取る機能を使用可能にするには、以下のgemを`Gemfile`へ追加して下さい。:
-
 
     :::ruby
     gem 'rails_12factor', group: :production
 
-Then run:
 その後で、下記を実行して下さい。:
 
     :::term
     $ bundle install
 
-That should be the minimum you need to do to integrate with Heroku.
-Herokuと統合するのに必要な最小限の作業となります。
+ここまでが、Herokuと統合する際の必要最小限の作業となります。
 
-Use Postgres
 Postgresの使用
 ------------
-
-<div class="callout" markdown="1">
-We highly recommend using PostgreSQL during development. Maintaining [parity between your development](http://www.12factor.net/dev-prod-parity) and deployment environments prevents subtle bugs from being introduced because of differences between your environments.
-</div>
-
 <div class="callout" markdown="1">
 我々は、開発環境でのPostgreSQLの使用を強く推奨します。[開発環境とデプロイ環境の同等性](http://www.12factor.net/dev-prod-parity)を保つことは、環境の違いにより発生する些細なバグを防ぐことになります。
 </div>
 
-
-If you did not specify `postgresql` while creating your app (using `--database=postgresql`) you will need to add the `pg` gem to your Rails project. Edit your `Gemfile` and change this line:
-
-アプリ作成時、`--database=postgresql`のパラメータを指定し、`postgresql`の使用を明示していないのであれば、`pg`というgemをRailsプロジェクトに追加する必要があります。`Gemfile`内の該当箇所を下記のように変更して下さい。
+アプリ作成時、`--database=postgresql`のパラメータを指定し、`postgresql`の使用を明示していないのであれば、`pg`というgemをRailsプロジェクトに追加する必要があります。`Gemfile`内の該当箇所を下記のように変更して下さい。:
 
     :::ruby
     gem 'sqlite3'
 
-To this:
-こちらに変更します。:
+上記箇所をこちらに変更します。:
 
     :::ruby
     gem 'pg'
 
-And re-install your dependencies (to generate a new `Gemfile.lock`):
 依存しているgemの再インストールをして下さい。（新規の`Gemfile.lock`を生成するためです。）:
 
     :::term
     $ bundle install
 
-You can get more information on why this change is needed and how to configure your app to run postgres locally see [why you cannot use Sqlite3 on Heroku](https://devcenter.heroku.com/articles/sqlite3).
+なぜこの変更が必要か、また、postgresをローカル環境で実行させるアプリの設定方法に関しては、より多くの情報を得ることが可能です。こちらを参照して下さい。[HerokuでSqlite3が使用出来ない理由](sqlite3)
 
-なぜこの変更が必要か、また、postgresをローカル環境で実行させるアプリの設定方法に関しては、より多くの情報を得ることが可能です。こちらを参照して下さい。[HerokuでSqlite3が使用出来ない理由](https://github.com/herokaijp/devcenter/wiki/sqlite3)
-
-
-
-Specify Ruby version in app
 アプリで使うRubyのバージョンの明示
 ---------------------------
-
-Rails 4 requires Ruby 1.9.3 or above. Heroku has a recent version of Ruby installed, however you can specify an exact version by putting this in your `Gemfile` add:
-
 Rails 4では、Ruby 1.9.3、またはそれ以降のRubyを必要とします。Herokuは、直近のバージョンのRubyをインストールしますが、`Gemfile`に以下のように追記することで、バージョンを明示することも可能です。:
 
     :::ruby
@@ -152,9 +91,7 @@ Rails 4では、Ruby 1.9.3、またはそれ以降のRubyを必要とします�
     :::ruby
     ruby "2.0.0"
 
-You should also be running the same version of Ruby locally. You can verify by running `$ ruby -v`. You can get more information on [specifying your Ruby version on Heroku here](https://devcenter.heroku.com/articles/ruby-versions).
-
-ローカルでは、同一のバージョンのRubyを使うべきです。`$ ruby -v`コマンドを実行することで、どのバージョンを使っているかを確認することが出来ます。より詳細な情報はこちら[specifying your Ruby version on Heroku](https://github.com/herokaijp/devcenter/wiki/ruby-versions)を参照して下さい。
+ローカルでも、同一のバージョンのRubyを使うべきです。`$ ruby -v`コマンドを実行することで、どのバージョンを使っているかを確認することが出来ます。より詳細な情報はこちら[Herokuで使用するRubyのバージョンを明示する](ruby-versions)を参照して下さい。
 
 
 
@@ -525,6 +462,7 @@ Foremanを使って、Procfileをローカル環境でテストしてみまし�
     18:24:57 web.1  | I, [2013-03-13T18:24:57.647574 #18795]  INFO -- : worker=0 ready
 
 Looks good, so press Ctrl-C to exit. Deploy your changes to Heroku:
+問題が無さそうです。Ctrl-Cを押し、Foremanを終了させて下さい。変更箇所をHerokuへデプロイして下さい。:
 
     :::term
     $ git add .
@@ -532,6 +470,7 @@ Looks good, so press Ctrl-C to exit. Deploy your changes to Heroku:
     $ git push heroku
 
 Check `ps`, you'll see the web process uses your new command specifying Unicorn as the web server
+`ps`コマンドを打ってみて下さい。webプロセスがUnicornをwebサーバーとして使用していることを確認することが出来ます。
 
     :::term
     $ heroku ps
@@ -540,6 +479,7 @@ Check `ps`, you'll see the web process uses your new command specifying Unicorn 
     web.1 starting for 3s unicorn -p $..
 
 The logs also reflect that we are now using Unicorn:
+Unicornを使用していることは、ログにも反映されます。:
 
     :::term
     $ heroku logs
@@ -555,21 +495,34 @@ The logs also reflect that we are now using Unicorn:
     2013-03-14T01:58:01+00:00 heroku[web.1]: State changed from starting to up
 
 ## Rails Asset Pipeline
+## Railsのアセットパイプライン
 
 There are several options for invoking the [Rails asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html) when deploying to Heroku. For full details please see the [Rails 3.1+ Asset Pipeline on Heroku Cedar](rails3x-asset-pipeline-cedar) article.
 
+Herokuへディプロイする際、[Railsのアセットパイプライン](http://guides.rubyonrails.org/asset_pipeline.html)の呼び出しには、いくつかのオプションがあります。詳細は、[Rails 3.1+ Asset Pipeline on Heroku Cedar](rails3x-asset-pipeline-cedar)を参照して下さい。
+
 The `config.assets.initialize_on_precompile` option has been removed and not needed for Rails 4. Also, any failure in asset compilation will now cause the push to fail.
 
+Rails 4では`config.assets.initialize_on_precompile`オプションはリムーブされ、必要無くなりました。また、アセットのコンパイル時のエラーは、プッシュ時のエラーの原因ともなります。
+
+
 Troubleshooting
+トラブルシューティング
 ---------------
 
 If you push up your app and it crashes (`heroku ps` shows state `crashed`), check your logs to find out what went wrong. Here are some common problems.
 
+アプリをプッシュ時に、クラッシュ（`heroku ps`コマンドが`crashed`というステートを返します）した場合は、何が問題であったかをログで確認して下さい。一般的な問題をいくつかご紹介します。
+
 ### Runtime dependencies on development/test gems
+### 開発環境とテスト環境のgemにおけるランタイムの依存関係
 
 If you're missing a gem when you deploy, check your Bundler groups. Heroku builds your app without the `development` or `test` groups, and if you app depends on a gem from one of these groups to run, you should move it out of the group.
 
+ディプロイ時にgemが見つからない状態となっているのであれば、Bundlerのグループを確認してみて下さい。Herokuでは、開発環境やテスト環境のグループを無視して、アプリを構築します。あなたのアプリが、これらのグループのgemに依存しているのであれば、そのgemをこれらのグループの外に記述してみて下さい。
+
 One common example using the RSpec tasks in your `Rakefile`. If you see this in your Heroku deploy:
+`Rakefile`内のRSpecタスクを使った一般的な例を挙げてみます。Herokuへのディプロイ時に下記を見ることがあるなら:
 
     :::term
     $ heroku run rake -T
@@ -578,6 +531,7 @@ One common example using the RSpec tasks in your `Rakefile`. If you see this in 
     no such file to load -- rspec/core/rake_task
 
 Then you've hit this problem. First, duplicate the problem locally:
+次にこの問題にも遭遇するでしょう。最初に、以下のようにローカルでも同様の問題を発生させて下さい。:
 
     :::term
     $ bundle install --without development:test
@@ -587,6 +541,7 @@ Then you've hit this problem. First, duplicate the problem locally:
     no such file to load -- rspec/core/rake_task
 
 Now you can fix it by making these Rake tasks conditional on the gem load. For example:
+gemロード時に、これらのRakeタスクを条件付きにすることで、この問題をフィックス出来ます。例えば以下のような感じです。:
 
 ### Rakefile
 
@@ -604,3 +559,4 @@ Now you can fix it by making these Rake tasks conditional on the gem load. For e
     end
 
 Confirm it works locally, then push to Heroku.
+ローカルで動作することを確認した上で、Herokuへプッシュして下さい。
