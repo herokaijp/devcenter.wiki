@@ -13,15 +13,16 @@
 
 一度インストールできると、`heroku`コマンドがシェルから使えるようになります。アカウントを作ったときに使ったE-mailアドレスやパスワードを使ってログインしてみます : 
 
-    :::term
-    $ heroku login
-    Enter your Heroku credentials.
-    Email: adam@example.com
-    Password: 
-    Could not find an existing public key.
-    Would you like to generate one? [Yn] 
-    Generating new SSH public key.
-    Uploading ssh public key /Users/adam/.ssh/id_rsa.pub
+```term
+$ heroku login
+Enter your Heroku credentials.
+Email: adam@example.com
+Password: 
+Could not find an existing public key.
+Would you like to generate one? [Yn] 
+Generating new SSH public key.
+Uploading ssh public key /Users/adam/.ssh/id_rsa.pub
+```
 
 プロンプトでエンターキーをおすと、存在している`ssh`キーか新しいものをアップロードしてくれます。後でコードをプッシュするときに使います。キーに関する更なる情報については、[SSHキーの管理](keys)を確認してください。
 
@@ -31,36 +32,39 @@
 
 ### src/main/scala/Web.scala
 
-    :::scala
-    import org.jboss.netty.handler.codec.http.{HttpRequest, HttpResponse}
-    import com.twitter.finagle.builder.ServerBuilder
-    import com.twitter.finagle.http.{Http, Response}
-    import com.twitter.finagle.Service
-    import com.twitter.util.Future
-    import java.net.InetSocketAddress
-    import util.Properties
 
-    object Web {
-      def main(args: Array[String]) {
-        val port = Properties.envOrElse("PORT", "8080").toInt
-        println("Starting on port:"+port)
-        ServerBuilder()
-          .codec(Http())
-          .name("hello-server")
-          .bindTo(new InetSocketAddress(port))
-          .build(new Hello)
-        println("Started.")
-      }
-    }
+```scala
+import org.jboss.netty.handler.codec.http.{HttpRequest, HttpResponse}
+import com.twitter.finagle.builder.ServerBuilder
+import com.twitter.finagle.http.{Http, Response}
+import com.twitter.finagle.Service
+import com.twitter.util.Future
+import java.net.InetSocketAddress
+import util.Properties
 
-    class Hello extends Service[HttpRequest, HttpResponse] {
-      def apply(req: HttpRequest): Future[HttpResponse] = {
-        val response = Response()
-        response.setStatusCode(200)
-        response.setContentString("Hello World")
-        Future(response)
-      }
-    }
+object Web {
+  def main(args: Array[String]) {
+    val port = Properties.envOrElse("PORT", "8080").toInt
+    println("Starting on port:"+port)
+    ServerBuilder()
+      .codec(Http())
+      .name("hello-server")
+      .bindTo(new InetSocketAddress(port))
+      .build(new Hello)
+    println("Started.")
+  }
+}
+
+class Hello extends Service[HttpRequest, HttpResponse] {
+  def apply(req: HttpRequest): Future[HttpResponse] = {
+    val response = Response()
+    response.setStatusCode(200)
+    response.setContentString("Hello World")
+    Future(response)
+  }
+}
+```
+
 
 ## sbtを使った依存ファイル郡の宣言
 
@@ -68,27 +72,28 @@ Herokuはアプリケーションを、`project/build.properties`の存在によ
 
 ### project/build.properties
 
-    :::scala
     sbt.version=0.12.0
 
 sbtと一緒に、[light](https://github.com/harrah/xsbt/wiki/Basic-Configuration)や[full](https://github.com/harrah/xsbt/wiki/Full-Configuration)のビルド構成を使用する事ができます。私たちはlightの構成を使用していきます。ルートディレクトリの中にある`build.sbt`に依存ファイルを宣言してきます : 
 
 ### build.sbt
 
-    :::scala
-    import com.typesafe.startscript.StartScriptPlugin
-    
-    seq(StartScriptPlugin.startScriptForClassesSettings: _*)
 
-    name := "hello"
-    
-    version := "1.0"
-    
-    scalaVersion := "2.9.2"
-    
-    resolvers += "twitter-repo" at "http://maven.twttr.com"
-    
-    libraryDependencies ++= Seq("com.twitter" % "finagle-core" % "1.9.0", "com.twitter" % "finagle-http" % "1.9.0")
+```scala
+import com.typesafe.startscript.StartScriptPlugin
+
+seq(StartScriptPlugin.startScriptForClassesSettings: _*)
+
+name := "hello"
+
+version := "1.0"
+
+scalaVersion := "2.9.2"
+
+resolvers += "twitter-repo" at "http://maven.twttr.com"
+
+libraryDependencies ++= Seq("com.twitter" % "finagle-core" % "1.9.0", "com.twitter" % "finagle-http" % "1.9.0")
+```
 
 ## スタートスクリプトプラグインの追加
 
@@ -98,10 +103,12 @@ sbtと一緒に、[light](https://github.com/harrah/xsbt/wiki/Basic-Configuratio
 
 #### project/build.sbt
 
-    :::scala
-    resolvers += Classpaths.typesafeResolver
 
-    addSbtPlugin("com.typesafe.startscript" % "xsbt-start-script-plugin" % "0.5.3")
+```scala
+resolvers += Classpaths.typesafeResolver
+
+addSbtPlugin("com.typesafe.startscript" % "xsbt-start-script-plugin" % "0.5.3")
+```
 
 この`stage`タスクは、慣習によって、適切に実行されるためのアプリケーションの準備のために必要とされるタスクを実行します。実行のためのアプリケーションの準備に対してのアプローチがが違う他のプラグインも同様に、`stage`を定義していることがあります。
 
@@ -111,7 +118,6 @@ sbtと一緒に、[light](https://github.com/harrah/xsbt/wiki/Basic-Configuratio
 
 `system.properties`はこのような見た目をしています : 
 
-    :::term
     java.runtime.version=1.7
 
 Java 6, 7, 8(ラムダ式が使えます) のそれぞれで、1.6, 1.7, 1.8(1.8はベータです)を指定することができます。
@@ -120,7 +126,7 @@ Java 6, 7, 8(ラムダ式が使えます) のそれぞれで、1.6, 1.7, 1.8(1.8
 
 ローカルであなたのアプリケーションをビルドします :
 
-    :::term
+    
     $ sbt clean compile stage
     ...
     [info] Compiling 1 Scala source to .../target/scala-2.9.2/classes...
@@ -142,7 +148,7 @@ Java 6, 7, 8(ラムダ式が使えます) のそれぞれで、1.6, 1.7, 1.8(1.8
 
 これで[Foreman](http://blog.daviddollar.org/2011/05/06/introducing-foreman.html) を使って、ローカルであなたのアプリケーションを開始出来るようになりました。(Toolbeltの一部としてインストールされています) : 
 
-    :::term
+    
     $ foreman start
     11:53:15 web.1     | started with pid 2281
     11:53:15 web.1     | Starting on port:5000
@@ -163,7 +169,7 @@ Java 6, 7, 8(ラムダ式が使えます) のそれぞれで、1.6, 1.7, 1.8(1.8
 
 今、私たちはアプリの中に３つの主要な構成要素を持っています。`build.sbt`の中の依存関係ファイル、`Procfile`の中のプロセスタイプ、そして`src/main/Web.scala`の中にある私たちのアプリのソースです。Gitに追加していきましょう : 
 
-    :::term
+    
     $ git init
     $ git add .
     $ git commit -m "init"
@@ -172,7 +178,7 @@ Java 6, 7, 8(ラムダ式が使えます) のそれぞれで、1.6, 1.7, 1.8(1.8
 
 (Herokuの)アプリケーションを作成します :
 
-    :::term
+    
     $ heroku create
     Creating warm-frost-1289... done, stack is cedar
     http://warm-frost-1289.herokuapp.com/ | git@heroku.com:warm-frost-1289.git
@@ -180,7 +186,7 @@ Java 6, 7, 8(ラムダ式が使えます) のそれぞれで、1.6, 1.7, 1.8(1.8
 
 コードをデプロイします :
 
-    :::term
+    
     $ git push heroku master
     Counting objects: 14, done.
     Delta compression using up to 4 threads.
@@ -213,12 +219,12 @@ Herokuにコードをデプロイしました、そして`Procfile`の中にプ�
 
 `web`プロセスタイプが実行されているdynoがあることを確かめてみましょう : 
 
-    :::term
+    
     $ heroku ps:scale web=1
 
 アプリケーションのdynoの状態を確認することができます。この`heroku ps`コマンドはあなたのアプリケーションの実行中のdynoをリストします : 
 
-    :::term
+    
     $ heroku ps
     === web: `target/start Web`
     web.1: up for 5s
@@ -227,7 +233,7 @@ Herokuにコードをデプロイしました、そして`Procfile`の中にプ�
 
 `heroku open`を使ってブラウザでアプリを確認することができます。
 
-    :::term
+    
     $ heroku open
     Opening warm-frost-1289... done
 
@@ -237,12 +243,12 @@ Herokuにコードをデプロイしました、そして`Procfile`の中にプ�
 
 これを避けるために、web dynoを１個以上に増やすことが出来ます。例えば : 
 
-    :::term
+    
     $ heroku ps:scale web=2
 
 それぞれのアプリケーションごとに、Herokuは[750時間のdyno無料利用時間](usage-and-billing#750-free-dyno-hours-per-app)を提供しています。2個のdynoで動いているアプリケーションは、月々のこの無料利用時間を超える可能性が高いので、増やしたものを戻してみましょう : 
 
-    :::term
+    
     $ heroku ps:scale web=1
 
 ## ログの確認
@@ -251,7 +257,7 @@ Herokuは、アプリケーションの内容物を実行しているすべて�
 
 [ログ用コマンド](logging)の一つを使って、実行中のあなたのアプリケーションの情報を見てみましょう。`heroku logs` を実行します。 :
 
-    :::term
+    
     $ heroku logs
     2011-08-18T00:13:41+00:00 heroku[web.1]: Starting process with command `target/start Web `
     2011-08-18T00:14:18+00:00 app[web.1]: Starting on port:28328
@@ -262,7 +268,7 @@ Herokuは、アプリケーションの内容物を実行しているすべて�
 
 Herokuでは、必要な時にスクリプトとそのためだけに実行されるアプリケーションである[one-off dyno](oneoff-admin-ps)の中で、`heroku run`を使って、コマンドを実行することが可能です。 あなたのアプリケーションの環境の中で実験のために、ローカルのターミナルでREPLプロセスを実行するためにこれを使います : 
 
-    :::term
+    
     $ heroku run sbt console
     Running sbt console attached to terminal... up, run.1
     [info] Loading global plugins from /app/.sbt_home/.sbt/plugins
@@ -298,23 +304,23 @@ Herokuでは、必要な時にスクリプトとそのためだけに実行さ�
 
 ### src/main/scala/Demo.scala
 
-    :::scala
-    object Demo {
-      def main(args:Array[String]){
-        println("Hello From Demo")
-      }
-    }
+
+```scala
+object Demo {
+  def main(args:Array[String]){
+    println("Hello From Demo")
+  }
+}
+```
 
 コミットしてデプロイをします : 
 
-    :::term
     $ git add src/main/scala/Demo.scala
     $ git commit -m "demo class"
     $ git push heroku master
 
 そして、One-offプロセスを実行します : 
 
-    :::term
     $ heroku run 'target/start Demo'
     Running target/start Demo attached to terminal... up, run.1
     Hello From Demo
@@ -333,3 +339,4 @@ sbtは過去数年の間に急速な開発がなされてきました、その�
 * [HerokuでのAkkaとScalaを使ったスケールアウト](scaling-out-with-scala-and-akka)はAkkaとScalaの使用について詳しく書かれています。
 * [Heroku Scala サポート](scala-support)はHerokuのScalaのサポートについてのリファレンスドキュメントを提供しています。
 * アプリケーションを書いたり、構成したり、デプロイしたり、実行する時に直面するだろう概念について、技術的な大枠を知りたい場合は[Herokuの仕組み](how-heroku-works)を読むといいかもしれません。
+
