@@ -74,7 +74,7 @@ Herokuはアプリケーションを、`project/build.properties`の存在によ
 
     sbt.version=0.12.0
 
-sbtと一緒に、[light](https://github.com/harrah/xsbt/wiki/Basic-Configuration)や[full](https://github.com/harrah/xsbt/wiki/Full-Configuration)のビルド構成を使用する事ができます。私たちはlightの構成を使用していきます。ルートディレクトリの中にある`build.sbt`に依存ファイルを宣言してきます : 
+sbtと一緒に、[light](http://www.scala-sbt.org/release/docs/Getting-Started/Basic-Def)や[full](http://www.scala-sbt.org/release/docs/Getting-Started/Full-Def)のビルド構成を使用する事ができます。私たちはlightの構成を使用していきます。ルートディレクトリの中にある`build.sbt`に依存ファイルを宣言してきます : 
 
 ### build.sbt
 
@@ -339,4 +339,3 @@ sbtは過去数年の間に急速な開発がなされてきました、その�
 * [HerokuでのAkkaとScalaを使ったスケールアウト](scaling-out-with-scala-and-akka)はAkkaとScalaの使用について詳しく書かれています。
 * [Heroku Scala サポート](scala-support)はHerokuのScalaのサポートについてのリファレンスドキュメントを提供しています。
 * アプリケーションを書いたり、構成したり、デプロイしたり、実行する時に直面するだろう概念について、技術的な大枠を知りたい場合は[Herokuの仕組み](how-heroku-works)を読むといいかもしれません。
-
