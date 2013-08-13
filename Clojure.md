@@ -4,8 +4,8 @@
 -------------
 
 * インストールされたバージョンの[Leiningen](https://github.com/technomancy/leiningen#readme)とJVMを含んだ、基本的なClojureの知識。
-* あなたのアプリケーションは[Leiningen](http://leiningen.org)を使用します。この記事はLeiningen 2.xの使用を前提にしていますが、1.xも[同様に利用可能です](clojure-support)。
-* あなたのアプリケーションは[OpenJDK](http://openjdk.java.net/) の[version 6、もしくは 7](customizing-the-jdk)で走ります。
+* あなたのアプリケーションは[Leiningen](http://leiningen.org)を使用する必要があります。この記事はLeiningen 2.xの使用を前提にしていますが、1.xも[同様に利用可能です](clojure-support)。
+* あなたのアプリケーションは[OpenJDK](http://openjdk.java.net/) の[version 6、もしくは 7](customizing-the-jdk)で走る必要があります。
 * Herokuのユーザアカウント。[こちらで無料で簡単に取得ができます](https://api.heroku.com/signup/devcenter)。
 
 ## ローカルの開発環境の設定
