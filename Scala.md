@@ -335,7 +335,7 @@ sbtは過去数年の間に急速な開発がなされてきました、その�
 
 ## 次のステップ
 
-* Scalaアプリケーションの開発とデプロイについて更に学ぶために[Scala category](/categories/scala)へ訪問しましょう。
+* Scalaアプリケーションの開発とデプロイについて更に学ぶために[Scala category](https://devcenter.heroku.com/categories/scala)へ訪問しましょう。
 * [HerokuでのAkkaとScalaを使ったスケールアウト](scaling-out-with-scala-and-akka)はAkkaとScalaの使用について詳しく書かれています。
 * [Heroku Scala サポート](scala-support)はHerokuのScalaのサポートについてのリファレンスドキュメントを提供しています。
 * アプリケーションを書いたり、構成したり、デプロイしたり、実行する時に直面するだろう概念について、技術的な大枠を知りたい場合は[Herokuの仕組み](how-heroku-works)を読むといいかもしれません。
