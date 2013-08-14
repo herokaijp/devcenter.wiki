@@ -59,7 +59,7 @@ Herokuの統合環境は、以前、Railsのプラグインを使用すること
 Postgresの使用
 ------------
 <div class="callout" markdown="1">
-我々は、開発環境でのPostgreSQLの使用を強く推奨します。[開発環境とデプロイ環境の同等性](http://www.12factor.net/dev-prod-parity)を保つことは、環境の違いにより発生する些細なバグを防ぐことになります。
+我々は、開発環境でのPostgreSQLの使用を強く推奨します。<a href=http://www.12factor.net/dev-prod-parity>開発環境とデプロイ環境の同等性</a>を保つことは、環境の違いにより発生する些細なバグを防ぐことになります。
 </div>
 
 アプリ作成時、`--database=postgresql`のパラメータを指定し、`postgresql`の使用を明示していないのであれば、`pg`というgemをRailsプロジェクトに追加する必要があります。`Gemfile`内の該当箇所を下記のように変更して下さい。:
@@ -468,4 +468,3 @@ gemロード時に、これらのRakeタスクを条件付きにすることで�
     end
 
 ローカルで動作することを確認した上で、Herokuへプッシュして下さい。
-
