@@ -227,36 +227,25 @@ Railsアプリが格納されているディレクトリにいることを確認
 
 注意：Rails 4では、本番環境に静的インデックスのページを管理しなくなりました。新規のアプリを作成した場合、ルートとなるページは存在しないこととなるでしょう。
 
-
-## Migrate your database
 ## データベースのマイグレート
 
-If you are using the database in your application you need to manually migrate the database by running:
-アプリケーションにデータベースをお使いでしたら、下記のコマンドを実行することで、手動でデータベースをマイグレートする必要があります。
+アプリケーションにデータベースをお使いでしたら、下記のコマンドを実行することで、手動でデータベースをマイグレートする必要があります。:
 
     :::term
     $ heroku run rake db:migrate
 
-Any commands after the `heroku run` will be executed on a Heroku [dyno](dynos).
-`heroku run`の後に付加されたコマンドは全てHerokuの[dyno](wiki/dynos)上で実行されます。
+`heroku run`の後に付加されたコマンドは全てHerokuの[dyno](dynos)上で実行されます。
 
-## Visit your application
 ## アプリケーションへの訪問
-
-You've deployed your code to Heroku. You can now instruct Heroku to execute a process type. Heroku does this by running the associated command in a [dyno](dynos) - a lightweight container which is the basic unit of composition on Heroku.
 
 Herokuへのコードのデプロイは完了しましたので、Herokuへプロセスタイプを実行するよう指示を送ることが出来ます。Herokuでは、[dyno](dynos)上で関連するコマンドを実行することにより、これを実現しています。dynoとは、Herokuの構成における基本単位のことで、軽量なコンテナとなります。
 
-
-Let's ensure we have one dyno running the `web` process type:
 `web`プロセスタイプとして、1dynoが実行中であることを確認してみましょう。:
-
 
     :::term
     $ heroku ps:scale web=1
 
 
-You can check the state of the app's dynos. The `heroku ps` command lists the running dynos of your application:
 アプリのdynoの状態を確認することが可能です。`heroku ps`コマンドは、アプリケーションで実行されているdynoをリスト化します。:
 
     :::term
@@ -264,33 +253,22 @@ You can check the state of the app's dynos. The `heroku ps` command lists the ru
     === web: `rails server -p $PORT -e $RAILS_ENV`
     web.1: up for 5s
 
-Here, one dyno is running.
 1dynoが実行されていることを確認しました。
 
-We can now visit the app in our browser with `heroku open`.
 `heroku open`を実行することで、ブラウザ上でアプリを訪問することが可能です。
 
     :::term
     $ heroku open
     Opening calm-brook-1268... done
 
-Heroku gives you a default web app name for simplicty while you are developing. When you are ready to scale up and use Heroku for production you can add your own [Custom Domain](https://devcenter.heroku.com/articles/custom-domains).
+開発中、Herokuはデフォルトでアプリ名を提供してくれます。アプリをスケールする準備が整い、本番環境でHerokuを使用する際、[カスタムドメイン](custom-domains)を名称として追加することが可能です。
 
-開発中、Herokuはデフォルトでアプリ名を提供してくれます。アプリをスケールする準備が整い、本番環境でHerokuを使用する際、[カスタムドメイン](wiki/custom-domains)を名称として追加することが可能です。
-
-## View the logs
 ## ログの参照
 
-If you run into any problems getting your app to perform properly, you will first need to check the logs.
 アプリが正常に動作するよう開発を行っている際、何かしらの問題に遭遇したなら、まずは、ログを確認する必要があります。
 
+Herokuでは、時系列のイベントのストリームとしてログを扱います。ログは、アプリケーションのコンポーネントを実行する全dynoから収集されます。Herokuの[Logplex](logplex)は、これらの全イベントへのチャンネルとなります。
 
-Heroku treats logs as streams of time-ordered events aggregated from the output streams of all the dynos running the components of your application. Heroku’s [Logplex](logplex) provides a single channel for all of these events.
-
-Herokuでは、時系列のイベントのストリームとしてログを扱います。ログは、アプリケーションのコンポーネントを実行する全dynoから収集されます。
-
-
-You can view information about your running app using one of the [logging commands](logging), `heroku logs`:
 稼働中のアプリの情報を参照するには、`heroku logs`という[ログ用コマンド](logging)を実行することで可能となります。:
 
     :::term
@@ -302,43 +280,29 @@ You can view information about your running app using one of the [logging comman
     2013-02-26T01:47:35+00:00 app[web.1]: [2013-02-26 01:47:35] INFO  ruby 2.0.0 (2013-02-24) [x86_64-linux]
     2013-02-26T01:47:36+00:00 heroku[web.1]: State changed from starting to up
 
-
-You can also get the full stream of logs by running the logs command with the `--tail` flag like this:
 以下のように`--tail`フラグをコマンドに付加することで、全ストリームのログを取得することが可能です。:
 
     :::term
     $ heroku logs --tail
 
-
-## Dyno sleeping and scaling
 ## Dynoのスリープとスケール
 
-Having only a single web dyno running will result in the dyno [going to sleep](dynos#dyno-sleeping) after one hour of inactivity.  This causes a delay of a few seconds for the first request upon waking. Subsequent requests will perform normally.
+web dynoを1つだけ使用しているアプリでは、1時間アイドル状態が続いた場合、dynoが[スリープ状態](dynos#dyno-sleeping)となります。このことは、スリープ状態となってから最初のリクエストを受け付けた際に、アプリの起動が遅くなる原因となります。継続的にリクエストが発生する場合は、遅延なく通常通り動作します。
 
-web dynoを1つだけ使用しているアプリでは、1時間アイドル状態が続いた場合、dynoが[スリープ状態](wiki/dynos#dyno-sleeping)となります。このことは、スリープ状態となってから最初のリクエストを受け付けた際に、アプリの起動が遅くなる原因となります。継続的にリクエストが発生する場合は、遅延なく通常通り動作します。
-
-
-To avoid this, you can scale to more than one web dyno. For example:
 これを避けるために、下記の例のように、web dynoを1つ以上にスケールすることが可能です。:
 
     :::term
     $ heroku ps:scale web=2
 
-For each application, Heroku provides [750 free dyno-hours](usage-and-billing#750-free-dyno-hours-per-app).  Running your app at 2 dynos would exceed this free, monthly allowance, so let's scale back:
-
-Herokuは、アプリ毎に、[750時間フリーでdyno](usage-and-billing#750-free-dyno-hours-per-app)を提供しています。2つのdynoでアプリを実行している場合は、この制限を越えてしまうでしょう。そのため、以下のようにスケールを元に戻しましょう。:
+Herokuは、アプリ毎に[750時間フリーのdyno](usage-and-billing#750-free-dyno-hours-per-app)を提供しています。2つのdynoでアプリを実行している場合は、この制限を越えてしまうでしょう。そのため、以下のようにスケールを元に戻しましょう。:
 
     :::term
     $ heroku ps:scale web=1
 
-Console
--------
 コンソール
 -------
 
-Heroku allows you to run commands in a [one-off dyno](oneoff-admin-ps) - scripts and applications that only need to be executed when needed - using the `heroku run` command. Use this to launch a Rails console process attached to your local terminal for experimenting in your app's environment:
-
-Herokuは、`heroku run`コマンドを使用することで、[one-off dyno](oneoff-admin-ps)の仕組み内において、コマンドの実行を許可しています。one-off dynoとは、必要な時にのみ実行されるスクリプトとアプリケーションのことです。このone-off dynoをRailsのコンソールプロセスを起動させるのに使ってみて下さい。実際のアプリの環境で試験することが可能です。:
+Herokuは、`heroku run`コマンドを使用することで、[one-off dyno](one-off-dynos)の仕組み内において、コマンドの実行を許可しています。one-off dynoとは、必要な時にのみ実行されるスクリプトとアプリケーションのことです。このone-off dynoをRailsのコンソールプロセスを起動させるのに使ってみて下さい。実際のアプリの環境で試験することが可能です。:
 
 
     :::term
@@ -350,36 +314,28 @@ Herokuは、`heroku run`コマンドを使用することで、[one-off dyno](on
 Rake
 ----
 
-Rake can be run as an attached process exactly like the console:
 Rakeはコンソールと同様に付加プロセスとして実行することが出来ます。：
 
     :::term
     $ heroku run rake db:migrate
 
 
-Webserver
 Webサーバー
 ---------
 
-By default, your app's web process runs `rails server`, which uses Webrick. This is fine for testing, but for production apps you'll want to switch to a more robust webserver. On Cedar, [we recommend Unicorn as the webserver](ruby-production-web-server). Regardless of the webserver you choose, production apps should always specify the webserver explicitly in the `Procfile`.
+デフォルトで、`rails server`コマンドで使用されるWebサーバーは、Webrickとなります。これはテスト環境では良いかもしれません。ですが、本番環境ではもっと堅牢なWebサーバーへ切り替えたくなるかもしれません。Cedar上では、[Unicorn](Rails-unicorn)をWebサーバーとして使用することを推奨します。あなたが選択するWebサーバーがどれであれ、本番環境のアプリでは、常に`Procfile`へ、はっきりと使用するWebサーバーを明示するべきです。
 
-デフォルトで、`rails server`コマンドで使用されるWebサーバーは、Webrickとなります。これはテスト環境では良いかもしれません。ですが、本番環境ではもっと堅牢なWebサーバーへ切り替えたくなるかもしれません。Cedar上では、[Unicorn](ruby-production-web-server)をWebサーバーとして使用することを推奨します。あなたが選択するWebサーバーがどれであれ、本番環境のアプリでは、常に`Procfile`へ、はっきりと使用するWebサーバーを明示するべきです。
-
-First, add Unicorn to your application `Gemfile`:
 まず最初に、アプリの`Gemfile`へUnicornを追加して下さい。:
 
     gem 'unicorn'
 
-Run `$ bundle install`, now you are ready to configure your app to use Unicorn.
-`$ bundle install`を実行して下さい。実行することで、Unicornを使用するようにアプリを設定する準備が整います。
+`$ bundle install`を実行して下さい。実行することで、Unicornを使用するよう、アプリを設定する準備が整います。
 
-Create a configuration file for Unicorn at `config/unicorn.rb`:
 `config/unicorn.rb`にUnicorn用の設定ファイルを作成して下さい。:
 
     $ touch config/unicorn.rb
 
-Now we're going to add Unicorn specific configuration options, that we explain in detail in [Heroku's Unicorn documentation](https://devcenter.heroku.com/articles/rails-unicorn):
-現在、HerokuではUnicornに関する詳細な設定オプションを追加中です。詳細は、[Heroku's Unicorn documentation](rails-unicorn)に記載しています。:
+現在、HerokuではUnicornに関する詳細な設定オプションを追加中です。詳細は、[HerokuのUnicornに関するドキュメント](rails-unicorn)に記載しています。:
 
     # config/unicorn.rb
     worker_processes 3
@@ -407,27 +363,19 @@ Now we're going to add Unicorn specific configuration options, that we explain i
         ActiveRecord::Base.establish_connection
     end
 
-This default configuration assumes a standard Rails app with Active Record. You should get acquainted with the different options in [the official Unicorn documentation](http://unicorn.bogomips.org/Unicorn/Configurator.html).
-
 このデフォルト設定は、Active Recordを使用するスタンダードなRailsアプリで使われることを前提としています。[オフィシャルのUnicornに関するドキュメント](http://unicorn.bogomips.org/Unicorn/Configurator.html)にある異なるオプションに関しても、精通しておくべきでしょう。
 
 
-Finally you will need to tell Heroku how to run your Rails app by creating a `Procfile` in the root of your application directory.
-
-最後に、アプリケーションのルートディレクトリ上に`Procfile`を作成することで、あなたのRailsアプリがどのように動作するかをHerokuへ示す必要があります。
+最後に、アプリケーションのルートディレクトリ上に`Procfile`を作成することで、あなたのRailsアプリがどのように動作するかをHerokuへ伝える必要があります。
 
 ### Procfile
-
-Change the command used to launch your web process by creating a file called [Procfile](procfile) and entering this:
 
 [Procfile](procfile)というファイルを作成することで、webプロセスを起動するのに使用されるコマンドを下記のように変更して下さい。:
 
     web: bundle exec unicorn -p $PORT -c ./config/unicorn.rb
 
-Note: The case of `Procfile` is sensitive, the first letter must be uppercase.
 注意: `Procfile`という名称は繊細です。名称の1文字目は必ず大文字にして下さい。
 
-Test your Procfile locally using Foreman:
 Foremanを使って、Procfileをローカル環境でテストしてみましょう。:
 
     :::term
@@ -439,7 +387,6 @@ Foremanを使って、Procfileをローカル環境でテストしてみまし�
     18:24:56 web.1  | I, [2013-03-13T18:24:56.886272 #18795]  INFO -- : Refreshing Gem list
     18:24:57 web.1  | I, [2013-03-13T18:24:57.647574 #18795]  INFO -- : worker=0 ready
 
-Looks good, so press Ctrl-C to exit. Deploy your changes to Heroku:
 問題が無さそうです。Ctrl-Cを押し、Foremanを終了させて下さい。変更箇所をHerokuへデプロイして下さい。:
 
     :::term
@@ -447,7 +394,6 @@ Looks good, so press Ctrl-C to exit. Deploy your changes to Heroku:
     $ git commit -m "use unicorn via procfile"
     $ git push heroku
 
-Check `ps`, you'll see the web process uses your new command specifying Unicorn as the web server
 `ps`コマンドを打ってみて下さい。webプロセスがUnicornをwebサーバーとして使用していることを確認することが出来ます。
 
     :::term
@@ -456,7 +402,6 @@ Check `ps`, you'll see the web process uses your new command specifying Unicorn 
     ------------ ------------------ ------------------------------
     web.1 starting for 3s unicorn -p $..
 
-The logs also reflect that we are now using Unicorn:
 Unicornを使用していることは、ログにも反映されます。:
 
     :::term
@@ -472,35 +417,23 @@ Unicornを使用していることは、ログにも反映されます。:
     2013-03-14T01:58:01+00:00 app[web.1]: I, [2013-03-14T01:58:01.347337 #4]  INFO -- : worker=0 ready
     2013-03-14T01:58:01+00:00 heroku[web.1]: State changed from starting to up
 
-## Rails Asset Pipeline
 ## Railsのアセットパイプライン
 
-There are several options for invoking the [Rails asset pipeline](http://guides.rubyonrails.org/asset_pipeline.html) when deploying to Heroku. For full details please see the [Rails 3.1+ Asset Pipeline on Heroku Cedar](rails3x-asset-pipeline-cedar) article.
-
 Herokuへディプロイする際、[Railsのアセットパイプライン](http://guides.rubyonrails.org/asset_pipeline.html)の呼び出しには、いくつかのオプションがあります。詳細は、[Rails 3.1+ Asset Pipeline on Heroku Cedar](rails3x-asset-pipeline-cedar)を参照して下さい。
-
-The `config.assets.initialize_on_precompile` option has been removed and not needed for Rails 4. Also, any failure in asset compilation will now cause the push to fail.
 
 Rails 4では`config.assets.initialize_on_precompile`オプションはリムーブされ、必要無くなりました。また、アセットのコンパイル時のエラーは、プッシュ時のエラーの原因ともなります。
 
 
-Troubleshooting
 トラブルシューティング
 ---------------
 
-If you push up your app and it crashes (`heroku ps` shows state `crashed`), check your logs to find out what went wrong. Here are some common problems.
-
 アプリをプッシュ時に、クラッシュ（`heroku ps`コマンドが`crashed`というステートを返します）した場合は、何が問題であったかをログで確認して下さい。一般的な問題をいくつかご紹介します。
 
-### Runtime dependencies on development/test gems
 ### 開発環境とテスト環境のgemにおけるランタイムの依存関係
-
-If you're missing a gem when you deploy, check your Bundler groups. Heroku builds your app without the `development` or `test` groups, and if you app depends on a gem from one of these groups to run, you should move it out of the group.
 
 ディプロイ時にgemが見つからない状態となっているのであれば、Bundlerのグループを確認してみて下さい。Herokuでは、開発環境やテスト環境のグループを無視して、アプリを構築します。あなたのアプリが、これらのグループのgemに依存しているのであれば、そのgemをこれらのグループの外に記述してみて下さい。
 
-One common example using the RSpec tasks in your `Rakefile`. If you see this in your Heroku deploy:
-`Rakefile`内のRSpecタスクを使った一般的な例を挙げてみます。Herokuへのディプロイ時に下記を見ることがあるなら:
+`Rakefile`内のRSpecタスクを使った一般的な例を挙げてみます。Herokuへのディプロイ時に下記のエラーを見ることがあるなら:
 
     :::term
     $ heroku run rake -T
@@ -508,8 +441,7 @@ One common example using the RSpec tasks in your `Rakefile`. If you see this in 
     rake aborted!
     no such file to load -- rspec/core/rake_task
 
-Then you've hit this problem. First, duplicate the problem locally:
-次にこの問題にも遭遇するでしょう。最初に、以下のようにローカルでも同様の問題を発生させて下さい。:
+次にこの問題にも遭遇するでしょう。最初に、以下のようにローカルでも同様の現象を発生させて下さい。:
 
     :::term
     $ bundle install --without development:test
@@ -518,7 +450,6 @@ Then you've hit this problem. First, duplicate the problem locally:
     rake aborted!
     no such file to load -- rspec/core/rake_task
 
-Now you can fix it by making these Rake tasks conditional on the gem load. For example:
 gemロード時に、これらのRakeタスクを条件付きにすることで、この問題をフィックス出来ます。例えば以下のような感じです。:
 
 ### Rakefile
@@ -536,5 +467,5 @@ gemロード時に、これらのRakeタスクを条件付きにすることで�
     rescue LoadError
     end
 
-Confirm it works locally, then push to Heroku.
 ローカルで動作することを確認した上で、Herokuへプッシュして下さい。
+
