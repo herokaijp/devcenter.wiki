@@ -93,15 +93,10 @@ Rails 4では、Ruby 1.9.3、またはそれ以降のRubyを必要とします�
 
 ローカルでも、同一のバージョンのRubyを使うべきです。`$ ruby -v`コマンドを実行することで、どのバージョンを使っているかを確認することが出来ます。より詳細な情報はこちら[Herokuで使用するRubyのバージョンを明示する](ruby-versions)を参照して下さい。
 
-
-
-Store your app in git
 Gitへアプリを保存
 ---------------------
 
-Heroku relies on [git](http://git-scm.com/), a distributed source control managment tool, for deploying your project. If your project is not already in git first verify that `git` is on your system:
-
-Herokuは、プロジェクトのデプロイをする際、[git](http://git-scm.com/)のシステムに依存しています。gitは、分散型バージョン管理システムです。プロジェクトが未だgitに存在しない場合、まずは、システム内に`git`がインストールされているかを確認して下さい。
+Herokuは、プロジェクトのデプロイをする際、[git](http://git-scm.com/)のシステムに依存しています。gitとは、分散型バージョン管理システムのことです。プロジェクトが未だgitに保存されていない場合、まずは、システム内に`git`がインストールされているかを確認して下さい。
 
     :::term
     $ git --help
@@ -112,29 +107,20 @@ Herokuは、プロジェクトのデプロイをする際、[git](http://git-scm
                <command> [<args>]
     # ...
 
-If you don't see any output or get `command not found` you will need to install it on your system, verify that the Heroku toolbelt is installed.
-
 上記のコマンドを実行しても、アウトプットが得られない場合や、`command not found`のエラーが返ってきた場合、gitをシステム内にインストールする必要があります。Heroku toolbeltがインストールされていることを確認して下さい。
 
-Once you've verified that git works, first make sure you are in your Rails app directory. Now run these three commands in your Rails app directory to initialize and commit your code to git:
-
-gitが機能していることが判明したら、次にRailsアプリのディレクトリに移動して下さい。その後で、Railsアプリのディレクトリで、下記の3つのコマンドを実行して下さい。このコマンドは、gitの初期化とコードをgitへコミットするためのものです。:
+gitが機能していることが分かれば、次にRailsアプリのディレクトリに移動して下さい。その後で、Railsアプリのディレクトリで、下記の3つのコマンドを実行して下さい。このコマンドは、gitの初期化とコードをgitへコミットするためのものです。:
 
     :::term
     $ git init
     $ git add .
     $ git commit -m "init"
 
-
-Now that your application is committed to git you can deploy to Heroku.
 さて、あなたのアプリケーションがgitへコミットされました。これで、Herokuへのデプロイが可能となります。
 
-
-Deploy your application to Heroku
 アプリケーションをHerokuへデプロイ
 ----------------------
 
-Make sure you are in the directory that contains your Rails app, then create the app on Heroku:
 Railsアプリが格納されているディレクトリにいることを確認して下さい。その後で、Herokuへアプリをクリエイトします。:
 
     :::term
@@ -143,18 +129,13 @@ Railsアプリが格納されているディレクトリにいることを確認
     http://calm-brook-1268.herokuapp.com/ | git@heroku.com:calm-brook-1268.git
     Git remote heroku added
 
-Verify that the remote was added to your project by running
 下記のコマンドを実行することで、プロジェクトがリモートに追加されたことを確認して下さい。
 
     :::term
     $ git config -e
 
-If you do not see `fatal: not in a git directory` then you are safe to deploy to Heroku. After you deploy you will need to migrate your database, make sure it is properly scaled and use logs to debug any issues that come up.
+`fatal: not in a git directory`というエラーが出なければ、Herokuへのデプロイが安全に行える状態です。デプロイ後、データベースのマイグレートが必要となります。適切にスケールされていることを確認して下さい。また、今後発生し得る問題をデバグするには、ログを使用して下さい。
 
-`fatal: not in a git directory`というエラーが出なければ、Herokuへのデプロイが安全に行える状態です。デプロイ後、データベースのマイグレートが必要となります。適切にスケールされていることを確認して下さい。また、今後発生し得る問題をデバグするのにログを使用して下さい。
-
-
-Deploy your code:
 コードのデプロイ:
 
     :::term
@@ -244,10 +225,7 @@ Deploy your code:
      * [new branch]      master -> master
 
 
-
-Note: that Rails 4 no longer has a static index page in production, if you're using a new app, there may be no root page.
-
-注意：Rails 4では、本番環境に静的インデックスのページを管理しなくなりました。新規のアプリをお使いの場合、ルートとなるページは存在しないこととなります。
+注意：Rails 4では、本番環境に静的インデックスのページを管理しなくなりました。新規のアプリを作成した場合、ルートとなるページは存在しないこととなるでしょう。
 
 
 ## Migrate your database
