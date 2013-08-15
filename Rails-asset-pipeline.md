@@ -1,61 +1,61 @@
-Rails applications running on the Heroku Cedar stack can have the asset pipeline compiled locally, at deploy-time, or at run time. For new users, we recommend reading [our tutorial for creating a Rails 3.x app on Cedar](/articles/rails3) before proceeding further.
+HerokuのCedarスタック上で動くRailsアプリケーションはアセットパイプラインをローカルかデプロイ時、もしくは実行時にコンパイルした状態にすることができます。新しいユーザの方ならば、この先を進める前に[Cedar上でRails 3.xのアプリケションを作るためのチュートリアル](/articles/rails3)を読む事をおすすめします。
 
-The asset pipeline
+アセットパイプライン
 ------------------
 
-The Rails asset pipeline is supported on Heroku's Cedar stack. The new pipeline makes assets a first class citizen in the Rails stack. By default, Rails uses [CoffeeScript](http://jashkenas.github.com/coffee-script/) for JavaScript and [SCSS](http://sass-lang.com/) for CSS. DHH has a great introduction during his [keynote for RailsConf](http://www.youtube.com/watch?v=cGdCI2HhfAU).
+RailsのアセットパイプラインはHerokuのCedarスタックでサポートされています。新しいパイプラインはアセットをRailsスタックの中で１級の市民権を与えました。デフォルトで、RailsはJavaScriptを書くために[CoffeeScript](http://jashkenas.github.com/coffee-script/)を使用し、CSSを書くために[SCSS](http://sass-lang.com/)を使用します。DHHは彼の[Railsカンファレンスでのキーノート](http://www.youtube.com/watch?v=cGdCI2HhfAU)の中で素晴らしいイントロダクションをしてくれました。
 
-The Rails asset pipeline provides an `assets:precompile` rake task to allow assets to be compiled and cached up front rather than compiled every time the app boots.
+Railsのアセットパイプラインはアセットをコンパイルし、毎回アプリが起動するたびにコンパイルされるよりも良い、フロントで常にキャッシュされた状態にしておく`assets:precompile`rakeタスクを提供します。
 
-There are three ways you can use the asset pipeline on Heroku. 
+Herokuでアセットパイプラインを使う方法は３つあります。
 
-1. Compiling assets locally.
-2. Compiling assets during slug compilation.
-3. Compiling assets during runtime.
+1. ローカルでアセットをコンパイルする。
+2. Slugを作っているときにアセットをコンパイルする。
+3. 実行時にアセットをコンパイルする。
 
-### Compiling assets locally ###
+### アセットをローカルでコンパイル
 
 <div class="callout" markdown="1">
-If a `public/assets/manifest.yml` is detected in your app, Heroku will assume you are handling asset compilation yourself and will not attempt to compile your assets.
+もし、`public/assets/manifest.yml`があなたのアプリケーション内で見つかったら、Herokuはあなた自身でアセットのコンパイルを管理すると仮定し、Heroku自身ではアセットをコンパイルしません。
 </div>
 
-To compile your assets locally, run the `assets:precompile` task locally on your app. Make sure to use the `production` environment so that the production version of your assets are generated.
+ローカルであなたのアセットをコンパイルするためには、`assets:precompile`タスクをローカルで、あなたのアプリケーション上で実行してください。プロダクション環境のアセットが生成されるように、`production`環境を使う事を忘れないでください。
 
     :::term
     RAILS_ENV=production bundle exec rake assets:precompile
 
-A `public/assets` directory will be created. Inside this directory you'll find a `manifest.yml` which includes the md5sums of the compiled assets. Adding `public/assets` to your git repository will make it available to Heroku.
+`public/assets`ディレクトリが作成されます。このディレクトリの中に、コンパイルされたアセットのmd5sumsが含まれている`manifest.yml`があると思います。`public/assets`をあなたのGitリポジトリにAddする事で、Herokuで利用可能になります。
 
     :::term
     git add public/assets
     git commit -m "vendor compiled assets"
 
-Now when pushing, the output should show that your locally compiled assets were detected:
+Pushした時、出力されたメッセージの中に、あなたがローカルでアセットをコンパイルしたことを検知したメッセージががあるはずです : 
 
     :::term
     -----> Preparing Rails asset pipeline
            Detected manifest.yml, assuming assets were compiled locally
 
-### Compiling assets during slug compilation ###
+### Slug作成時のアセットのコンパイル
 
 <div class="callout" markdown="1">
-The app's config vars are not available in the environment during the slug compilation process. Because the app must be loaded to run the `assets:precompile` task, any initialization code that requires existence of config vars should gracefully handle the `nil` case.
+アプリケーションの設定変数は、Slugの作成種履中の環境では利用可能ではありません。なぜならアプリケーションは`assets:precompile`タスクを実行するためにロードされている必要があり、どんな環境変数を要求する初期化コードも`nil`の場合を十分に考慮して制御されなければいけないためです。
 </div>
 
-If you have not compiled assets locally, we will attempt to run the `assets:precompile` task during slug compilation. Your push output will show:
+もし、ローカルでアセットのコンパイルがガスんでいない場合、私たちは`assets:precomplie`タスクをSlugの作成中に実行しようとします。あなたのPush時の出力は以下のようになるでしょう : 
 
     :::term
     -----> Preparing Rails asset pipeline
            Running: rake assets:precompile
 
-Please see the Troubleshooting section below on explanations of how the rake task works during our slug compilation process.
+私たちのSlugの作成処理にRakeタスクがどのように動くのかという説明がある、下のトラブルシューティングのセクションを確認してください。
 
-### Compiling assets during runtime ###
+### 実行時のアセットのコンパイル
 
-If the `assets:precompile` task fails, the output will be displayed and runtime compilation of assets will be enabled:
+もし、`assets:precompile`タスクが失敗したら、実行時のアセットの収集がうまく行かなくなり、出力がそれを示します。
 
 <div class="callout" markdown="1">
-While runtime asset compilation will work, it should be used as a last resort. Using runtime compilation will require Rails to compile your assets each time a dyno boots up increasing the wait time for a new dyno to become available.
+実行時のアセットの収集がうまく動かない場合は、これは最後の手段として使われるべきです。実行時のコンパイルはRailsに対してアセットをDynoの起動時ごとにコンパイルすることを要求し、あたらしいDynoが利用可能になるウェイトタイムを増やすことになります。
 </div>
 
     :::term
@@ -65,56 +65,56 @@ While runtime asset compilation will work, it should be used as a last resort. U
            Precompiling assets failed, enabling runtime asset compilation
            Injecting rails31_enable_runtime_asset_compilation
 
-By default, Rails prevents assets from being compiled during runtime so we inject [this plugin](https://github.com/hone/rails31_enable_runtime_asset_compilation) to enable runtime asset compilation.
+デフォルトでは、Railsはアセットが実行時にコンパイルされることを阻止しようとします。そのため、私たちは実行時のアセットコンパイルを可能にするために、[このプラグイン](https://github.com/hone/rails31_enable_runtime_asset_compilation)を差し込んでいます。
 
-## Asset caching
+## アセットのキャッシュ
 
-Caching of static assets can be implemented in-application using the [Rack::Cache](rack-cache-memcached-static-assets-rails31) middleware or in a more distributed fashion with a [CDN](cdn-asset-host-rails31). Serving assets from your application does require dyno-resources so please consider an appropriate asset caching strategy for your needs.
+静的なアセットのキャッシュは、アプリケーション内で[Rack::Cache](rack-cache-memcached-static-assets-rails31)ミドルウェアを使うか、[CDN](cdn-asset-host-rails31)を使ってより分散的な状態で実現をすることができます。あなたのアプリケーションからアセットを提供する事は、Dynoのリソースを要求することになるため、あなたのニーズに合った適切なアセットキャッシュの方法を検討してください。
 
-Troubleshooting
+トラブルシューティング
 ---------------
 
-### assets:precompile failures
+### assets:precompile の失敗
 
-There's no fix or workaround at this time if assets:precompile is failing during slug compilation. Below we describe common issues you might run into and the reasons why it isn't working.
+Slugの作成時にassets:procompileが失敗している場合についての修正や対応は、今回ここにはありません。以下で私たちはなぜ動かないのかという理由について見てみたいと思います。
 
-The most common cause of failures in `assets:precompile` is an app that relies on having its environment present to boot. Your app's config vars are not present in the environment during slug compilation, so you should take steps to handle the `nil` case for config vars (and add-on resources) in your initializers.
+一番一般的な`assets:precompile`の失敗の原因は、アプリケーションが起動するためにその環境の存在に依存していることにあります。あなたのアプリケーションの設定変数はSlug作成時にその環境に存在していません、そのためあなたは、イニシャライザのなかで設定変数(またアドオン)について`nil`の場合を想定してハンドリングするようにステップをふむ必要があります。
 
-If you see something similar to the following:
+もし、以下のようなものを見た場合、 : 
 
     :::term
     could not connect to server: Connection refused
     Is the server running on host "127.0.0.1" and accepting
     TCP/IP connections on port xxxx?
 
-This means that your app is attempting to connect to the database as part of `rake assets:precompile`. Because the config vars are not present in the environment, we use a placeholder `DATABASE_URL` to satisfy Rails. The full command run during slug compilation is:
+これは、あなたのアプリケーションが`rake assets:precompile`の一部として、データベースに接続しようとしているところです。なぜなら、設定変数はその環境内で存在していないにもかかわらず、Railsを特定するために`DATABASE_URL`プレースホルダを使用しているためです。Slugの作成時に実行する完全なコマンドは以下の通りです : 
 
      env RAILS_ENV=production DATABASE_URL=scheme://user:pass@127.0.0.1/dbname bundle exec rake assets:precompile 2>&1
 
-* `scheme` will be replaced with an appropriate database adapter as detected from your `Gemfile`
+* `scheme` は`Gemfile`から転出された適切なデータベースのアダプタに置き換えられます。
 
-While precompiling assets, in Rails 3.x, you can prevent initializing your application and connecting to the database by ensuring that the following line is in your `config/application.rb`:
+アセットをプリコンパイルしている間、Rails 3.xでは、`config/applicaiton.rb`の中で以下の行をこの通りにすることでデータベースの接続と、初期化処理をしないようにすることができます。
 
     :::term
     config.assets.initialize_on_precompile = false
 
-In Rails 4.x this option has been removed and is no longer needed.
+Rails 4.x ではこのオプションは削除され、もう必要ありません。
 
-If `rake assets:precompile` is still not working, you can debug this locally by configuring a nonexistent database in your local `config/database.yml` and attempting to run `rake assets:precompile`. Ideally you should be able to run this command without connecting to the database.
+もし、`rake assets:precomile`がまだ動いているようであれば、存在していないデータベースを`config/database.yml`内で設定し、`rake assets:precompile`を実行しようとすることで、ローカルでこれをデバッグすることができます。理想的にはあなたはデータベースに接続することなしで、このコマンドが実行できるようになっているべきです。
 
 ### therubyracer
 
-If you were previously using `therubyracer` or `therubyracer-heroku`, these gems are no longer required and strongly discouraged as these gems use a very large amount of memory.
+もし、以前`therubyracer`か`therubyracer-heroku`を使っていた場合は、これらのGemがメモリの大部分を消費するため、もう必要となくなり、強く非推奨となりました。
 
-### Updating PATH
+### PATHの更新
 
-If you need to compile assets at runtime, you must add `bin` to your PATH to access the JavaScript runtime. Check your current configuration using `heroku config`:
+もし、実行時にアセットをコンパイルする必要があるばあい、JavaScriptの実行系にアクセスするため、必ずあなたのPATHに`bin`を追加してください。`heroku config`を使って現在のあなたの設定を確認してください : 
 
     :::term
     $ heroku config
     PATH => vendor/bundle/ruby/1.9.1/bin:/usr/local/bin:/usr/bin:/bin
 
-If your PATH variable does not include `bin` on its own, update it by running:
+もし、あなたのPATH変数がそれ自身に`bin`を含んでいない場合は、以下を実行することで更新をしてください : 
 
     :::term
     $ heroku config:set PATH=bin:vendor/bundle/ruby/1.9.1/bin:/usr/local/bin:/usr/bin:/bin
