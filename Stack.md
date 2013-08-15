@@ -1,6 +1,6 @@
-A stack is a complete deployment environment including the base operating system, the language runtime and associated libraries. As a result, different stacks support different runtime environments.  
+スタックは基本的なオペレーションシステム、言語の実行系と関連したライブラリを含んだ完全なデプロイ環境です。結果的に、異なったスタックは異なった実行環境をサポートします。
 
-## Stack summary
+## スタックの概要
 
 <table id="stack-compare" class="compare">
   <tr>
@@ -34,7 +34,7 @@ A stack is a complete deployment environment including the base operating system
   </tr>
 </table>
 
-The only stack on which you can provision new apps is [Cedar](cedar). The stack for existing apps can be determined using the `stack` [CLI](using-the-cli) command.
+あなたがアプリケーションを配備できるスタックを[Cedar](cedar)と言います。既存のアプリケーションのためのスタックは、`stack`という[CLI](using-the-cli)コマンドを使う事で調べる事が出来ます。
 
     :::term
     $ heroku stack
@@ -42,10 +42,10 @@ The only stack on which you can provision new apps is [Cedar](cedar). The stack 
       bamboo-ree-1.8.7
     * cedar
 
-Here, the app is running on [Celadon Cedar](cedar).
+このように、アプリケーションは[Celadon Cedar](cedar)の上で実行中です。
 
-## Migrating to Cedar
+## Cedarへのマイグレート
 
-Migrating from previous stacks to Cedar allows an application to take advantage of a much more flexible and powerful runtime. Because the significant architectural differences, migrating to Cedar is a largely manual process.
+ただのスタックからCedarへマイグレートすることは、アプリケーションがより柔軟でパワフルな実行系の利点を得られることを意味します。なぜならば、Cedarにマイグレートする上での重要な設計の違いは、ほとんどの処理を手作業で行えることだからです。
 
-You can find instructions for [migrating to Cedar](cedar-migration) here.
+[Cedarへのマイグレーション](cedar-migration)に関するインストラクションは[ここ](cedar-migration)で確認できます。
