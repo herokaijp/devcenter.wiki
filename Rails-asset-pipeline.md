@@ -3,7 +3,7 @@ HerokuのCedarスタック上で動くRailsアプリケーションはアセッ�
 アセットパイプライン
 ------------------
 
-RailsのアセットパイプラインはHerokuのCedarスタックでサポートされています。新しいパイプラインはアセットをRailsスタックの中で１級の市民権を与えました。デフォルトで、RailsはJavaScriptを書くために[CoffeeScript](http://jashkenas.github.com/coffee-script/)を使用し、CSSを書くために[SCSS](http://sass-lang.com/)を使用します。DHHは彼の[Railsカンファレンスでのキーノート](http://www.youtube.com/watch?v=cGdCI2HhfAU)の中で素晴らしいイントロダクションをしてくれました。
+RailsのアセットパイプラインはHerokuのCedarスタックでサポートされています。新しいパイプラインは、Railsスタックの中でアセットに１級の市民権を与えました。デフォルトで、RailsはJavaScriptを書くために[CoffeeScript](http://jashkenas.github.com/coffee-script/)を使用し、CSSを書くために[SCSS](http://sass-lang.com/)を使用します。DHHは彼の[Railsカンファレンスでのキーノート](http://www.youtube.com/watch?v=cGdCI2HhfAU)の中で素晴らしいイントロダクションをしてくれました。
 
 Railsのアセットパイプラインはアセットをコンパイルし、毎回アプリが起動するたびにコンパイルされるよりも良い、フロントで常にキャッシュされた状態にしておく`assets:precompile`rakeタスクを提供します。
 
@@ -16,7 +16,7 @@ Herokuでアセットパイプラインを使う方法は３つあります。
 ### アセットをローカルでコンパイル
 
 <div class="callout" markdown="1">
-もし、`public/assets/manifest.yml`があなたのアプリケーション内で見つかったら、Herokuはあなた自身でアセットのコンパイルを管理すると仮定し、Heroku自身ではアセットをコンパイルしません。
+`public/assets/manifest.yml`があなたのアプリケーション内にあると、Herokuはあなた自身でアセットのコンパイルを管理すると仮定し、Heroku自身ではアセットをコンパイルしません。
 </div>
 
 ローカルであなたのアセットをコンパイルするためには、`assets:precompile`タスクをローカルで、あなたのアプリケーション上で実行してください。プロダクション環境のアセットが生成されるように、`production`環境を使う事を忘れないでください。
@@ -30,7 +30,7 @@ Herokuでアセットパイプラインを使う方法は３つあります。
     git add public/assets
     git commit -m "vendor compiled assets"
 
-Pushした時、出力されたメッセージの中に、あなたがローカルでアセットをコンパイルしたことを検知したメッセージががあるはずです : 
+Pushした時、出力されたメッセージの中に、あなたがローカルでアセットをコンパイルしたことを検知したメッセージがあるはずです : 
 
     :::term
     -----> Preparing Rails asset pipeline
@@ -39,7 +39,7 @@ Pushした時、出力されたメッセージの中に、あなたがローカ�
 ### Slug作成時のアセットのコンパイル
 
 <div class="callout" markdown="1">
-アプリケーションの設定変数は、Slugの作成種履中の環境では利用可能ではありません。なぜならアプリケーションは`assets:precompile`タスクを実行するためにロードされている必要があり、どんな環境変数を要求する初期化コードも`nil`の場合を十分に考慮して制御されなければいけないためです。
+アプリケーションの設定変数は、Slugの作成処理中の環境では使う事ができません。なぜならアプリケーションは`assets:precompile`タスクを実行するためにロードされている必要があり、環境変数を要求する初期化コードが`nil`の場合を十分に考慮して制御されなければいけなくなるためです。
 </div>
 
 もし、ローカルでアセットのコンパイルがガスんでいない場合、私たちは`assets:precomplie`タスクをSlugの作成中に実行しようとします。あなたのPush時の出力は以下のようになるでしょう : 
@@ -108,7 +108,7 @@ Rails 4.x ではこのオプションは削除され、もう必要ありませ�
 
 ### PATHの更新
 
-もし、実行時にアセットをコンパイルする必要があるばあい、JavaScriptの実行系にアクセスするため、必ずあなたのPATHに`bin`を追加してください。`heroku config`を使って現在のあなたの設定を確認してください : 
+もし、実行時にアセットをコンパイルする必要がある場合、JavaScriptの実行系にアクセスするため、必ずあなたのPATHに`bin`を追加してください。`heroku config`を使って現在のあなたの設定を確認してください : 
 
     :::term
     $ heroku config
