@@ -1,4 +1,4 @@
-このガイドはPipを経由してPythonのアプリケーションの依存ファイルの指定に対するHerokuのサポートをどのようにして完全に利用するか、見て行きます。
+このガイドは、Pipを経由したPythonのアプリケーションの依存ファイルの指定に対するHerokuのサポートを、完全に利用する方法の全体像を見て行きます。
 
 <div class="note" markdown="1">
 もし、Heroku上のPythonに関して質問がある場合は、[Herokuのフォーラム上のPython](https://discussion.heroku.com/category/python)の中で議論することを検討してみてください。HerokuとコミュニティベースであるPythonの両方の専門家がそこにはいます。
