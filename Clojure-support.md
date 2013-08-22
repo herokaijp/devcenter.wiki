@@ -1,7 +1,7 @@
 [HerokuのCedarスタック](cedar)はあらゆるタイプのClojureアプリケーションを実行することができます。
 
 このドキュメントはClojureアプリケーションの検知と実行に関係する、Cedarスタックの一般的な振る舞いについて説明します。
-アプリケーションのデプロイ方法の更なる詳細な説明をかくにんする場合は、以下をご覧ください : 
+アプリケーションのデプロイ方法の更なる詳細な説明を確認する場合は、以下をご覧ください : 
 
 * [Heroku/Cedar上でClojureを使って始めよう](http://devcenter.heroku.com/articles/clojure)
 * [データベースを使ったClojureウェブアプリケーションの構築](http://devcenter.heroku.com/articles/clojure-web-application)
@@ -43,8 +43,7 @@ project.cljの中で2から始まるように`:min-lein-version`を指定して�
 
 `heroku run`のセッションの中でLeiningenが必要な場合は、都度場合によりダウンロードされます。
 
-もし、ネイティブの依存ファイルを抜き取る`:jvm-opts`や、`:java-agents`の様な実行時に影響を与えるLeiningenの機能を使用する場合、
-Procfileの`java`の実行にこれらのことを含んでいることを確かにするための、追加の作業をすこしする必要が出てきます。
+もし、ネイティブの依存ファイルを抜き取る`:jvm-opts`や、`:java-agents`の様な、実行時に影響を与えるLeiningenの機能を使用する場合、Procfileの`java`の実行にこれらのことを含んでいることを確かにするための作業を、少し追加でする必要が出てきます。
 これらの場合だと、代わりにLeiningenを実行時に使う事がシンプルになるでしょう。
 
 ### 実行時におけるLeiningen
