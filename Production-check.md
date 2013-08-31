@@ -1,7 +1,7 @@
 プロダクションチェックはあなたのアプリケーションの設定が、オプションではあるけども高いレベルで推奨される、ある基準の集合に適しているかを確かめます。あなたのアプリケーションの設定が最大限アップタイムであるための助けに成っているか、それを確かにするのを簡単にします。更にこれで、アップタイムでいることに貢献する要素を確認し理解することが出来るツールを持てるようになります。
 <!-- Production Check tests your app’s configuration against a set of optional—but highly recommended—criteria. It makes it easy to ensure that your app’s configuration lends itself to maximum uptime. Moreover, it ensures that you have tools available for understanding and monitoring the factors that contribute to uptime. -->
 
-## あなたのアプリケーションの確認方法 <!-- How to Check Your App --> 
+## あなたのアプリケーションの確認方法
 
 プロダクションチェックを実行するために、Herokuのダッシュボードのあるアプリケーションのヘッダ部分にある「Run Production Check」のリンクをクリックします。
 <!-- To run Production Check, click the “Run Production Check” link in the header for any app in the Heroku Dashboard. -->
