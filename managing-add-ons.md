@@ -14,19 +14,28 @@ Herokuのアドオンに関しては、[コマンドラインのインターフ�
 
     :::term
     $ heroku addons:add newrelic:standard
-    Adding newrelic:standard to myapp...done.
+    Adding newrelic:standard on myapp...done, v27 (free)
+    Use `heroku addons:docs newrelic:standard` to view documentation
 
 ### アドオンの削除方法:
 
     :::term
     $ heroku addons:remove newrelic:standard
-    Removing newrelic:standard from myapp...done.
+    Removing newrelic:standard from myapp...done, v27 (free)
 
 ### アドオンの更新方法:
 
     :::term
     $ heroku addons:upgrade newrelic:professional
-    Upgrading newrelic:professional to myapp... done.
+    Upgrading newrelic:professional to myapp... done, v28 ($0.06/dyno/hr)
+    Use `heroku addons:docs newrelic:professional` to view documentation   
+
+### アドオンのダウングレードの方法:
+
+    :::term
+    $ heroku addons:downgrade newrelic:standard
+    Downgrading to newrelic:standard on myapp... done, v27 (free)
+    Use `heroku addons:docs newrelic:standard` to view documentation.
 
 ### アドオンのダッシュボードをオープンする方法（ブラウザが起動される）:
 
@@ -46,9 +55,7 @@ Herokuのアドオンに関しては、[コマンドラインのインターフ�
 ### アドオンの削除方法:
 各アプリケーション毎のページにあるリソースタブから、アドオンを探し、名前の横にある削除用のアイコンをクリックして下さい。その後で、アドオンを完全に削除するために、画面下部にある「Apply Changes」ボタンをクリックして下さい。
 
-
 ![Remove add-on resources](https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/68-original.jpg?1348681909 'Remove add-on resources')
 
 ### アドオンの設定方法:
 各アプリケーション毎のページにあるリソースタブから、設定を行いたいアドオンを探し、名前をクリックして下さい。こうすることで、アドオンの設定変更が行えるページへ遷移します。
-
