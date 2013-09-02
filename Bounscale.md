@@ -147,87 +147,87 @@ Bounscaleボタンをクリックしたあとに、以下の画面が現れま�
 ## 自動スケーリングの設定
 
  Auto Scale Setting 画面は、自動スケーリングがあなたが設定したスケーリングに関する項目にそって適切に動くように、操作する画面です。
- <!-- The Auto Scale Settings screen is a screen that controls so that auto-scaling is performed appropriately according to the auto scaling-related settings you made. -->
+<!-- The Auto Scale Settings screen is a screen that controls so that auto-scaling is performed appropriately according to the auto scaling-related settings you made. -->
 
  ![sample04](https://s3.amazonaws.com/bounscale/sample04.png)
 
 ### (a) Auto Scale
 
   Auto Scaleで自動スケーリングのON/OFFを切り替えることができます。 有効になっている時は、図のデータを取得し、ロードが重い状況になったら自動スケーリングを行います。無効になっているときは、図のデータを取得しますが、自動スケーリングは一切行いません。
-  <!-- You can turn on/off auto-scaling at Auto Scale. When enabled, Auto Scale obtains chart data and performs auto-scaling when the heavy load conditions are met. When disabled, Auto Scale obtains chart data but does not perform auto-scaling at all. -->
+<!-- You can turn on/off auto-scaling at Auto Scale. When enabled, Auto Scale obtains chart data and performs auto-scaling when the heavy load conditions are met. When disabled, Auto Scale obtains chart data but does not perform auto-scaling at all. -->
 
   始めに使い始める時は、Auto Scaleを一度無効に設定し、集まった図のデータを元にした適切な閾値を設定した後に有効化する事をオススメします。
-  <!-- It is recommended to set Auto Scale to “Disabled” once when you first use it, and set it to “Enabled” after setting the appropriate threshold based on the chart data gathered. -->
+<!-- It is recommended to set Auto Scale to “Disabled” once when you first use it, and set it to “Enabled” after setting the appropriate threshold based on the chart data gathered. -->
 
 ### (b) Dyno Limit
   
   Dyno Limitでは、自動スケーリングによって変更されるDynoの数の幅を設定することができます。どんなにロードが小さくでも、Dynoの最小の数は、指定された値を下回ることはありません。どんなにロードが小さくでも、Dynoの最大の数は、指定された値を上回ることはありません。
-  <!-- You can set the range of the number of Dynos that is modified by auto-scaling at Dyno Limit. The minimum number of Dynos cannot be less than the designated value, however little the load is. The maximum number of Dynos cannot be more than the designated value, however little the load is. -->
+<!-- You can set the range of the number of Dynos that is modified by auto-scaling at Dyno Limit. The minimum number of Dynos cannot be less than the designated value, however little the load is. The maximum number of Dynos cannot be more than the designated value, however little the load is. -->
 
   Dynoの最小値は最低限のパフォーマンスを保証する数字に設定してください。また、Dynoの最大数はコストに見合うような値に設定しましょう。「Current Dyno :」は現在のDynoの数を表示します。
-  <!-- Set the minimum number of Dynos to a numeric value that secures the minimum performance. Also, set the maximum number of Dynos to a numeric value according to costs. In addition, “Current Dyno” shows the current number of Dynos. -->
+<!-- Set the minimum number of Dynos to a numeric value that secures the minimum performance. Also, set the maximum number of Dynos to a numeric value according to costs. In addition, “Current Dyno” shows the current number of Dynos. -->
 
 ### (c) Response Time
   
   Bounscaleは、２つの指標が両方とも "high load" となった時にスケールアウトを実行します。
-  <!-- Bounscale’s scale-out is performed when the status of both of the two indicators has become “high load”. -->
+<!-- Bounscale’s scale-out is performed when the status of both of the two indicators has become “high load”. -->
 
   "Response Time" という指標は、BounscaleからアプリケーションURLへ実際に発行されたHTTPリクエストのレスポンスタイムになります。
-  <!-- The indicator “ResponseTime” is a response time in which an HTTP request was actually issued from Bounscale to the applicable URL. -->
+<!-- The indicator “ResponseTime” is a response time in which an HTTP request was actually issued from Bounscale to the applicable URL. -->
 
   この指標は、アプリケーション上の負荷を測る一番重要な項目であり、いつも使う物になるでしょう。"Response Time"をクリックすることで、レスポンスタイムを確認するURLを設定することができます。
-  <!-- This indicator is the most important item to measure the load on the application and you will always use it. You can set the URL monitoring the response time by clicking “Response Time”. --> 
+<!-- This indicator is the most important item to measure the load on the application and you will always use it. You can set the URL monitoring the response time by clicking “Response Time”. --> 
 
   平均的なアプリケーションのレスポンスタイムを返すURLを設定する事をオススメします。
-  <!-- It is recommended to set a URL that returns the average application response time. -->
+<!-- It is recommended to set a URL that returns the average application response time. -->
 
 ### (d) Optional indicators
 
  二つ目のオプションの指標を、ドロップダウンボックスから選択してください。オプションの指標は以下のようなものがあります : 
- <!-- Select the second optional indicator from the drop-down box. Optional indicators are as follows: -->
+<!-- Select the second optional indicator from the drop-down box. Optional indicators are as follows: -->
 
  * Busyness [%]
 
   Busyness [%] はDynoが、ある量の時間やウェイトタイムの中で、リクエストを処理している間の持続時間を計測し、その割合を0%から100%の中で表示します。
-  <!-- Busyness [%] is an indicator that measures the duration during which Dynos are processing requests in a certain amount of time and the wait time and shows its ratio between 0% and 100%. -->
+<!-- Busyness [%] is an indicator that measures the duration during which Dynos are processing requests in a certain amount of time and the wait time and shows its ratio between 0% and 100%. -->
 
   例えば、１０秒間の間でリクエストが処理されるのに６秒かかり、リクエストのためにDynoが４秒待っていたとするならば、結果は60%になります。
-  <!-- For instance, the output is 60[%] if a request is processed for 6 seconds and Dyno waits 4 seconds for a request in a period of 10 seconds. -->
+<!-- For instance, the output is 60[%] if a request is processed for 6 seconds and Dyno waits 4 seconds for a request in a period of 10 seconds. -->
 
  * CPU[ms]
   
   CPU [ms] は CPUの使用時間を示す指標です。
-  <!-- CPU [ms] is an indicator that shows the duration of the use of the CPU. -->
+<!-- CPU [ms] is an indicator that shows the duration of the use of the CPU. -->
 
  * Memory [MB]
 
   Memory [MB] はメモリの使用量を示す指標です。
-  <!-- Memory [MB] is an indicator that shows the amount of memory in use. -->
+<!-- Memory [MB] is an indicator that shows the amount of memory in use. -->
 
  * Throughput [response/min]
 
   Throughput [response/min] は１分間あたりで返されるレスポンスの数を示す指標です。
-  <!-- Throughput [response/min] is an indicator that shows the number of responses returned per minute.  -->
+<!-- Throughput [response/min] is an indicator that shows the number of responses returned per minute.  -->
 
 ### (e)(f) Charts
 
   Chartsでは、スケールアウトする閾値を選ぶ事が出来ます。左側のノブで、固定の指標であるレスポンスタイムの閾値を設定できます。また、オプションの指標であるCPUの閾値を右側のノブで設定することができます。もし、２つの指標の両方の閾値が超えた場合、アプリケーションの負荷を減らすためにBounscaleはスケールアウトを行います。
-  <!-- You can select thresholds to scale out at Charts. You can set the ResponseTime threshold, which is a fixed indicator, with the knob on the left. Also, you can set the CPU threshold, which is an optional indicator, with the knob on the right. If both of the thresholds set for the two indicators are exceeded, Bounscale will scale out to reduce the load on the application. -->
+<!-- You can select thresholds to scale out at Charts. You can set the ResponseTime threshold, which is a fixed indicator, with the knob on the left. Also, you can set the CPU threshold, which is an optional indicator, with the knob on the right. If both of the thresholds set for the two indicators are exceeded, Bounscale will scale out to reduce the load on the application. -->
 
 ### (g) Interval
   
   Intervalで、データを集めるインターバルを設定する事が出来ます。インターバルが少なくなればなるほど、Dynoの数が急に増えたり減ったりします。
-  <!-- You can set the interval at which data is obtained at Interval. The shorter the interval, the more suddenly the number of Dynos increases/decreases. -->
+<!-- You can set the interval at which data is obtained at Interval. The shorter the interval, the more suddenly the number of Dynos increases/decreases. -->
 
 ### (h) ScaleIn
 
   Bounscaleのスケールインは、レスポンスタイムだけがある基準値を下回った時に起こります。_ScaleIn_を使ってスケールインするレスポンスタイムを設定する事が出来ます。可能な限り低い値が設定される事が推奨されます。これは、Bounscaleが、アプリケーションの負荷が完全に落ち着いていないときにスケールインすることを防ぐ意味があります。
-  <!-- Bounscale’s scale-in is performed when the response time alone becomes lower than a certain threshold. You can set the response time to scale in with _ScaleIn_. It is recommended to set this value as low as possible. This is to prevent Bounscale from scaling in when the load on the application is not fully settled.  -->
+<!-- Bounscale’s scale-in is performed when the response time alone becomes lower than a certain threshold. You can set the response time to scale in with _ScaleIn_. It is recommended to set this value as low as possible. This is to prevent Bounscale from scaling in when the load on the application is not fully settled.  -->
 
 ### (i) Save Button
  
  設定が完了したら、Save ボタンをクリックしてください。
- <!-- Click the Save button after the setting is complete. -->
+<!-- Click the Save button after the setting is complete. -->
 
 ## 一度 Bounscale が運用に入ったら
 
