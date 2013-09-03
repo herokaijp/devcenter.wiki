@@ -12,6 +12,12 @@
 動作に関しては、<a href="http://tractorpush.herokuapp.com/">http://tractorpush.herokuapp.com/</a>で確認可能です。
 </p>
 
+事前準備/前提条件
+-------------
+
+* インストールされているバージョンのNode.jsとNPMを含んだ、基本的なNode.jsの知識。
+* Herokuのユーザアカウント。[無料で簡単にアカウントを作成できます](https://api.heroku.com/signup/devcenter)
+
 ## 概要
 
 サンプルのTractorPushリアルタイムアプリケーションは、MongoDbのキューにメッセージを格納するために
@@ -306,5 +312,4 @@ Node.jsのwebアプリケーションは、[単一の`index.html`ページ](http
 多くの組み合わせの1つでしかありません。より重要なことは、MongoDBのデータ管理の柔軟性とCedarの多言語対応が、
 [モノリシック・アプリケーション](http://en.wikipedia.org/wiki/Monolithic_application)を避け、
 モジュール化されたシステムデザインを採用する役割を担っていることです。
-
 
