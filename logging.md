@@ -11,6 +11,9 @@ Herokuは、アプリケーションから3つのカテゴリのログを収集�
 
 * API logs - あなたとその他開発者による管理者権限のアクションに関するメッセージ群です。以下のようなアクションがあります。: 新たなコードのデプロイ、プロセス形式のスケーリング、メンテナンスモードのOn・Offと言ったアクションです。（ログのフィルターが可能です: `--source heroku --ps api`）
 
+Logplexはログのメッセージをページ順に並べて表示するように設計されており、保存するためには設計されていません。統合されたログの最後の1500行を維持します。
+長い期間のログを保存するためには別のサービスの使用を推奨します。更なる情報は[システムログを外部へドレイン（排出）する](#syslog-drains)の項目を参照してください。
+
 ログへの書き込み
 -------------------
 
@@ -47,7 +50,23 @@ Cedarによりサポートされるその他言語も同じように可能です
 この例では、アプリケーションの1web dynoからのログ、HerokuのHTTPルーターからのログ、アプリケーションの1ワーカーからのログを含んだ出力となっています。
 
 
-logsコマンドは、デフォルトで100行のログを検索します。`--num`（または、`-n`オプション）を使うことで、1500行までのログをフェッチすることが可能です。:
+logsコマンドは、デフォルトで100行のログを検索します。
+
+ログのメッセージの順序
+----------
+
+ログを検索する時に、ログがいつも正しい順序に並んでいる訳ではないことに気付くかもしれません。特に複数のコンポーネントが内包されている場合はそうです。
+これは分散コンピューティングの弊害の様な物です。ログは多くのソース（ルータノード、Dynoなど）を期限とし、logplexによって一つのストリームへと集められます。
+もし、ログを整え、アプリケーションによって要求される順番で生成する必要があるならは、それをするかはユーザ次第です。
+<!-- When retrieving logs, you may notice that the logs are not always in order, especially when multiple components are involved. 
+This is likely an artifact of distributed computing.  Logs originate from many sources (router nodes, dynos, etc) and are 
+assembled into a single log stream by logplex.  It is up to the logplex user to sort the logs and provide the ordering 
+required by their application, if any. -->
+
+ログの履歴の制限
+----------
+
+`--num`（または、`-n`オプション）を使うことで、1500行までのログをフェッチすることが可能です。:
 
     :::term
     $ heroku logs -n 200
@@ -106,9 +125,28 @@ logsコマンドは、デフォルトで100行のログを検索します。`--n
 システムログを外部へドレイン（排出）する
 -------------
 
-Logplexのドレイン（外部への排出機能）は、Herokuのログを外部のシステムログ管理用サーバーへ長期間アーカイブするために、転送することを許可しています。Herokuのシステムログのパケットを取得可能とするためには、Logplexのドレイン、またはシステムログ管理用サーバー自体を設定する必要があります。この設定の後で、システムログのURL（ホスト名とポート番号を含む）をドレインとして追加する必要があります。ドレインするログは、システムログのTCPプロトコルと[octet counting framing method](http://tools.ietf.org/html/draft-gerhards-syslog-plain-tcp-12#section-3.4.1)を経由し伝達されます。
+Logplexのドレイン（外部への排出機能）は、Herokuのログを外部のシステムログ管理用サーバーへ長期間アーカイブするために、転送することを許可しています。
+Herokuのシステムログのパケットを取得可能とするためには、Logplexのドレイン、またはシステムログ管理用サーバー自体を設定する必要があります。
+この設定の後で、システムログのURL（ホスト名とポート番号を含む）をドレインとして追加する必要があります。
+
+ドレインするログは、 [RFC5424](https://tools.ietf.org/html/rfc5424)に沿ってフォーマットされます。これらは
+[RFC6587](https://tools.ietf.org/html/rfc6587)で説明されるTCPプロトコルと[octet counting framing method](http://tools.ietf.org/html/draft-gerhards-syslog-plain-tcp-12#section-3.4.1)を経由し伝達されます。
 
 ログ監視系のサービスを見つけるには、[Herokuアドオン](http://addons.heroku.com/)を訪問して下さい。
+
+### ドレインID
+
+ドレインを作る際、`d.9173ea1f-6f14-4976-9cf0-7cd0dafdcdbc`のような見た目のユニークなドレインIDが割り当てられます。あなたのアプリケーションのドレインIDは`heroku drains -x`を実行することで発見する事ができます。
+
+    :::term
+    $ heroku drains -x
+    syslog://logs.example.com (d.9173ea1f-6f14-4976-9cf0-7cd0dafdcdbc)
+
+この識別子はドレインからの全てのログのメッセージに書き込まれます。
+
+    Jan 1 01:01:01 d.9173ea1f-6f14-4976-9cf0-7cd0dafdcdbc app[web.1] Your message here.
+
+IDは別のドレインから送られるログメッセージを同じドレインURLに分けるために使う事が出来ます。別のアプリケーション上にある同じURLへ向いているドレインは違うIDを持ちます。ドレインIDはドレインがある限り同じ物がつかわれます。しかし、ドレインを消したり、同じドレインを追加し直したりすると変わります。
 
 ### 独自のシステムログ用ドレインを作成する
 
