@@ -43,6 +43,16 @@
     v50   Deploy 7c35f77                  stephan@example.com   3 hours ago
     v49   Rollback to v46                 joe@example.com       2010-09-12 15:32:17 -0700
 
+デプロイメッセージの横の数字、例えばde63889、はHerokuにデプロイしたリポジトリのコミットハッシュと一致します。
+リリースの中野編国とあなたのコードリポジトリの中の変更の関連を比較するためにこれを使ってください。例えば : 
+    
+    :::term
+    $ git log -n 1 de63889
+    commit de63889c20a96347679af2c5160c390727fa6749
+    Author: <stephan@example.com>
+    Date:   Thu Jul 11 17:16:20 2013 +0200
+    Fixed listing CSS and localisation of description.
+
 リリースに関する詳細な情報を取得するには、下記のコマンドを実行します。:
 
     :::term
