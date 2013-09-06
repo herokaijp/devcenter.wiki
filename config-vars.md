@@ -1,5 +1,4 @@
-config-vars
-
+<!-- #HOME: http://devcenter.heroku.com/articles/config-vars -->
 コードベースのソースは本番環境、ステージング環境、各開発者のローカル環境など多数の環境にdeployされる可能性があります。オープンソースのコードの場合、数百〜数千の環境が存在する可能性があります。
 
 すべて同じコードで開発していても、各環境は固有の構成を持っています。例えば、Amazon S3などの外部サービスの認証情報がそれにあたります。ステージングサイトと本番サイトがそれぞれ独自のキーを持っていながら、開発者は、1つのS3のアカウントを共有することがあります。
@@ -9,22 +8,35 @@ config-vars
 より良い解決策は、環境変数を使用して、コードのキーを維持することです。従来のホスト上、またはローカルの作業、あなたの`bashrcファイルの`環境のvarsを設定することができます。 Herokuでは、環境変数の内容を使用しています。
 deployしたアプリケーションに環境変数を設定する方法を示します。
 
+デプロイされているアプリケションのための環境変数の設定
 ------------------------------------
 
-Herokuコマンドラインで`config`, `config:add`, and `config:remove`といったコマンドを利用することで、環境変数を管理することが出来ます。
-
+あなたの環境変数を管理するために、HerokuのCLIの`config`, `config:set`, `config:get` and `config:unset`を使ってください。
+<div class="callout" markdown="1">以前のバージョンのHeroku Toolbeltは`config:add`と`config:remove`を使っていました。</div>
 
     :::term
-    $ heroku config:add GITHUB_USERNAME=joesmith
-    Adding config vars and restarting app... done, v12
-      GITHUB_USERNAME => joesmith
+    $ heroku config:set GITHUB_USERNAME=joesmith
+    Adding config vars and restarting myapp... done, v12
+    GITHUB_USERNAME: joesmith
     
     $ heroku config
-    GITHUB_USERNAME => joesmith
-    OTHER_VAR => production
+    GITHUB_USERNAME: joesmith
+    OTHER_VAR:       production
+
+    $ heroku config:get GITHUB_USERNAME
+    joesmith
+
+    $ heroku config:unset GITHUB_USERNAME
+    Unsetting GITHUB_USERNAME and restarting myapp... done, v13
 
 Herokuは、アプリケーションに環境変数としてこれらを設定します。これらの環境変数は永続的です - それらはdeployし、アプリを再起動しても残ります - よって、値を変更する必要がない限り、それらは一度だけ設定すれば良いです。
 
+環境変数を設定したり削除した際はいつでも、アプリケーションは再起動します。
+
+制限
+-------
+
+環境変数のデータ（全てのキーバリューの集まり）はそれぞれのアプリケーションにつき16kbまでと制限されています。
 
 例
 --------------------------
