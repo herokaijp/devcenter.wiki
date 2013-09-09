@@ -1,7 +1,6 @@
 # これは何
 * [Heroku Dev Center](https://devcenter.heroku.com)の日本語訳プロジェクトです。
-* [Status HerokaiJP Devcenter](http://status-herokai-dc.herokuapp.com)で現在の翻訳状況や
-　翻訳前と翻訳後のドキュメントが簡単に参照出来るようになりました。
+* [Status HerokaiJP Devcenter](http://status-herokai-dc.herokuapp.com)で現在の翻訳状況や翻訳前と翻訳後のドキュメントが簡単に参照出来るようになりました。
 
 # ルール
 * [Heroku Dev Center](https://devcenter.heroku.com)の各記事（```/articles/(*)```）の```$1```をwikiのpage名とします。
