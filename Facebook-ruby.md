@@ -1,5 +1,5 @@
 <div class="warning" markdown="1">
-FacebookはFacebook Cloud Integration サービスを廃止しました。新しいアプリケーションはこのサービスを通して作成する事が出来ません。既存のアプリケーションは引き続き運用する事が出来ます。 operate.  
+FacebookはFacebook Cloud Integration サービスを廃止しました。新しいアプリケーションはこのサービスを通して作成する事が出来ません。既存のアプリケーションは引き続き運用する事が出来ます。 
 </div>
 Facebookの__Graph API__と__Open Graph protocol__のおかげで、今は"ソーシャルグラフ"からデータを読んだり書いたりすることが、以前と比べてとても簡単になりました。ここに、いくつかの可能性を示します : 
 
