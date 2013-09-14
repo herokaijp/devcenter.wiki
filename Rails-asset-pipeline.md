@@ -1,7 +1,8 @@
 HerokuのCedarスタック上で動くRailsアプリケーションはアセットパイプラインをローカルかデプロイ時、もしくは実行時にコンパイルした状態にすることができます。新しいユーザの方ならば、この先を進める前に[Cedar上でRails 3.xのアプリケションを作るためのチュートリアル](/articles/rails3)を読む事をおすすめします。
 
-アセットパイプライン
-------------------
+<div class='callout' markdown="1">環境変数は、コンパイル時には利用可能ではありません。これは、アセットのコンパイル時にこれらが必要になった場合にタスクが適切に実行されない事を意味します。ベストプラクティスとして、アプリケーションをコンパイル時に環境変数を必要としない形に書き換える事です。 もしこれが出来ない場合は, <a href='https://devcenter.heroku.com/articles/labs-user-env-compile'>user-env-compile</a> というラボ機能を使う事が出来ます。しかし、できることなら使用は避けた方が良いでしょう。</div>
+
+## Rails3のアセットパイプライン
 
 RailsのアセットパイプラインはHerokuのCedarスタックでサポートされています。新しいパイプラインは、Railsスタックの中でアセットに１級の市民権を与えました。デフォルトで、RailsはJavaScriptを書くために[CoffeeScript](http://jashkenas.github.com/coffee-script/)を使用し、CSSを書くために[SCSS](http://sass-lang.com/)を使用します。DHHは彼の[Railsカンファレンスでのキーノート](http://www.youtube.com/watch?v=cGdCI2HhfAU)の中で素晴らしいイントロダクションをしてくれました。
 
