@@ -25,6 +25,7 @@ SendGridは、CLIを経由してHerokuのアプリケーションにアタッチ
 
 SendGridをインストール後、アプリケーションはアドオンと完全に統合されるよう設定されます。
 
+
 ## Ruby / Rails
 
 RailsとActionMailerを使用していない場合、または、Cedarの[スタック](http://devcenter.heroku.com/articles/stack)を使用している場合は、emailのフレームワークを手動でセットアップする必要があります。下記の例を参照して下さい。
@@ -67,8 +68,14 @@ Bambooでは、Railsに対し、ActionMailerを自動設定するプラグイン
     }
 
 ### Mail
+Mail gemをインストールします。:
+`gem install mail`
+
+SendGridを通してメールを送るためには、Mailクラスが適切な値を持つように設定する必要があります : 
 
     :::ruby
+    require 'mail'
+
     Mail.defaults do
       delivery_method :smtp, {
         :address => 'smtp.sendgrid.net',
@@ -81,13 +88,26 @@ Bambooでは、Railsに対し、ActionMailerを自動設定するプラグイン
       }
     end
 
+メールを送ります。
+
+    :::ruby
+    Mail.deliver do
+      to 'example@example.com'
+      from 'sender@example.comt'
+      subject 'testing send mail'
+      body 'Sending email with Ruby through SendGrid!'
+    end
+
 ## Node.js
 
 <div class="callout" markdown="1">
 Sendgridのモジュールは、Cedar上で、完全にテストが完了しており、動作が保証されています。
 </div>
 
-SendGridには、2人のコアな開発者がコーディングし、メンテナンスしているNode.jsのパッケージがあります。[コード](http://github.com/sendgrid/sendgrid-nodejs)が、Github上にあり、オープンソースで利用可能となっています。
+SendGridには、2人のコアな開発者がコーディングし、メンテナンスしているNode.jsのパッケージがあります。
+[コード](http://github.com/sendgrid/sendgrid-nodejs)が、Github上にあり、オープンソースで利用可能となっています。
+
+以下の設定をpackage.jsonファイルに追加してください。
 
 #### package.json
 -----------------
@@ -97,29 +117,42 @@ SendGridには、2人のコアな開発者がコーディングし、メンテ�
       "name": "node-sendgrid-example",
       "version": "0.0.1",
       "dependencies": {
-        "express": "2.2.0",
-        "sendgrid": "0.2.1",
+        "express": "3.1.x",
+        "sendgrid": "0.3.0-rc.1.7"
+      },
+      "engines": {
+        "node": ">= 0.4.7"
       }
     }
 
+以下のコマンドを使ってローカルでSendgridをインストールしてください :
+`npm install`
 
 #### program.js
 -----------------
+このライブラリを使うために、あなたのSendGridの認証情報でsendgridオブジェクトを初期化してください : 
 
     :::javascript
-    var SendGrid = require('sendgrid').SendGrid;
-    var sendgrid = new SendGrid(
+    var sendgrid  = require('sendgrid')(
       process.env.SENDGRID_USERNAME,
       process.env.SENDGRID_PASSWORD
-      )
+    );
+
+メールを送信します
+
+    :::javascript
     sendgrid.send({
-      to: 'recipient@example.com',
+      to: 'example@example.com',
       from: 'sender@example.com',
       subject: 'Hello World',
       text: 'Sending email with NodeJS through SendGrid!'
+    }, function(err, json) {
+    if (err) { return console.error(err); }
+      console.log(json);
     });
 
-SendGridのNode.jsパッケージに関するドキュメントは、[Github](http://github.com/sendgrid/sendgrid-nodejs)で参照することが可能です。
+SendGridのNode.jsパッケージに関するドキュメントは、
+[Github](http://github.com/sendgrid/sendgrid-nodejs)で参照することが可能です。
 
 ## Java
 
@@ -223,6 +256,7 @@ SendGridは、メッセージに今何が起こっているのかをレポート
     Opening sendgrid for sharp-mountain-4005â€¦
 
 または、[Heroku apps web interface](http://heroku.com/myapps)を訪問し、統計を確認したいアプリケーションを選択後、アドオンメニューからSendGridを選択して下さい。
+
 
 ## 各種プラン間でのマイグレート
 
