@@ -6,37 +6,7 @@ Runscope をアプリケーションに追加:
 * Request Editor: 私たちのウェブベースのHTTPリクエストエディタは、API呼び出しの実行を簡単にします。少しのコードも書く必要はありません。まっさらな状態から始めるか、または存在するリクエストを起点として使う場合でも、動くまで失敗するリクエストの微調整を簡単にします.
 * Shared Requests: とあるのAPI呼び出しに困って、別の視点からの助けが必要ですか？すぐに、あなたの様々な要望を他の人に共有するためのリンクを作りましょう。またチームプランの方はチームメンバー内で要望をプライベートに共有することもできます。
 
-## Runscopeの仕組み
-Runscope はHTTPリクエストの作成時にあなたが使うURLを変えるだけで、様々な言語やフレームワークで動きます。使い方の違いはあなたがどのHTTPクライアント、またはAPIをラップしているSDKを使っているかによって決まります。
-
-### HTTPクライアントライブラリ
-
-もしあなたがHTTPクライアント(例えば request, requests, HTTParty, HttpClient, cURL またはそれに似たもの)を使っている場合、リクエストを作ったときにクライアントへ渡すURLの中のホスト名を変更してください。ここにNode.jsのパッケージリクエストを使った例があります : 
-
-```javascript
-// BEFORE        
-var request = require('request');
-request.post('https://api.yourapihere.com/post', function (error, response, body) {
-  if (!error && response.statusCode == 200) {
-    // ...
-  }
-});
-
-// AFTER - USING RUNSCOPE URL
-var request = require('request');
-request.post('https://api-yourapihere-com-bucket_key.runscope.net/post', function (error, response, body) {
-  if (!error && response.statusCode == 200) {
-    // ...
-  }
-});
-```
-
-[コミュニティによって作られたライブラリ達](https://www.runscope.com/docs/libraries) は、Python, Ruby, .NET, そして Objective-Cを含んだ多くの言語で利用可能です。
-
-### APIライブラリ、もしくはSDK
-
-ほとんどのAPIラッパライブラリはSDKで提供されるAPIのすべてのリクエストで使われるベースURLの変更を許しています。ベースURLの設定にあるデフォルトのホスト名から、あなたのRunscopeのURLから得られるホスト名に置き換えてください。
-更新や設定に関する情報がさらに欲しい場合には、APIの提供者に連絡をしてください。RunscopeはあらゆるHTTPクライアントや言語、フレームワークで動きます。
+RunscopeはAPI経由で利用可能であり、Python, iOS/Objective-C, Ruby, そして.NETのクライアントを持っています。
 
 ## アドオンの追加
 
