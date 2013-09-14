@@ -1,4 +1,4 @@
-このクイックスタートはHerokuにデプロイされるJavaと[Jetty](http://eclipse.org/jetty/)が組み込まれたWebサーバについて扱って行きます。Herokuを使ったアプリケーションの開発と設計の仕方についての一般的な情報は、Architecting Applications for Herokuを確認してください。
+このクイックスタートはHerokuにデプロイされるJavaと[Jetty](http://eclipse.org/jetty/)が組み込まれたWebサーバについて扱って行きます。Herokuを使ったアプリケーションの開発と設計の仕方についての一般的な情報は、[Architecting Applications for Heroku](https://devcenter.heroku.com/articles/architecting-apps)を確認してください。
 
 {.note}
 [Javaのデモアプリケーション](https://github.com/heroku/devcenter-java)のためのサンプルコードはGitHubで利用可能です。編集や改善は歓迎します。
