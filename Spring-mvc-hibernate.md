@@ -1,4 +1,4 @@
-このチュートリアルは、Herokuにデプロイし、Postgresデータベースサービスを使った Spring MVC Hibernate アプリケーションを扱って行きます。
+このチュートリアルはHerokuにデプロイされる、Postgresデータベースサービスを使用した、Spring MVC Hibernate アプリケーションについて扱って行きます。Herokuを使ったアプリケーションの開発と設計の仕方についての一般的な情報は、[Architecting Applications for Heroku](https://devcenter.heroku.com/articles/architecting-apps)を確認してください。
 
 {.note}
 この[デモアプリケーション](https://github.com/heroku/devcenter-spring-mvc-hibernate)のソースコードはGitHubで利用可能です。編集と改善を歓迎します。リポジトリをフォークして、あなたの変更を追加し、私たちにプルリクエストを送ってください。
