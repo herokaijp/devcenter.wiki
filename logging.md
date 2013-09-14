@@ -6,13 +6,10 @@ Herokuにおけるログとは、アプリケーションが実行中のプロ�
 Herokuは、アプリケーションから3つのカテゴリのログを収集します。:
 
 * App logs - アプリケーションからのアウトプットです。アプリケーション、アプリケーションサーバー、ライブラリ内から生成されるログを含むこととなります。（ログのフィルターが可能です: `--source app`）
-
 * System logs - アプリケーションに代わって、Herokuのインフラが実行するアクションに関するメッセージ群です。以下のようなアクションがあります。: クラッシュしたプロセスの再起動、web dynoをアイドリングさせる、またはアイドリングから復帰させる、アプリケーションの問題によりエラーページを提供すると言ったアクションです。（ログのフィルターが可能です: `--source heroku`）
-
 * API logs - あなたとその他開発者による管理者権限のアクションに関するメッセージ群です。以下のようなアクションがあります。: 新たなコードのデプロイ、プロセス形式のスケーリング、メンテナンスモードのOn・Offと言ったアクションです。（ログのフィルターが可能です: `--source heroku --ps api`）
 
-Logplexはログのメッセージをページ順に並べて表示するように設計されており、保存するためには設計されていません。統合されたログの最後の1500行を維持します。
-長い期間のログを保存するためには別のサービスの使用を推奨します。更なる情報は[システムログを外部へドレイン（排出）する](#syslog-drains)の項目を参照してください。
+Logplexはログのメッセージをページ順に並べて表示するように設計されており、保存するためには設計されていません。統合されたログの最後の1500行を維持します。長い期間のログを保存するためには別のサービスの使用を推奨します。更なる情報は[システムログを外部へドレイン（排出）する](#syslog-drains)の項目を参照してください。
 
 ログへの書き込み
 -------------------
@@ -30,7 +27,16 @@ Javaでは、このような感じです。:
     System.err.println("Hello, logs!");
     System.out.println("Hello, logs!");
 
-Cedarによりサポートされるその他言語も同じように可能です。
+Herokuでサポートされる全ての他の言語も同じ事をいうことができます。
+
+リアルタイムなロギングを利用するために、アプリケーションが実行しているだろうログバッファリングを無効化する必要があるかもしれません。例えば、Rubyの場合以下のコードを`config.ru`に追加してください : 
+
+    $stdout.sync = true
+
+いくつかのフレームワークはデフォルトで`stdout`以外の場所にログを出力します。この場合は、特別な設定が必要になるでしょう。例えばRuby on RailsのActiveSupportによるTaggedLoggerを使用している場合、`stdout`でログを残すために以下のコードをあなたのアプリケーションの設定に追加するべきでしょう : 
+
+    :::ruby
+    config.logger = Logger.new(STDOUT)
 
 ログの検索
 -------------
@@ -55,13 +61,7 @@ logsコマンドは、デフォルトで100行のログを検索します。
 ログのメッセージの順序
 ----------
 
-ログを検索する時に、ログがいつも正しい順序に並んでいる訳ではないことに気付くかもしれません。特に複数のコンポーネントが内包されている場合はそうです。
-これは分散コンピューティングの弊害の様な物です。ログは多くのソース（ルータノード、Dynoなど）を期限とし、logplexによって一つのストリームへと集められます。
-もし、ログを整え、アプリケーションによって要求される順番で生成する必要があるならは、それをするかはユーザ次第です。
-<!-- When retrieving logs, you may notice that the logs are not always in order, especially when multiple components are involved. 
-This is likely an artifact of distributed computing.  Logs originate from many sources (router nodes, dynos, etc) and are 
-assembled into a single log stream by logplex.  It is up to the logplex user to sort the logs and provide the ordering 
-required by their application, if any. -->
+ログを検索する時に、ログがいつも正しい順序に並んでいる訳ではないことに気付くかもしれません。特に複数のコンポーネントが内包されている場合はそうです。これは分散コンピューティングの弊害の様な物です。ログは多くのソース（ルータノード、Dynoなど）を期限とし、logplexによって一つのストリームへと集められます。もし、ログを整え、アプリケーションによって要求される順番で生成する必要があるならは、それをするかはユーザ次第です。
 
 ログの履歴の制限
 ----------
@@ -70,6 +70,8 @@ required by their application, if any. -->
 
     :::term
     $ heroku logs -n 200
+
+[Herokuはログの履歴の最後の1500行しか残しません](limits#log-history-limits)。もし1500行以上残したいのならば、[ログ用のアドオン](https://addons.heroku.com/#logging)を使用するか、自分の[システムログのドレイン](#syslog-drains)を作成してください。
 
 ログのフォーマット
 ----------
@@ -125,12 +127,9 @@ required by their application, if any. -->
 システムログを外部へドレイン（排出）する
 -------------
 
-Logplexのドレイン（外部への排出機能）は、Herokuのログを外部のシステムログ管理用サーバーへ長期間アーカイブするために、転送することを許可しています。
-Herokuのシステムログのパケットを取得可能とするためには、Logplexのドレイン、またはシステムログ管理用サーバー自体を設定する必要があります。
-この設定の後で、システムログのURL（ホスト名とポート番号を含む）をドレインとして追加する必要があります。
+Logplexのドレイン（外部への排出機能）は、Herokuのログを外部のシステムログ管理用サーバーへ長期間アーカイブするために、転送することを許可しています。Herokuのシステムログのパケットを取得可能とするためには、Logplexのドレイン、またはシステムログ管理用サーバー自体を設定する必要があります。この設定の後で、システムログのURL（ホスト名とポート番号を含む）をドレインとして追加する必要があります。
 
-ドレインするログは、 [RFC5424](https://tools.ietf.org/html/rfc5424)に沿ってフォーマットされます。これらは
-[RFC6587](https://tools.ietf.org/html/rfc6587)で説明されるTCPプロトコルと[octet counting framing method](http://tools.ietf.org/html/draft-gerhards-syslog-plain-tcp-12#section-3.4.1)を経由し伝達されます。
+ドレインするログは、 [RFC5424](https://tools.ietf.org/html/rfc5424)に沿ってフォーマットされます。これらは[RFC6587](https://tools.ietf.org/html/rfc6587)で説明されるTCPプロトコルと[octet counting framing method](http://tools.ietf.org/html/draft-gerhards-syslog-plain-tcp-12#section-3.4.1)を経由し伝達されます。
 
 ログ監視系のサービスを見つけるには、[Herokuアドオン](http://addons.heroku.com/)を訪問して下さい。
 
@@ -161,6 +160,8 @@ Ubuntuとrsyslogを使い、スタンドアローンのEC2インスタンスを�
     # provides TCP syslog reception
     $ModLoad imtcp
     $InputTCPServerRun 514
+    # provides timestamps similar to other heroku logs
+    $ActionFileDefaultTemplate RSYSLOG_FileFormat
 
 rsyslogを再起動します。:
 
