@@ -1,18 +1,21 @@
-[Mailtrap](http://mailtrap.io) is an [add-on](http://addons.heroku.com) for providing safe email delivery testing.
+mailtrap
+[Mailtrap](http://mailtrap.io)は安全にE-mailをテスト配信するための[アドオン](http://addons.heroku.com)です。
 
-Mailtrap is a dummy SMTP server for development teams to test, view, share transactional and other emails sent from **DEVELOPMENT**  and **STAGING** environments, without spamming real customers
+Mailtrapは **開発環境** や **ステージング環境** から検証目的でメール送信した際にメールの内容を確認できるダミーのSMTPサーバーです。
+
+
 
 <p><img src="https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/90-typus_preview.jpg" alt="mock SMTP server" title="mock SMTP server" /> </p>
 
-## Provisioning the add-on
+## アドオンの利用方法
 
-Mailtrap can be attached to a Heroku application via the  CLI:
+MailtrapアドオンはCLI経由でherokuアプリケーションに追加できます。
 
     :::term
     $ heroku addons:add mailtrap
     -----> Adding mailtrap to sharp-mountain-4005... done, v18 (free)
 
-`MAILTRAP_HOST`, `MAILTRAP_PORT`, `MAILTRAP_USER_NAME`, `MAILTRAP_PASSWORD` settings will be available in the app configuration and will contain the credentionals used to access the newly provisioned Mailtrap service instance. This can be confirmed using the `heroku config` command.
+SMTPの設定値や認証情報は、`MAILTRAP_HOST`, `MAILTRAP_PORT`, `MAILTRAP_USER_NAME`, `MAILTRAP_PASSWORD` と言った環境変数を通して利用できます。各値の確認は以下のように行います。
 
     :::term
     $ heroku config -s | grep MAILTRAP
@@ -21,17 +24,19 @@ Mailtrap can be attached to a Heroku application via the  CLI:
     MAILTRAP_USER_NAME=user
     MAILTRAP_PASSWORD=pass
 
-After installing Mailtrap the application should be configured to fully integrate with the add-on.
+Mailtrapアドオンをアプリケーションへインストールした後は、アプリからアドオンを利用するための設定が必要です。
 
-## Local setup
+## ローカル設定
 
-After provisioning the add-on it’s necessary to locally replicate the config vars so your development environment can operate against the service.
+アドオンを追加し、開発環境からMailtrapを利用するためには、ローカルの環境変数を設定する必要があります。
+
+
 
 <div class="callout" markdown="1">
-Though less portable it’s also possible to set local environment variables using the `export` command locally.
+`export` コマンドで設定することも可能ですが、ポータビリティは失われます。
 </div>
 
-Use [Foreman](config-vars#local-setup) to configure, run and manage process types specified in your app’s [Procfile](procfile). Foreman reads configuration variables from an .env file. Use the following command to add the MAILTRAP values retrieved from heroku config to `.env`.
+[Procfile](wiki/procfile)に指定されたプロセスを管理する[Foreman](wiki/config-vars#local-setup)を使います。Foremanは環境変数を .env ファイルから読み込むので、mailtrapで利用する環境変数も、 .envファイルへ書き込みます。
 
     :::term
     $ heroku config -s | grep MAILTRAP >> .env
@@ -41,9 +46,11 @@ Use [Foreman](config-vars#local-setup) to configure, run and manage process type
 Credentials and other sensitive configuration values should not be committed to source-control. In Git exclude the .env file with: `echo .env >> .gitignore`.
 </p>
 
-## Using with Rails 3.x
+## Rails 3.xの例
 
-In config/environments/\*.rb specify ActionMailer defaults:
+config/environments/\*.rb の
+ActionMailerの設定箇所を編集します。
+
 
     :::ruby
     if ENV['MAILTRAP_HOST'].present?
@@ -57,9 +64,9 @@ In config/environments/\*.rb specify ActionMailer defaults:
       }
     end
 
-## Using with Python/Django
+## Python/Djangoの例
 
-Add the following to settings.py
+settings.pyに以下の設定します。
 
     :::python
     EMAIL_HOST = ENV['MAILTRAP_HOST']
@@ -68,24 +75,26 @@ Add the following to settings.py
     EMAIL_PORT = ENV['MAILTRAP_PORT']
     EMAIL_USE_TLS = False
 
-## Dashboard
+## ダッシュボード
 
-The dashboard can be accessed via the CLI:
-
+ダッシュボードは、以下のようにCLIから開くことも出来ます。
     :::term
     $ heroku addons:open mailtrap
     Opening mailtrap for sharp-mountain-4005…
 
 or by visiting the [Heroku apps web interface](http://heroku.com/myapps) and selecting the application in question. Select Mailtrap from the Add-ons menu.
 
+また、[Heroku のWebサイト](http://heroku.com/myapps)からアプリケーションを選択し、利用中アドオンからMailtrapを選択することでも開けます。
+
+
 <p><img src="https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/91-typus_preview.jpg" alt="dummy SMTP server. Mailtrap Heroku add-on." title="dummy SMTP server. Mailtrap Heroku add-on."/>
 </p>
 
-## Removing the add-on
+## アドオンの削除
 
-Mailtrap can be removed via the  CLI.
+Mailtrapアドオンは以下のCLIで削除できます。
 
-<div class="warning" markdown="1">This will not destroy associated data and can be undone!</div>
+<div class="warning" markdown="1">関連データは削除されないのでもとに戻すことが可能です。</div>
 
     :::term
     $ heroku addons:remove mailtrap
