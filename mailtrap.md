@@ -43,7 +43,7 @@ Mailtrapアドオンをアプリケーションへインストールした後は
     $ more .env
 
 <p class="warning" markdown="1">
-Credentials and other sensitive configuration values should not be committed to source-control. In Git exclude the .env file with: `echo .env >> .gitignore`.
+認証情報や各種サービスの設定値は、ソース管理システムにコミットすべきではないので、`echo .env >> .gitignore` でgitの設定をします。
 </p>
 
 ## Rails 3.xの例
@@ -100,6 +100,6 @@ Mailtrapアドオンは以下のCLIで削除できます。
     $ heroku addons:remove mailtrap
     -----> Removing mailtrap from sharp-mountain-4005... done, v20 (free)
 
-## Support
+## サポート
 
-All Mailtrap support and runtime issues should be submitted via on of the [Heroku Support channels](support-channels). Any non-support related issues or product feedback is welcome at [support@mailtrap.io](mailto:support@mailtrap.io).
+Mailtrapのサポートは、[Heroku Support channels](support-channels)へ、それ以外の問題やフィードバックは、[support@mailtrap.io](mailto:support@mailtrap.io)へどうぞ。
