@@ -1,16 +1,28 @@
 OAuth provides a way to authorize and revoke access to your account to yourself and third parties. Third parties can use this to provide services, such as monitoring and scaling your applications. You can also use these keys to grant access for your own scripts on your machine or applications.
 
+OAuthは、あなたのアカウントへのアクセスを自身のアプリケーションとサードパーティーの。サードパーティは、アプリケーションをモニタリングしたり、スケールしたりするようなサービスを提供するのに、この技術を使うことが可能です。また、端末上に自身で作成したスクリプトやアプリケーションへのアクセスを承認するのにも使用可能です。
+
 The Heroku Platform API implements OAuth version 2.0 as the preferred authentication mechanism. For further details of the specific API endpoints see the [Platform API Reference](https://devcenter.heroku.com/articles/platform-api-reference).
+
+HerokuのプラットホームAPIでは、より推奨される認証メカニズムとしてOAuthのバージョン2.0を実装しています。APIエンドポイントに関する詳細は、[プラットホームAPIに関するレファレンス](https://devcenter.heroku.com/articles/platform-api-reference)を参照して下さい。
 
 Third parties who wish to provide services to Heroku users should implement [web application authorization](#web-application-authorization). Users who would like to use a personal OAuth token should instead use [direct authorization](#direct-authorization).
 
+Herokuのユーザーへサービスを提供したいと希望しているサードパーティーの方々は、[webアプリケーション認証]を実装するべきです。そうではなく、パーソナルなOAuthトークンを使いたいユーザーの場合は、[ダイレクト認証](#direct-authorization)を使うべきです。
+
 ## Web application authorization
+## webアプリケーション認証
 
 Web application authorization allows third parties to ask for and gain access to the resources of a Heroku user, which they can then use to provide services and features on top of the Heroku platform.
+webアプリケーション認証は、サードパーティー側へ、Herokuユーザーのリソースへを要求し、アクセス権を得ることを許可します。このことにより、Herokuのプラットホーム上でサービスと機能を提供することが可能となります。
+
 
 ### Register client
+### クライアントの登録
 
 The client is what identifies you, the third-party integrator, to Heroku and to authorizing users. When you register a client, you provide a callback URL and a name. The name is displayed to users when authorization is requested, so choose a name that identifies your site or application.
+
+クライアントは、Herokuと認証中のユーザーへ、サードパーティーのインテグレーターであることを知らせます。
 
 There are three ways to register a client: on [dashboard](https://dashboard.heroku.com/account) (easiest), using the [heroku-oauth](https://github.com/heroku/heroku-oauth) CLI plugin or [using the API directly](platform-api-reference#oauth-client).
 
