@@ -8,10 +8,10 @@ HerokuのプラットホームAPIでは、より推奨される認証メカニ�
 
 Third parties who wish to provide services to Heroku users should implement [web application authorization](#web-application-authorization). Users who would like to use a personal OAuth token should instead use [direct authorization](#direct-authorization).
 
-Herokuのユーザーへサービスを提供したいと希望しているサードパーティーの方々は、[webアプリケーション認証]を実装するべきです。そうではなく、パーソナルなOAuthトークンを使いたいユーザーの場合は、[ダイレクト認証](#direct-authorization)を使うべきです。
+Herokuのユーザーへサービスを提供したいと希望しているサードパーティーの方々は、[webアプリケーションによる承認]を実装するべきです。そうではなく、パーソナルなOAuthトークンを使いたいユーザーの場合は、[ダイレクトな承認](#direct-authorization)を使うべきです。
 
 ## Web application authorization
-## webアプリケーション認証
+## webアプリケーションによる承認
 
 Web application authorization allows third parties to ask for and gain access to the resources of a Heroku user, which they can then use to provide services and features on top of the Heroku platform.
 webアプリケーション認証は、サードパーティー側へ、Herokuユーザーのリソースへを要求し、アクセス権を得ることを許可します。このことにより、Herokuのプラットホーム上でサービスと機能を提供することが可能となります。
@@ -22,25 +22,34 @@ webアプリケーション認証は、サードパーティー側へ、Heroku�
 
 The client is what identifies you, the third-party integrator, to Heroku and to authorizing users. When you register a client, you provide a callback URL and a name. The name is displayed to users when authorization is requested, so choose a name that identifies your site or application.
 
-クライアントは、Herokuと認証中のユーザーへ、サードパーティーのインテグレーターであることを知らせます。
+クライアントは、Herokuと認証中のユーザーへ、サードパーティーのインテグレーターであることを知らせます。クライアントの登録時、コールバック用のURLと名前を提示します。名前は承認がリクエストされた時に各ユーザーへ表示されますので、サイトやアプリケーションが判別出来るような名前を選んで下さい。
 
 There are three ways to register a client: on [dashboard](https://dashboard.heroku.com/account) (easiest), using the [heroku-oauth](https://github.com/heroku/heroku-oauth) CLI plugin or [using the API directly](platform-api-reference#oauth-client).
 
+クライアントの登録には、３つの方法があります。：１つ目は[ダッシュボード](https://dashboard.heroku.com/account) (もっとも簡単)を使う方法、２つ目は[heroku-oauth](https://github.com/heroku/heroku-oauth)のCLIプラグインを使う方法、３つ目は[API](platform-api-reference#oauth-client)を直接操作する方法です。
+
 When you register a client, you get an ID and a secret that you use to authorize Heroku users against.
+クライアントの登録が完了すると、IDと秘密記号が与えられます。これらは、Herokuユーザーの承認時に使用されます。
 
 ### OAuth flow
+### OAuthのフロー
 
 This section describes the flow required to authorize your app to get access to a Heroku user's account.
+このセクションでは、Herokuユーザーのアカウントへアクセスするために、あなたのアプリケーションを承認させるのに必要なフローに関し、記述します。
 
 #### Redirect to Heroku
+#### Herokuへのリダイレクト
 
 From your app, redirect the user to authorize:
+あなたのアプリケーションから、承認させるためにユーザーをリダイレクトさせて下さい。：
 
 ```
 GET https://id.heroku.com/oauth/authorize?client_id={client-id}&response_type=code&scope={scopes}
 ```
 
 The `scope` URL parameter is a space-delimited (and url-encoded) list of the authorization scopes you are requesting. See [available scopes below](#scopes).
+
+`scope`というURLパラメータは、スペース区切りの形式（かつURLエンコードされています）で、あなたがリクエストする承認スコープのリストとなります。[利用可能なスコープ](#scopes)に関しては、下記を参照して下さい。
 
 #### Redirect back
 
