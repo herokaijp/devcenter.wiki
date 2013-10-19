@@ -49,31 +49,37 @@ GET https://id.heroku.com/oauth/authorize?client_id={client-id}&response_type=co
 
 The `scope` URL parameter is a space-delimited (and url-encoded) list of the authorization scopes you are requesting. See [available scopes below](#scopes).
 
-`scope`というURLパラメータは、スペース区切りの形式（かつURLエンコードされています）で、あなたがリクエストする承認スコープのリストとなります。[利用可能なスコープ](#scopes)に関しては、下記を参照して下さい。
+`scope`というURLパラメータは、スペース区切りの形式（かつURLエンコードされています）で、あなたがリクエストする承認スコープのリストとなります。[利用可能なスコープ](#scopes)に関しては、Scopesの項を参照して下さい。
 
 #### Redirect back
+#### リダイレクト
 
 The user will then be redirected back, based on the client redirect uri:
+その後でユーザーはリダイレクトされます。リダイレクト先は、クライアントのリダイレクトuriがもとになります。：
 
 ```
 GET {redirect-uri}?code={code}
 ```
 
 #### Token exchange
+#### トークンの交換
 
 Given the code from the redirect url, a token may now be acquired.
+リダイレクトURLからコードが提供されるので、トークンが取得されます。
 
 ```
 POST /oauth/token
 ```
 
 #### Curl Example
+#### Curlの例
 ```term
 $ curl -X POST https://id.heroku.com/oauth/token \
 -d "grant_type=authorization_code&code=01234567-89ab-cdef-0123-456789abcdef&client_secret=01234567-89ab-cdef-0123-456789abcdef"
 ```
 
 #### Response
+#### レスポンス
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json;charset=utf-8
