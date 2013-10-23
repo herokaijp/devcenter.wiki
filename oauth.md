@@ -96,15 +96,22 @@ Content-Type: application/json;charset=utf-8
 
 Subsequent requests should authenticate by adding the access token's `token` value to the `Authorization` header and specifying type `Bearer`. For example, given the access token `01234567-89ab-cdef-0123-456789abcdef`, request headers should be set to `Authorization: Bearer 01234567-89ab-cdef-0123-456789abcdef`.
 
+連続的なリクエストはアクセストークンの`token`値を、`Authorization`のヘッダーへ追加し、型を`Bearer`と宣言することで認証するべきです。例えば、`01234567-89ab-cdef-0123-456789abcdef`というアクセストークンが発行された場合、リクエストヘッダーは、`Authorization: Bearer 01234567-89ab-cdef-0123-456789abcdef`とセットされるべきです。
+
 ### Token refresh
+### トークンのリフレッシュ
 
 Access tokens expire 8 hours after they are issued. The refresh token can be used to make a request for a new access token, similar to the initial access token exchange. Refresh tokens don't expire.
+
+アクセストークンは発行後、8時間で消滅します。リフレッシュされたトークンは、新規のアクセストークンへのリクエストに使用されます。これは、初回のアクセストークンの交換と類似しています。リフレッシュされたトークンは、消滅しません。
+
 
 ```
 POST /oauth/token
 ```
 
 #### Curl example
+#### Curlの実行例
 
 ```term
 $ curl -X POST https://id.heroku.com/oauth/token \ 
@@ -112,6 +119,7 @@ $ curl -X POST https://id.heroku.com/oauth/token \
 ```
 
 #### Response
+#### レスポンス
 
 ```
 HTTP/1.1 201 Created
@@ -131,15 +139,27 @@ RateLimit-Remaining: 1200
 Subsequent requests should authenticate by adding the access token's `token` value to the `Authorization` header and specifying type `Bearer`. For example, given the access token `01234567-89ab-cdef-0123-456789abcdef`, request headers should be set to `Authorization: Bearer 01234567-89ab-cdef-0123-456789abcdef`.
 
 ## Scopes
+## Scope（スコープ）
 
 The following scopes are supported by the API:
+下記のスコープが、APIによりサポートされています。：
 
 * `global`: Full access to account and to control all apps and resources. Equivalent to API key.
+* `global`: アカウントへのフルアクセス、及び全てのアプリケーションとリソースを制御することが可能。APIキーと同等となる。
+
 * `identity`: Read-only access to account-info as exposed by the [account API endpoint](https://devcenter.heroku.com/articles/platform-api-reference#account)
+* `identity`: アカウント情報へ読み取り専用のアクセスが可能。詳細は、[アカウントAPIのエンドポイント](https://devcenter.heroku.com/articles/platform-api-reference#account)を参照。
+
 * `read` and `write`: Access to read and write info on account, apps and other resources, except configuration variables. This scope lets you request access to an account without necessarily getting access to runtime secrets such as database connection strings.
+* `read` と `write`: アカウント情報、アプリケーション、その他リソースへの読み取りと書き込みが可能。但し、設定変数は対象外。このスコープは、アカウントへのアクセスをリクエストさせます。データベースの接続文字列のようなランタイムの機密情報へのアクセスを得る事無く。
+
 * `read-protected` and `write-protected`: Same as above, but including access to config vars..
+* `read-protected` と `write-protected`: 上記と同様ですが、設定変数へのアクセスも可能です。
+
 
 Note that the `read`, `write`, `read-protected` and `write-protected` scopes do not grant access to account identity details such as email address.
+
+`read`、 `write`、 `read-protected`、 `write-protected`に関しては、emailアドレスのようなアカウントの詳細情報へのアクセスは許可されていませんので、ご注意下さい。
 
 ## Direct authorization
 
