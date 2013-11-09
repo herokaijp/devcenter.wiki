@@ -8,7 +8,7 @@ HerokuのプラットホームAPIでは、より推奨される認証メカニ�
 
 Third parties who wish to provide services to Heroku users should implement [web application authorization](#web-application-authorization). Users who would like to use a personal OAuth token should instead use [direct authorization](#direct-authorization).
 
-Herokuのユーザーへサービスを提供したいと希望しているサードパーティーの方々は、[webアプリケーションによる承認]を実装するべきです。そうではなく、パーソナルなOAuthトークンを使いたいユーザーの場合は、[ダイレクトな承認](#direct-authorization)を使うべきです。
+Herokuのユーザーへサービスを提供したいと希望しているサードパーティーの方々は、[webアプリケーションによる承認]を実装するべきです。そうではなく、パーソナルなOAuthトークンを使いたいユーザーの場合は、[ダイレクト承認](#direct-authorization)を使うべきです。
 
 ## Web application authorization
 ## webアプリケーションによる承認
@@ -162,12 +162,19 @@ Note that the `read`, `write`, `read-protected` and `write-protected` scopes do 
 `read`、 `write`、 `read-protected`、 `write-protected`に関しては、emailアドレスのようなアカウントの詳細情報へのアクセスは許可されていませんので、ご注意下さい。
 
 ## Direct authorization
+## ダイレクト承認
 
 Direct authorization is used to provide a simpler workflow when users are creating authorizations for themself. It allows the exchange of username and password for a non-expiring token. These authorizations should be used in place of API keys in order to provide better granularity and the possibility of revocation.
 
+ダイレクト承認はユーザーが自身に対し、承認を発行する際に、よりシンプルなワークフローを提供するために使われます。この技術は、失効していないトークンに対し、ユーザー名とパスワードの交換を許可します。これらの承認は、失効の粒度と可能性を提供するために、APIキーの代わりに使用されることになるでしょう。
+
+
 ### Token exchange
+### トークンの交換
 
 In order to acquire a direct authorization, a request is made to create an authorization while passing username and password in basic auth. A description may also be included to help distinguish this authorization from others, and like the web flow, the authorization can also be scoped to particular permissions on the account.
+
+ダイレクト承認を取得するために、
 
 HTTP basic authentication must be constructed from the [api token](https://devcenter.heroku.com/articles/authentication) as `:{api-token}` (note the pre-pended colon), base64 encoded and passed as the Authorization header for each request, for example `Authorization: Basic 0123456789ABCDEF=`.
 
