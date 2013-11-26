@@ -1,4 +1,4 @@
-デフォルトでは、JavaのアプリケーションはOpenJDK6で動きます。しかしながら、JVMのより新しいバージョンで実行する事が可能です。以下では、OpenJDK7の使用手順を説明します。
+デフォルトでは、JavaのアプリケーションはOpenJDK6で動きますが、JVMのより新しいバージョンで実行する事が可能です。以下では、OpenJDK7の使用手順を説明します。
 
 > 
 > Java on Herokuについてなにか質問がある際には, [Java on Heroku forums](https://discussion.heroku.com/category/java)にて質問してください。
