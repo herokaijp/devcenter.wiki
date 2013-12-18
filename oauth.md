@@ -174,7 +174,8 @@ Direct authorization is used to provide a simpler workflow when users are creati
 
 In order to acquire a direct authorization, a request is made to create an authorization while passing username and password in basic auth. A description may also be included to help distinguish this authorization from others, and like the web flow, the authorization can also be scoped to particular permissions on the account.
 
-ダイレクト承認を取得するために、
+ダイレクト認証を取得するために、ベーシック認証でユーザー名とパスワードを入力させ、認証用のリクエストが生成されます。今認証されたものとそれ以外を判別するために、ユーザーの詳細情報が含まれます。また、Webフローのように、そのアカウントへの特別なアクセス許可が付与されます。
+
 
 HTTP basic authentication must be constructed from the [api token](https://devcenter.heroku.com/articles/authentication) as `:{api-token}` (note the pre-pended colon), base64 encoded and passed as the Authorization header for each request, for example `Authorization: Basic 0123456789ABCDEF=`.
 
