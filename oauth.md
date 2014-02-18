@@ -179,6 +179,8 @@ In order to acquire a direct authorization, a request is made to create an autho
 
 HTTP basic authentication must be constructed from the [api token](https://devcenter.heroku.com/articles/authentication) as `:{api-token}` (note the pre-pended colon), base64 encoded and passed as the Authorization header for each request, for example `Authorization: Basic 0123456789ABCDEF=`.
 
+HTTPの基本認証は、[api token](https://devcenter.heroku.com/articles/authentication)を使う必要があります。書き方としては、`:{api-token}`（コロンを先頭に付ける必要があるのに注意して下さい）となり、base64でエンコードされ、リクエスト毎に認証ヘッダーを付加する必要があります。例えば、`Authorization: Basic 0123456789ABCDEF=`のような形式です。
+
 ```
 POST /oauth/authorizations
 ```
