@@ -186,6 +186,7 @@ POST /oauth/authorizations
 ```
 
 #### Curl example
+#### Curlの例
 
 ```term
 $ curl -X POST https://api.heroku.com/oauth/authorizations \
@@ -195,6 +196,7 @@ $ curl -X POST https://api.heroku.com/oauth/authorizations \
 -d "{\"description\":\"sample authorization\"}"
 ```
 #### Response
+#### レスポンス
 
 ```
 HTTP/1.1 201 Created
