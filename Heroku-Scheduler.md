@@ -1,34 +1,51 @@
 [Scheduler](http://addons.heroku.com/scheduler) is an [add-on](http://addons.heroku.com) for running jobs on your app at [scheduled time intervals](scheduled-jobs-custom-clock-processes), much like `cron` in a traditional server environment.
 
+[Scheduler](http://addons.heroku.com/scheduler)は、アプリケーション上のジョブを[スケジュールされた時間帯](scheduled-jobs-custom-clock-processes)に実行する[アドオン](http://addons.heroku.com)です。トラディショナルなサーバー環境の`cron`に似ています。
+
 <div class="warning" markdown="1">
 Scheduler is a "best effort" service, meaning that execution is expected but not guaranteed. Scheduler is known to occasionally (but rarely) miss the execution of scheduled jobs. If scheduled jobs are a critical component of your application, **it is recommended to** [run a custom clock process](scheduled-jobs-custom-clock-processes) instead for more reliability, control, and visibility.
+
+Schedulerはベストエフォート型のサービスです。ジョブが実行されることは予定となり、必ず保証されるものではありません。Schedulerは、時々（レアなケースですが）スケジュール化されたジョブの実行をし忘れることがあります。スケジュール化されたジョブの実行がアプリケーションのクリティカルなコンポーネントとなる場合、 [実行時間をカスタムしたプロセス](scheduled-jobs-custom-clock-processes)を走らせることを**推奨します。**　こちらの方が、信頼性があり、制御や視覚的な操作が可能となります。
+
 </div>
 <div class="warning" markdown="1">
 Scheduler add-on runs [one-off dynos](one-off-dynos) that will count toward your [dyno-hours](usage-and-billing#one-off-dynos) that you will be charged for each month. 
+Schedulerアドオンは、[one-off dynos](one-off-dynos)を実行します。[one-off dynos]は、毎月チャージされる[dynoの使用時間](usage-and-billing#one-off-dynos)に換算されます。
+
 </div>
 
 A dashboard allows you to configure jobs to run every 10 minutes, every hour, or every day, at a specified time.  When invoked, these jobs will run as [one-off dynos](one-off-dynos) and show up in your logs as a dyno named like `scheduler.X`.
 
+ダッシュボードは、ジョブの実行をある特定の時間に、10分毎、1時間毎、1日毎に設定することが可能となります。ジョブの呼び出しが行われると[one-off dynos](one-off-dynos)として実行され、ログ上に`scheduler.X`のような形式で出力されます。
+
 ![Scheduler Dashboard](https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/37-original.jpg "Scheduler Dashboard")
 
 ## Installing the add-on
+## アドオンのインストール
 
 To use the Heroku Scheduler, install the add-on:
+Schedulerを使用するには、アドオンのインストールが必要です。:
 
     :::term
     $ heroku addons:add scheduler:standard 
 
 
 ## Dyno-hour costs
+## Dynoのコスト
 
 Scheduler runs [one-off dynos](one-off-dynos) that will count towards your [dyno-hours](usage-and-billing#one-off-dynos) for the month. Dyno-hours from Scheduler tasks are counted just like those from `heroku run` or from scaled dynos. They will appear with a "scheduler" dyno type in your Heroku invoice.
 
+Schedulerは、毎月の[dynoの使用時間](usage-and-billing#one-off-dynos)に換算される[one-off dynos](one-off-dynos)を実行します。Schedulerのタスクによるdynoの使用時間は、`heroku run`やdynoのスケールと同じ仕組みでカウントされます。Herokuからのインボイスには、"scheduler"タイプのdynoとして記載されます。
 
 ## Defining tasks
+## タスクの定義
 
-Tasks are any command that can be run in your application.  
+Tasks are any command that can be run in your application.
+タスクは、アプリケーション上で実行可能なコマンドであれば、いかなる物も定義可能です。
 
 For Rails, the convention is to set up `rake` tasks. To create your scheduled tasks in Rails, copy the code below into `lib/tasks/scheduler.rake` and customize it to fit your needs.
+
+Railsでは、`rake`タスクをセットアップすることが規約です。Railsにスケジュールされたタスクをクリエイトするには、下記のコードを`lib/tasks/scheduler.rake`へコピーし、あなたのアプリケーション用にカスタマイズして下さい。
 
     :::ruby
     desc "This task is called by the Heroku scheduler add-on"
@@ -43,6 +60,8 @@ For Rails, the convention is to set up `rake` tasks. To create your scheduled ta
     end
 
 For apps built on other frameworks or languages, another convention is to add a script to bin/ that will perform the task. An example `bin/clean-sessions` script:
+
+その他のフレームワークや言語で作成されたアプリケーションでは、タスクとして動作するbin/配下へスクリプトを格納するのが規約となります。以下は、`bin/clean-sessions`スクリプトの例です。:
 
     :::ruby
     #!/usr/bin/env ruby
