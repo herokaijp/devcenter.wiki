@@ -72,34 +72,51 @@ For apps built on other frameworks or languages, another convention is to add a 
     puts "done."
 
 ## Testing tasks
+## タスクのテスト
 
 Once you've written your task and see that is functioning locally, the next step is to deploy your application and test your task on Heroku. To do so, use `heroku run` to run your task on Heroku:
+タスクを作成し、ローカルで機能していることを確認したら、次のステップは、Heroku上にアプリケーションをデプロイし、タスクのテストを行うことです。これを行うには、`heroku run`コマンドを使います。`heroku run`は、タスクをHeroku上で走らせるためのコマンドです。:
 
     :::term
     $ heroku run rake update_feed
 
 The scheduler uses the same [one-off dynos](one-off-dynos) that `heroku run` uses to execute your jobs, so you can be assured that if it works with `heroku run`, it will work from the scheduler.
+Schedulerは、`heroku run`コマンドがジョブを実行するのに使用する[one-off dynos](one-off-dynos)と同一のdynoを使用します。そのため、`heroku run`コマンドが正常に動作している場合、Schedulerでも同様に正常動作することとなります。
 
 ## Scheduling jobs
+## ジョブのスケジュール
 
 To schedule a frequency and time for a job, open the Scheduler dashboard by finding the app in [My Apps](https://api.heroku.com/myapps), clicking "General Info", then selecting "Scheduler" from the Add-ons drop down.  The dashboard can also be opened from the command:
+
+ジョブを実行する頻度と時間をスケジュールするには、[My Apps](https://api.heroku.com/myapps)上で、対象のアプリを選択し、Schedulerのダッシュボードを開けて下さい。その後、"General Info"をクリックし、アドオンのドロップダウンから"Scheduler"を選択して下さい。ダッシュボードはコマンドからも起動させることが可能です。:
 
     :::term
     $ heroku addons:open scheduler
 
 On the Scheduler Dashboard, click "Add Job...", enter a task, select a frequency, [dyno size](https://devcenter.heroku.com/articles/dyno-size) (1X or 2X), and next run time.
 
+Schedulerのダッシュボード上で、"Add Job..."をクリックして下さい。タスクを入力し、頻度、[dynoサイズ](https://devcenter.heroku.com/articles/dyno-size) (1X か 2X)、次回の実行時間を選択します。
+
+
 <div class="callout" markdown="1">
 Note that the next run time for daily jobs is in UTC. If you want to schedule the job at a certain local time, add the proper UTC offset.
+
+次回の実行時間は、UTCの時間帯で入力をお願いします。ジョブを特定のローカル時間でスケジュールしたい場合は、適切なUTCのオフセットを付加して下さい。
 </div>
 
 For example, add `rake update_feed`, select "Hourly" and ":30" to update feeds every hour on the half-hour. Then add `rake send_reminders`, select "Daily" and "00:00" to send reminders every day at midnight.
 
+例えば、`rake update_feed`というジョブを追加するとした場合、ジョブの実行を毎時30分に実行するためには、"Hourly"と":30"を選択します。また、毎日夜中にリマインダーを送る`rake send_reminders`というジョブを追加するとした場合、"Daily"と"00:00"を選択して下さい。
+
 Instead of specifying the command, you can specify a process type.  The command associated with the process type will then be executed, together with any parameters you supply.  See the syntax for [one-off dynos](one-off-dynos#one-off-dyno-execution-syntax) to learn more.
 
+コマンドを明示する代わりにプロセスタイプを明示して下さい。コマンドはプロセスタイプと関連し、与えられたパラメータで実行されます。詳細は[one-off dynos](one-off-dynos#one-off-dyno-execution-syntax)のsyntaxの項を参照して下さい。
+
 ## Inspecting output
+## アウトプットの検査
 
 Logs for scheduled jobs go into your [logs](logging) as process `scheduler.X`:
+スケジュール化されたジョブのログは、[logs](logging)に`scheduler.X`のプロセスとして登録されます。:
 
     :::term
     $ heroku logs --ps scheduler.1
@@ -110,6 +127,7 @@ Logs for scheduled jobs go into your [logs](logging) as process `scheduler.X`:
     2011-02-04T14:10:28-08:00 heroku[scheduler.1]: State changed from up to complete
 
 The scheduled dyno is also visible with the `heroku ps` command:
+スケジュール化されたdynoは、`heroku ps`コマンドで確認することが可能です。:
 
     :::term
     $ heroku ps
@@ -120,13 +138,23 @@ The scheduled dyno is also visible with the `heroku ps` command:
     web.1: idle for 3h
 
 ## Long-running jobs
+## 長時間実行を要するジョブ
 
 Scheduled jobs are meant to execute short running tasks or enqueue longer running tasks into a background [job queue](https://devcenter.heroku.com/articles/background-jobs-queueing). Anything that takes longer than a couple of minutes to complete should use a worker dyno to run.
 
+スケジュール化されたジョブは、短時間で実行されるタスクを想定しています。時間を要するタスクは、バックグラウンドの[job queue](https://devcenter.heroku.com/articles/background-jobs-queueing)に入れられます。数分以上の時間を要するタスクは実行時、worker dynoを使用するべきです。
+
 In order to prevent run-away jobs, jobs that run longer than their frequency will be terminated. For example, a job that runs every 10 minutes will be terminated after running for 10 minutes.
 
+ジョブの暴走を防ぐために、ジョブが頻度以上に時間を要する場合、強制的に終了されます。例えば、10分毎に実行されるジョブは、実行後、10分が経過した時点で強制終了されます。
+
 ## Known issues and alternatives
+## 既知の問題と代替
 
 Scheduler is a best-effort service. There is no guarantee that jobs will execute at their scheduled time, or at all. Scheduler has a known issue whereby scheduled processes are occasionally skipped.
 
+Schedulerは、ベストエフォートのサービスです。ジョブがスケジュールされた時間に実行される保証はありません。全く実行されない場合もあります。Schedulerは、スケジュールされたプロセスが時折スキップされる事象を既知の問題として認識しています。
+
 An alternative to Heroku Scheduler is to run your own [custom clock process](scheduled-jobs-custom-clock-processes). This provides greater control and visibility into process schedule, and is **production deployments in which scheduled jobs are a critical component**. Please see [this article for more information](scheduled-jobs-custom-clock-processes). 
+
+HerokuのSchedulerへの代替として、[custom clock process](scheduled-jobs-custom-clock-processes)を実行することが考えられます。この機能は、プロセスをスケジュールする作業に、より多くの制御とビジビリティを提供します。また、**スケジュール化されたジョブがクリティカルなコンポーネントである本番環境のデプロイ**に適しています。詳細な情報は[この記事](scheduled-jobs-custom-clock-processes)を参照して下さい。
