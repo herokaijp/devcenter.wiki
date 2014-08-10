@@ -1,16 +1,30 @@
 Heroku calculates billing based on wall-clock usage. This article explains the billing calculations, as well as the impact of dyno sleeping, one-off dynos and free dyno-hours on billing.
 
+Herokuはwall-clockの使用率によって料金を計算します。この記事は料金計算について、及び、dynoの休眠が与える影響、一過性のdynos、そしてdynoを無料で使える時間について述べます。
+
 ## Billing cycle & current usage
+
+## 課金の周期 と 現在の使用率
 
 Heroku charges based on usage, which means that in any given month the bill you receive will be for the previous month of use, not the current one (similar to the way phone services work).
 
+Herokuは使用率に応じて課金します。つまり、いずれの月においても、あなたが受け取る請求書は先月の使用分です。
+今月のものではなく(電話料金の請求方法と似ています)。
+
 If you wish to see or keep track of your spend for the current month, look for the **Current Usage** item on your [account page](https://dashboard.heroku.com/account). It is updated on a nightly basis, so it will be current to the previous day (up to 00:00:00 UTC time).
+
+もし今月の経費を見たい場合は、**Current Usage** item on your [account page](https://dashboard.heroku.com/account)を見て下さい。これは毎晩更新されていますので、前日分までの計算が行われたものになります( 00:00:00 UTC time に基づいています)。
 
 ## Computing usage
 
+## 使用率の計算
+
 Heroku usage is computed from wall-clock time, **not CPU time**. This means that usage accumulates over time as long as dynos are enabled, regardless of traffic or activity.
 
+Herokuの使用率は wall-clock timeによって計算されています。** CPU timeではありません **　。これは使用率が、dynosが使用可能になっている時間に応じて計算される事を意味しています。トラフィックやアクティビティは考慮しません。
+
 For example, if you scaled your web dynos to one 1X dyno on 2012-01-01 00:00:00 and then scaled your web dynos to zero on 2012-01-01 **01:15:30** you would have accrued 01:15:30 dyno hours of usage, represented as 1.2583 once converted to a decimal value.
+
 
 ## Cost
  
