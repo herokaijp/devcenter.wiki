@@ -114,8 +114,7 @@ $ cd myapp
 
 Note: If your `rails` commands hang for any reason it may be a result of running `spring`. You can stop spring by running
 
-注: もし `rails` commands hang for any reason it may be a result of running `spring`. You can stop spring by running
-
+注: もし `rails` コマンドが 何らかの理由でhangするなら、それは`spring`が稼働しているからなのかもしれません。以下のコマンドでspringを止める事ができます。
 
 ```term
 $ spring stop
@@ -124,13 +123,17 @@ Spring stopped.
 
 Rails 4 no longer has a static index page in production. When you're using a new app, there will not be a root page in production, so we need to create one. We will first create a controller called `welcome` for our home page to live:
 
+Rails 4はproduction環境に静的indexページを、もはや持っていません。新しいアプリケーションを作成する場合はproduction環境のルートページは存在しません。そこで我々は新たにこれを作成する必要があります。まずはホームページに命を吹き込むために、 `welcome`コントローラを作成します:
+
 ```term
 $ rails generate controller welcome
 ```
 
 Next we'll add an index page.
+次に、indexページを追加します。
 
 In file `app/views/welcome/index.html.erb` write:
+`app/views/welcome/index.html.erb`の中に、以下を記述します:
 
 ```html
 <h2>Hello World</h2>
@@ -140,6 +143,8 @@ In file `app/views/welcome/index.html.erb` write:
 ```
 
 Now we need to have Rails route to this action. We'll edit `config/routes.rb` to set the index page to our new method:
+
+このアクションのために、Railsにrouteを持たせる必要があります。 indexページを新しいメソッドに追加するために、`config/routes.rb`を編集します:
 
 In file `config/routes.rb`, on line 2 add:
 
