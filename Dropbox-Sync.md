@@ -1,37 +1,37 @@
->warning
->This article describes a [beta feature](heroku-beta-features). Functionality may change prior to general availability.
+>警告
+>この記事は、[beta版機能](heroku-beta-features)の記載となります。正式版に先行してのリリースとなるので、機能が変更となる可能性があります。
 
-Dropbox Sync is a Heroku beta feature that lets you deploy the contents of Dropbox folders to Heroku apps after linking your Dropbox and Heroku accounts.
+Dropbox Syncは、Herokuのbeta版機能となります。DropboxとHerokuのアカウントをリンクさせることで、DropboxフォルダのコンテンツをHerokuへデプロイすることが可能となります。
 
-## Setting up Dropbox Sync
+## Dropbox Syncのセットアップ
 
-The Dropbox setup and deploy UX is available from the "Code" tab of apps in Dashboard.
+Dropbox Syncのセットアップとデプロイ機能は、Herokuダッシュボードの各アプリの「Code」タブで利用可能です。
 
-![Unlinked app](https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/396-original.jpg 'Unlinked app')
+![リンクされていないアプリ](https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/396-original.jpg 'リンクされていないアプリ')
 
-If you haven't already, Dropbox will prompt for you to authorize access to the `Dropbox/Apps/Heroku` folder in your Dropbox account.
+リンクを行っていない場合、Dropboxは、あなたのDropboxアカウントの `Dropbox/Apps/Heroku`フォルダへアクセスを行えるよう求めて来ます。
 
-![Linking to Dropbox](https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/397-original.jpg 'Linking to Dropbox')
+![Dropboxへのリンク](https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/397-original.jpg 'Dropboxへのリンク')
 
-Once you've authorized access, a folder will be created in `Dropbox/Apps/Heroku/app-name`. If your app already has code in it's Heroku repo (deployed with git-push or with Heroku Button), Heroku will place that code into the Dropbox folder.
+あなたがアクセスを許可すると、`Dropbox/Apps/Heroku/app-name`フォルダが作成されます。もし、既にHerokuのリポジトリにコードが管理されている場合（git pushまたはHerokuボタンでデプロイ済みの場合）、HerokuはそのコードをDropboxのフォルダへ格納します。
 
-![Linked to Dropbox](https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/398-original.jpg 'Linked to Dropbox')
+![Dropboxへリンクされた状態](https://s3.amazonaws.com/heroku.devcenter/heroku_assets/images/398-original.jpg 'Dropboxへリンクされた状態')
 
-> callout
-> If linking does not cause a Dropbox folder to be created on your machine, you should check that [Selective Sync](https://www.dropbox.com/en/help/175) is disabled for the relevant folder.
+> 注意：
+> リンクを行っても、あなたの端末にフォルダが作成されない場合、[Selective Sync](https://www.dropbox.com/en/help/175)の設定が無効となっていないかを確認してみて下さい。
 
-You can now add or edit files in your app's Dropbox folder. 
+ここまでの設定を行えば、Dropboxの各アプリフォルダへファイルの追加や編集が行えます。
 
-## Deploying
+## デプロイ
 
-Whenever you're ready to deploy changes, type in a short description of what changed and click the "Deploy" button in Dashboard. The message you enter for the deploy is the "commit message" and it's a great way summarize for collaborators (and your future self) know what code-changes were made.
+変更したコードをデプロイする準備が整いましたら、ダッシュボード内の入力欄に、今回の変更点に関する短い説明を入力し、「Deploy」ボタンを押します。入力した文章は、コミットメッセージとして扱われ、共同で作業している人達（そして将来のあなた自身）へ変更点を伝えるのに役立ちます。
 
-You have to click the "Deploy" button in Heroku dashboard when you want to deploy changes, changes are not automatically synced.
+変更したコードをデプロイしたい場合、Herokuダッシュボードから「Deploy」ボタンを押す必要があります。変更点が自動的に同期されることはありません。
 
-Dashboard shows the progress of a release after you kick it off. You can track the progress of all releases in the app's "Activity" tab.
+ダッシュボードにリリースの進行状況が表示されます。全てのリリース状況が、各アプリ内にある「Activity」タブにて追跡可能となります。
 
-> callout
-> You cannot deploy from any folder in your Dropbox, only the folders that Heroku create in `Dropbox/Apps/Heroku` will work. If you have existing code, link your app, wait for Heroku to create the folder in your Dropbox and move or copy your code into that folder.
+> 注意：
+> Dropbox内のどのフォルダからでもデプロイ出来るわけではありません。Herokuが作成した`Dropbox/Apps/Heroku`フォルダのみが有効となります。既存のコードに関しては、まずはHerokuとDropboxをリンクさせ、HerokuがDropbox内に`Dropbox/Apps/Heroku`フォルダを作成するのを待って下さい。フォルダが作成された後、そのフォルダへ既存のコードを移動させるなり、コピーするなりして下さい。
 
 ## Collaboration
 
