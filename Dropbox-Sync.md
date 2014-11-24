@@ -1,5 +1,5 @@
 >警告
->この記事は、[beta版機能](heroku-beta-features)の記載となります。正式版に先行してのリリースとなるので、機能が変更となる可能性があります。
+>この記事は、[beta版機能](https://devcenter.heroku.com/articles/heroku-beta-features)の記載となります。正式版に先行してのリリースとなるので、機能が変更となる可能性があります。
 
 Dropbox Syncは、Herokuのbeta版機能となります。DropboxとHerokuのアカウントをリンクさせることで、DropboxフォルダのコンテンツをHerokuへデプロイすることが可能となります。
 
@@ -24,7 +24,7 @@ Dropbox Syncのセットアップとデプロイ機能は、Herokuダッシュ�
 
 ## デプロイ
 
-変更したコードをデプロイする準備が整いましたら、ダッシュボード内の入力欄に、今回の変更点に関する短い説明を入力し、「Deploy」ボタンを押します。入力した文章は、コミットメッセージとして扱われ、共同で作業している人達（そして将来のあなた自身）へ変更点を伝えるのに役立ちます。
+変更したコードをデプロイする準備が整いましたら、ダッシュボード内の入力欄に、今回の変更点に関する短い説明を入力し、「Deploy」ボタンを押します。入力した文章はコミットメッセージとして扱われ、共同で作業している人達（そして将来のあなた自身）へ変更点を伝えるのに役立ちます。
 
 変更したコードをデプロイしたい場合、Herokuダッシュボードから「Deploy」ボタンを押す必要があります。変更点が自動的に同期されることはありません。
 
@@ -33,39 +33,37 @@ Dropbox Syncのセットアップとデプロイ機能は、Herokuダッシュ�
 > 注意：
 > Dropbox内のどのフォルダからでもデプロイ出来るわけではありません。Herokuが作成した`Dropbox/Apps/Heroku`フォルダのみが有効となります。既存のコードに関しては、まずはHerokuとDropboxをリンクさせ、HerokuがDropbox内に`Dropbox/Apps/Heroku`フォルダを作成するのを待って下さい。フォルダが作成された後、そのフォルダへ既存のコードを移動させるなり、コピーするなりして下さい。
 
-## Collaboration
+## コラボレーション
 
-Dropbox Sync is integrated with the [Heroku Collaboration model](https://devcenter.heroku.com/categories/collaboration). Changes deployed from Dropbox are committed to the app's git repo. Heroku will also sync Git pushes to linked Dropbox folders.
+Dropbox Syncは、[Herokuのコラボレーションモデル](https://devcenter.heroku.com/categories/collaboration)の思想をもとにしています。Dropboxからのデプロイされた変更は、アプリのGitリポジトリへもコミットされます。Heroku側も同様に、GitへのプッシュをDropboxのフォルダへ同期します。
 
-Collaborators on an app can each link their Dropbox accounts with the app. Collaborators using Dropbox will each get their own app folder in their Dropbox accounts. Changes are automatically synced to all linked Dropbox folders and collaborators using Git can pull changes deployed using Dropbox.
+アプリのコラボレーターは、各々のDropboxのアカウントをアプリとリンクさせることが可能です。Dropboxを使用しているコラボレーターは、各々のDropbox内にアプリのフォルダを所有することになります。アプリの変更は、リンクされている全てのコラボレーターのDropboxフォルダへ自動的に同期されます。また、Gitを使用しているコラボレーターは、Dropboxを使用してデプロイされた変更をプルすることが可能です。
 
-> callout
-> You cannot use the Dropbox collaboration model with app-folders linked to Heroku apps. Dropbox App folders cannot be shared.
+> 注意：
+> Herokuとリンクしているアプリのフォルダを、Dropbox側のコラボレーションモデルで使用することは出来ません。Dropboxでのみ管理しているアプリのフォルダは、シェアすることが出来ないからです。
 
-### Force pushes
+### force pushについて
 
-If a collaborator force-pushes to the Heroku Git repo (using `git push heroku master -f`), Heroku will unlink any associated Dropbox folders for collaborators on the app (and potentially also for the user that force pushed, if that user uses Dropbox Sync). Heroku does this because there's no general way to generate a reasonable diff to send to Dropbox for forced Git pushes.
+もし、コラボレーターがHerokuのGitリポジトリへforce push（`git push heroku master -f`）してしまった場合、Herokuは、いかなるコラボレーターのDropboxフォルダへもリンクを行いません。（force pushをしてしまったユーザーが、Dropbox Syncを使用していた場合、このユーザーのDropboxフォルダへもリンクを行いません。）Heroku側がこの動作となるのは、force pushされたことをDropbox側に伝える適切なdiffの生成方法が存在しないからです。
 
-## Unlinking Dropbox
+## Dropboxのリンクを解除する
 
-You can unlink an app from Dropbox in the app's "Code" tab. When unlinking and app, the app's folder will still be available in your Dropbox account, but it will no longer be updated with app changes from Heroku. It's safe to delete the app folder from Dropbox if you no longer need it.
+Dropboxからアプリのリンクを解除するには、各アプリの「Code」タブで行います。アプリのリンクが解除された後、Dropbox内にアプリ用のフォルダが残ることとなりますが、Heroku側でアプリの変更が行われたとしても、そのフォルダへは更新は行われません。
 
-You can also unlink your Heroku and Dropbox accounts in their entirety in the [Heroku account applications tab](https://dashboard-next.heroku.com/account/applications).
+また、HerokuとDropboxのリンクを完全に解除する場合は、[Herokuアカウントのアプリケーションタブ](https://dashboard-next.heroku.com/account/applications)にて行います。
 
 ## FAQ
 
-### .gitignore and ignored files
+### .gitignoreとignoreされるファイル
 
-When committing changes deployed from Dropbox to the Heroku app's Git repo, Heroku Dropbox Sync will respect any [`.gitignore`](http://git-scm.com/docs/gitignore) files found in the Dropbox folder. Any files or directories in the Dropbox folder that are matched by patterns in the .gitignore file will not be committed to the apps Heroku repo.
+Dropboxからデプロイされた変更をHerokuのGitリポジトリへコミットする際、Dropbox Syncは、Dropboxフォルダ内の[`.gitignore`](http://git-scm.com/docs/gitignore) を参照します。.gitignoreに記述されたパターンにマッチするDropboxのファイルやディレクトリは、Herokuのリポジトリへはコミットされません。
 
-Also note that the Dropbox client and service will ignore certain files such as `desktop.ini`, `thumbs.db` and `.ds_store`. See the [Dropbox documentation](https://www.dropbox.com/en/help/145) for details.
+また、Dropboxのサービスは、`desktop.ini`、`thumbs.db`、`.ds_store`のようなファイルをignoreすることも注意しておいて下さい。詳細は、[Dropboxのドキュメント](https://www.dropbox.com/en/help/145) を参照して下さい。
 
-### App renames
+### アプリの名称変更
+Heroku側でDropboxと同期しているアプリの名称変更を行うと、Herokuはアプリの新しい名前を関連づけるために、Dropbox側のフォルダ名の変更も行います。
 
-When you rename a Heroku app that is synced with any user's Dropbox, Heroku will update the name of any synced Dropbox folders to match the new name of the app.
+Dropbox側でHerokuのアプリと連携しているフォルダ名を変更すると、Herokuは、名称変更を行ったユーザーのDropboxアカウントとアプリとのリンクを解除します。
 
-Renaming a Dropbox folder that's associated with a Heroku app will cause Heroku to unlink that app from the Dropbox account of the user that renamed the folder.
-
-### Conflicted files in Dropbox folder
-
-If you try to deploy from Dropbox and the Dropbox folder has files created as the result of conflicts (i.e. "conflicted copy"), you will get an error. Resolve the conflicts in your Dropbox folder, then delete the conflicted copies and try deploying again.
+### Dropboxフォルダ内のコンフリクトファイル
+Dropboxからのデプロイ時、Dropboxのフォルダがコンフリクト（例：競合コピー）の結果として生成されたファイルを管理していた場合、エラーが発生することとなります。その場合は、Dropboxフォルダのコンフリクトを解決し、不要なコピーを削除した後で、再度、デプロイを試みて下さい。
